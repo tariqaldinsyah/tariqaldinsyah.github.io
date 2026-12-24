@@ -1,7 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
-import { BarLink, ImageRow, Img, Metrics, Tags } from '../components/ui'
+import { BarLink, ImageRow, Img, Metrics } from '../components/ui'
 import { EcosystemExplorer, ValueFlow } from '../components/Ecosystem'
+import Explode from '../components/Explode'
+import Lens from '../components/Lens'
+import Sheet from '../components/Sheet'
 import Compare from '../components/Compare'
 import ScrollFlow from '../components/ScrollFlow'
 import { cases, moreIds } from '../content/cases'
@@ -29,13 +32,9 @@ export default function CaseStudy() {
   const next = p.next ?? [nextId, cases[nextId].crumb, t(cases[nextId].facts[2][1])]
   return (
     <div className="case" ref={root}><div className="wrap">
-      <header className="case-head">
-        <div><h1><Words>{p.title}</Words></h1><p>{t(p.lead)}</p><Tags big list={p.tags} /></div>
-        {p.hero && <div className="case-cover" style={{ '--w': `${p.hero[2]}fr`, width: p.hero[2] }}><Img name={p.hero[0]} alt={t(p.hero[1])} loading="eager" style={{ aspectRatio: `${p.hero[2] - 26} / ${p.hero[3] - 26}` }} /></div>}
-      </header>
+      <Sheet id={id} title={p.title} lead={p.lead} tags={p.tags} facts={p.facts} hero={p.hero} />
 
       <section className="panel panel-main">
-        <dl className="facts">{p.facts.map(([a, b]) => <div key={a}><dt>{t(a)}</dt><dd>{t(b)}</dd></div>)}</dl>
         <div className="pair">
           <article><h2>{t('The Challenge')}</h2><p>{t(p.challenge)}</p></article>
           <article><h2>{t('The Solution')}</h2><p>{t(p.solution)}</p></article>
@@ -48,6 +47,10 @@ export default function CaseStudy() {
         <Panel title={t('The CoopIn ecosystem')} text={t('Five modules share one set of data, so a member, an admin, a producer and a buyer all work in the same system. Each group only sees the part it needs.')}><EcosystemExplorer /></Panel>
         <Panel title={t('How value moves')} text={t('Producers used to depend on middlemen who set the price. I put the cooperative in that position, so the margin goes back to its members.')}><ValueFlow /></Panel>
       </>}
+
+      {id === 'bayaraja' && <div className="ex-track"><Panel title={t('The new home, taken apart')} text={t('Scroll to lift each part off the screen.')}><Explode /></Panel></div>}
+
+      {id === 'mykisel-redesign' && <Panel title={t('Behind the new home')} text={t('Move the lens over the screen to see the layout, spacing and sizes under it.')}><Lens /></Panel>}
 
       {id === 'rakit-ecosystem' && <Panel title={t('One module, four apps')} text={t('The HR module is designed once. Marissa, iFMC, Harmony and Kamila all run on it.')}><RakitModule /></Panel>}
 

@@ -5,7 +5,7 @@ import { reduced } from '../motion/scroll'
 /* Design mode: read the real size, padding, type and color of anything on the page, the way Figma shows it. */
 const KINDS = [
   ['.pill, .cv-button', 'Button'], ['.tags li, .year', 'Tag'], ['.nav-item, .nav-sub a', 'Menu item'], ['h1, h2, h3, h4', 'Heading'], ['.metric dt, .num, .highlights strong', 'Number'],
-  ['p, dd, .facts dt, figcaption', 'Text'], ['.shot, .case-cover, .portrait, .versus-in, .sf-phone, .st-phone', 'Image'], ['.workflow-step, .eco-module, .eco-user, .flow-step', 'Block'],
+  ['p, dd, .facts dt, figcaption', 'Text'], ['.shot, .case-cover, .portrait, .versus-in, .sf-phone, .st-phone', 'Image'], ['.kop > div, .workflow-step, .eco-module, .eco-user, .flow-step', 'Block'],
   ['.card, .pair article, .work-head, .bar-link, .facts, .presence a', 'Card'], ['.work-card, .panel', 'Panel'],
 ]
 const ALL = KINDS.map(([s]) => s).join()

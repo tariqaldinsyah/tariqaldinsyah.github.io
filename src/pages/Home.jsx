@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { BarLink, Icon, ImageRow, Img, Metrics, Tags } from '../components/ui'
 import Radar from '../components/Radar'
 import SketchToUI from '../components/SketchToUI'
+import Paper from '../components/Paper'
+import { TitleBlock } from '../components/Sheet'
 import Pill from '../motion/Pill'
 import { Count, Words } from '../motion/text'
 import { useSettings } from '../lib/settings'
@@ -20,6 +22,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <Paper />
         <div className="wrap">
           <div className="hero-copy">
             <h1><Words>{t('Building Scalable')}</Words> <em>{t('digital ecosystem').replace(' ', '\u00a0 ')}</em> <br /><Words>{t('and User Centered Products')}</Words></h1>
@@ -133,7 +136,7 @@ export default function Home() {
       <section className="band"><div className="wrap">
         <div className="card cta">
           <h2><a href={`mailto:${c.EMAIL}`}><Words>{t('Interested in working together?')}</Words></a></h2>
-          <p><span>©2026 Tariq Aldinsyah Portfolio</span><span>{t('Available for work')}</span></p>
+          <TitleBlock rows={[['Drawn by', 'Tariq Aldinsyah'], ['Year', '2026'], ['Scale', ''], ['Status', 'Available for work']]} />
         </div>
       </div></section>
     </>
