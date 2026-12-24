@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { icons } from '../lib/icons'
 import { useSettings } from '../lib/settings'
+import { Count } from '../motion/text'
 
 export function Icon({ name, size = 24, className = '' }) {
   return <span className={`icon ${className}`} style={{ width: size, height: size }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: icons[name] }} />
@@ -16,7 +17,7 @@ export function Metrics({ items, className = '' }) {
   const { t } = useSettings()
   return (
     <dl className={`metrics ${className}`} data-count={items.length}>
-      {items.map(([n, s]) => <div className="card metric" key={s}><dt>{t(n)}</dt><dd>{t(s)}</dd></div>)}
+      {items.map(([n, s]) => <div className="card metric" key={s}><dt><Count>{t(n)}</Count></dt><dd>{t(s)}</dd></div>)}
     </dl>
   )
 }

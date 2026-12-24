@@ -4,10 +4,11 @@ import { EcosystemMap, ValueFlow } from '../components/Ecosystem'
 import { cases, moreIds } from '../content/cases'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
+import { Count, Words } from '../motion/text'
 import NotFound from './NotFound'
 
 function Panel({ title, text, children }) {
-  return <section className="panel"><header><h2>{title}</h2>{text && <p>{text}</p>}</header>{children}</section>
+  return <section className="panel"><header><h2><Words>{title}</Words></h2>{text && <p>{text}</p>}</header>{children}</section>
 }
 
 export default function CaseStudy() {
@@ -21,7 +22,7 @@ export default function CaseStudy() {
   return (
     <div className="case"><div className="wrap">
       <header className="case-head">
-        <div><h1>{p.title}</h1><p>{t(p.lead)}</p><Tags big list={p.tags} /></div>
+        <div><h1><Words>{p.title}</Words></h1><p>{t(p.lead)}</p><Tags big list={p.tags} /></div>
         {p.hero && <div className="case-cover" style={{ '--w': `${p.hero[2]}fr`, width: p.hero[2] }}><Img name={p.hero[0]} alt={t(p.hero[1])} loading="eager" style={{ aspectRatio: `${p.hero[2] - 26} / ${p.hero[3] - 26}` }} /></div>}
       </header>
 
@@ -41,7 +42,7 @@ export default function CaseStudy() {
       </>}
 
       {p.did && <Panel title={t('What I did')}>
-        <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num">{t(n)}</span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>
+        <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num"><Count>{t(n)}</Count></span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>
       </Panel>}
 
       {p.flow && <Panel title={t(p.flow.title)} text={t(p.flow.text)}>

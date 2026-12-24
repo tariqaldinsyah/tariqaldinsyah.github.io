@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { SettingsProvider } from './lib/settings'
+import { scrollToTarget } from './motion/scroll'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import CaseStudy from './pages/CaseStudy'
@@ -9,10 +10,11 @@ import NotFound from './pages/NotFound'
 
 function ScrollManager() {
   const { pathname, hash, key } = useLocation()
+  const last = useRef(pathname)
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1))
-    if (el) el.scrollIntoView()
-    else window.scrollTo(0, 0)
+    scrollToTarget(el, last.current !== pathname)
+    last.current = pathname
   }, [pathname, hash, key])
   return null
 }

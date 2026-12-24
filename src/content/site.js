@@ -23,6 +23,8 @@ export const presence = [
   ['phone-box-g', 'Phone', '+62 811 922 857', url.Phone],
 ]
 
+export const names = ['MyKisel', 'CoopIn', 'BayarAja', 'Rakit', 'Dira', 'BayarAja POS', 'Marissa', 'Kamila', 'Ecra Bid', 'Tamasa', 'KiselBiz', 'Piranti']
+
 export const heroMetrics = [
   ['62', 'products designed in 28 months, from fintech to HR'],
   ['12,000+', 'members and employees served by the products I designed'],

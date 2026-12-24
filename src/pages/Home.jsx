@@ -2,6 +2,8 @@ import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { BarLink, Icon, ImageRow, Img, Metrics, Tags } from '../components/ui'
 import Radar from '../components/Radar'
+import Pill from '../motion/Pill'
+import { Count, Words } from '../motion/text'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
 import * as c from '../content/site'
@@ -14,11 +16,11 @@ export default function Home() {
       <section className="hero">
         <div className="wrap">
           <div className="hero-copy">
-            <h1>{t('Building Scalable')} <em>{t('digital ecosystem').replace(' ', '\u00a0 ')}</em> <br />{t('and User Centered Products')}</h1>
+            <h1><Words>{t('Building Scalable')}</Words> <em>{t('digital ecosystem').replace(' ', '\u00a0 ')}</em> <br /><Words>{t('and User Centered Products')}</Words></h1>
             <p>{t('Product Designer at PT Kinarya Utama Teknik, Kisel Group, since August 2024. South Jakarta, Indonesia.')}</p>
             <div className="hero-actions">
-              <a className="pill pill-solid" href={c.CV} target="_blank" rel="noopener">{t('Download CV')}</a>
-              <Link className="pill" to="/projects">{t('My Work')}</Link>
+              <Pill solid href={c.CV} target="_blank" rel="noopener">{t('Download CV')}</Pill>
+              <Pill to="/projects">{t('My Work')}</Pill>
             </div>
           </div>
           <Metrics items={c.heroMetrics} className="metrics-hero" />
@@ -27,11 +29,11 @@ export default function Home() {
 
       <section id="about" className="band"><div className="wrap about">
         <div className="portrait"><Img name="portrait" alt="Tariq Aldinsyah" /></div>
-        <div><h2>{t('About Me')}</h2>{c.about.map((p) => <p key={p}>{t(p)}</p>)}</div>
+        <div><h2><Words>{t('About Me')}</Words></h2>{c.about.map((p) => <p key={p}>{t(p)}</p>)}</div>
       </div></section>
 
       <section id="education" className="band"><div className="wrap">
-        <h2>{t('Education Journey')}</h2>
+        <h2><Words>{t('Education Journey')}</Words></h2>
         <ol className="card timeline">
           {c.education.map(([y, a, b]) => (
             <li key={y}><span className="year">{y}</span><div><h3>{t(a)}</h3><p>{b}</p></div></li>
@@ -40,7 +42,7 @@ export default function Home() {
       </div></section>
 
       <section id="achievement" className="band"><div className="wrap">
-        <h2>{t('Achievement & Certificate')}</h2>
+        <h2><Words>{t('Achievement & Certificate')}</Words></h2>
         <ul className="awards">
           {c.achievements.map(([org, y, a, b, d]) => (
             <li className="card" key={d}><p className="award-top"><span>{org}</span><span className="year">{y}</span></p><h3>{t(a)}</h3><p className="award-name"><b>{t(b)}</b>{d}</p></li>
@@ -49,17 +51,17 @@ export default function Home() {
       </div></section>
 
       <section id="built" className="band"><div className="wrap">
-        <header className="intro"><h2>{t('What I have built at Kisel Group')}</h2><p>{t('I joined in August 2024. Since then I have designed products for savings, payments, HR, IT support and retail. Some run inside Kisel, others are used by outside cooperatives and outlets.')}</p></header>
+        <header className="intro"><h2><Words>{t('What I have built at Kisel Group')}</Words></h2><p>{t('I joined in August 2024. Since then I have designed products for savings, payments, HR, IT support and retail. Some run inside Kisel, others are used by outside cooperatives and outlets.')}</p></header>
         <ul className="card built">
           {c.built.map(([n, a, b, name, id]) => (
-            <li key={name}><span className="num">{t(n)}</span><div><h3>{t(a)}</h3><p>{t(b)}</p></div><Link to={`/projects/${id}`}>{name}</Link></li>
+            <li key={name}><span className="num"><Count>{t(n)}</Count></span><div><h3>{t(a)}</h3><p>{t(b)}</p></div><Link to={`/projects/${id}`}>{name}</Link></li>
           ))}
         </ul>
       </div></section>
 
       <section id="approach" className="band"><div className="wrap">
         <header className="approach-head">
-          <div><h2>{t('Design Approach')}</h2><p>{t('Five steps I follow on every product, each with an example from a product I worked on.')}</p></div>
+          <div><h2><Words>{t('Design Approach')}</Words></h2><p>{t('Five steps I follow on every product, each with an example from a product I worked on.')}</p></div>
           <span className="art art-marks" aria-hidden="true" />
         </header>
         <div className="card workflow">
@@ -79,15 +81,16 @@ export default function Home() {
       </div></section>
 
       <section className="band"><div className="wrap">
-        <h2>{t('Projects Highlight')}</h2>
+        <h2><Words>{t('Projects Highlight')}</Words></h2>
         <ul className="highlights">
-          {c.highlights.map(([n, icon, s]) => <li className="card" key={s}><strong>{n}</strong><span><Icon name={icon} />{t(s)}</span></li>)}
+          {c.highlights.map(([n, icon, s]) => <li className="card" key={s}><strong><Count>{n}</Count></strong><span><Icon name={icon} />{t(s)}</span></li>)}
         </ul>
+        <div className="strip" aria-hidden="true"><div className="strip-in">{[0, 1].map((k) => <span key={k}>{c.names.map((n) => <i key={n}>{n}</i>)}</span>)}</div></div>
         <BarLink to="/projects" title={t('See all 62 product designs')} note={t('38 websites, 24 mobile apps')} />
       </div></section>
 
       <section id="work" className="band"><div className="wrap work">
-        <h2>{t('Selected Work')}</h2>
+        <h2><Words>{t('Selected Work')}</Words></h2>
         {c.selected.map((p) => (
           <Link className="work-card" to={`/projects/${p.id}`} key={p.id}>
             <span className="work-head"><span><strong>{p.name}</strong><span>{t(p.text)}</span></span><Icon name="chev24" /></span>
@@ -98,7 +101,7 @@ export default function Home() {
 
       <section className="band"><div className="wrap">
         <header className="charts-head">
-          <h2>{t('Skills used in each project')}</h2>
+          <h2><Words>{t('Skills used in each project')}</Words></h2>
           <p><span><svg width="20" height="14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2" className="radar-area" /></svg>{t('This project')}</span>
             <span><svg width="24" height="14" aria-hidden="true"><path d="M0 7h2.3M5.7 7h4.6M13.7 7h4.6M21.7 7H24" className="radar-average" /></svg>{t('Average of the 3 projects')}</span></p>
         </header>
@@ -106,12 +109,12 @@ export default function Home() {
       </div></section>
 
       <section id="skills" className="band"><div className="wrap">
-        <h2>{t('Skills')}</h2>
+        <h2><Words>{t('Skills')}</Words></h2>
         <div className="skills">{c.skills.map(([s, list]) => <article className="card" key={s}><h3>{t(s)}</h3><Tags big list={list} /></article>)}</div>
       </div></section>
 
       <section id="contact" className="band"><div className="wrap">
-        <h2>{t('Online Presence')}</h2>
+        <h2><Words>{t('Online Presence')}</Words></h2>
         <ul className="card presence">
           {c.presence.map(([icon, net, s, href]) => (
             <li key={net}><a href={href} aria-label={`${net}: ${s}`} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
@@ -124,7 +127,7 @@ export default function Home() {
       <section className="band"><div className="wrap">
         <div className="card cta">
           <ul><li><a href="https://www.linkedin.com/in/tariqaldinsyah" target="_blank" rel="noopener">linkedin.com/in/tariqaldinsyah</a></li><li><a href="https://www.behance.net/tariqaldinsyah" target="_blank" rel="noopener">behance.net/tariqaldinsyah</a></li><li><a href="tel:+62811922857">+62 811 922 857</a></li></ul>
-          <h2><a href={`mailto:${c.EMAIL}`}>{t('Interested in working together?')}</a></h2>
+          <h2><a href={`mailto:${c.EMAIL}`}><Words>{t('Interested in working together?')}</Words></a></h2>
           <p><span>©2026 Tariq Aldinsyah Portfolio</span><span>{t('Available for work')}</span></p>
         </div>
       </div></section>
