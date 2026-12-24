@@ -31,7 +31,7 @@ export const id = {
   "Blue": "Biru",
   "Building Scalable": "Merancang",
   "digital ecosystem": "ekosistem digital",
-  "and User Centered Products": "yang siap tumbuh dan mudah dipakai",
+  "and User Centered Products": "yang berangkat dari kebutuhan pengguna",
   "Product Designer at PT Kinarya Utama Teknik, Kisel Group, since August 2024. South Jakarta, Indonesia.": "Product Designer di PT Kinarya Utama Teknik, Kisel Group, sejak Agustus 2024. Berbasis di Jakarta Selatan.",
   "products designed in 28 months, from fintech to HR": "produk saya desain dalam 28 bulan, dari fintech sampai HR",
   "members and employees served by the products I designed": "anggota dan karyawan memakai produk yang saya desain",

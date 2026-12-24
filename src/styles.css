@@ -389,10 +389,16 @@ main:focus { outline: 0; }
   .flow-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .flow-step.wide { grid-column: auto; }
   .flow-step { min-height: 0; }
-  .flow-arrow { transform: rotate(90deg); margin: 14px 0; }
-  .flow-return { grid-column: 1; height: auto; margin: 0; border: 0; }
-  .flow-return svg { display: none; }
-  .flow-return span { position: static; display: block; padding: 10px 16px; border: 1.5px dashed rgb(var(--chart)); border-radius: var(--r); transform: none; white-space: normal; text-align: center; }
+  /* rotate, not transform: the entrance animation writes transform */
+  .flow-arrow { rotate: 90deg; width: 24px; margin: 6px 0; }
+  /* the profit line leaves the last step, passes its label and climbs back to the producers */
+  .flow > * { grid-column: 1; }
+  .flow-after { grid-row: 5; padding: 0 24px 70px 0; }
+  .flow-return { grid-area: 5 / 1; align-self: stretch; height: auto; margin: 0; border: 0; pointer-events: none; }
+  .flow-return::before { content: ''; position: absolute; left: calc(50% - 12.75px); bottom: 44px; height: 26px; border-left: 1.5px dashed rgb(var(--chart)); }
+  .flow-return::after { content: ''; position: absolute; right: 0; top: 36px; bottom: 21px; width: 24px; border: 1.5px dashed rgb(var(--chart)); border-left: 0; border-radius: 0 12px 12px 0; }
+  .flow-return svg { left: auto; right: 12px; top: 33px; rotate: -90deg; }
+  .flow-return span { left: 0; right: 24px; bottom: 0; display: grid; place-content: center; min-height: 44px; padding: 4px 12px; border: 1.5px dashed rgb(var(--chart)); border-radius: var(--r); background: none; transform: none; white-space: normal; text-align: center; }
   .case-head { flex-direction: column; align-items: stretch; gap: 8px; }
 }
 @container page (max-width: 640px) {
@@ -838,3 +844,6 @@ main { background: var(--paper), rgb(var(--b)); }
 }
 .ex-small .ex-notes b { font-size: 13px; line-height: 17px; }
 .ex-small .ex-notes span { display: none; }
+
+/* the Indonesian headline is longer: a slightly smaller size keeps it on two lines */
+@container page (min-width: 641px) { :lang(id) .hero h1 { font-size: clamp(28px, 4.4cqi, 60px); } }

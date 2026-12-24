@@ -167,7 +167,7 @@ export function EcosystemMap() {
   )
 }
 
-const Arrow = () => <svg className="flow-arrow" width="38" height="12" viewBox="0 0 38 12" aria-hidden="true"><path d="M0 6h37M31 0l6 6-6 6" /></svg>
+const Arrow = () => <svg className="flow-arrow" width="38" height="12" viewBox="0 0 38 12" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 6h37M31 0l6 6-6 6" /></svg>
 
 export function ValueFlow() {
   const { t } = useSettings()
