@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Icon, Img } from './ui'
 import { useSettings } from '../lib/settings'
@@ -39,9 +39,22 @@ function Switches() {
   )
 }
 
-function Nav() {
+function NavGroup({ icon, label, children }) {
   const { t } = useSettings()
   const [open, setOpen] = useState(true)
+  const id = useId()
+  return (
+    <>
+      <button type="button" className="nav-item" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <Icon name={icon} />{t(label)}<Icon name="chevron-down" size={16} className="nav-caret" />
+      </button>
+      <ul className="nav-sub" id={id} hidden={!open}>{children}</ul>
+    </>
+  )
+}
+
+function Nav() {
+  const { t } = useSettings()
   const item = (to, icon, label) => <Link className="nav-item" to={to}><Icon name={icon} />{t(label)}</Link>
   return (
     <nav className="nav" aria-label="Main">
@@ -54,21 +67,15 @@ function Nav() {
       <div>
         <p className="nav-label">{t('WORK')}</p>
         {item('/#approach', 'palette', 'Design Approach')}
-        <button type="button" className="nav-item" aria-expanded={open} aria-controls="nav-work" onClick={() => setOpen(!open)}>
-          <Icon name="briefcase" />{t('Selected Work')}<Icon name="chevron-down" size={16} className="nav-caret" />
-        </button>
-        {open && (
-          <ul className="nav-sub" id="nav-work">
-            {works.map(([s, to]) => <li key={s}><NavLink end to={to}>{t(s)}</NavLink></li>)}
-          </ul>
-        )}
+        <NavGroup icon="briefcase" label="Selected Work">
+          {works.map(([s, to]) => <li key={s}><NavLink end to={to}>{t(s)}</NavLink></li>)}
+        </NavGroup>
       </div>
       <div>
         <p className="nav-label">{t('OTHER')}</p>
-        {item('/#contact', 'phone', 'Contact Me')}
-        <ul className="nav-sub">
+        <NavGroup icon="phone" label="Contact Me">
           {contacts.map(([s, href]) => <li key={s}><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{t(s)}</a></li>)}
-        </ul>
+        </NavGroup>
       </div>
     </nav>
   )
