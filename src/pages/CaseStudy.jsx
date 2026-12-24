@@ -1,0 +1,64 @@
+import { useParams } from 'react-router-dom'
+import { BarLink, ImageRow, Img, Metrics, Tags } from '../components/ui'
+import { EcosystemMap, ValueFlow } from '../components/Ecosystem'
+import { cases, moreIds } from '../content/cases'
+import { useSettings } from '../lib/settings'
+import { useMeta } from '../lib/useMeta'
+import NotFound from './NotFound'
+
+function Panel({ title, text, children }) {
+  return <section className="panel"><header><h2>{title}</h2>{text && <p>{text}</p>}</header>{children}</section>
+}
+
+export default function CaseStudy() {
+  const { id } = useParams()
+  const p = Object.hasOwn(cases, id) ? cases[id] : null
+  const { t } = useSettings()
+  useMeta(p?.title)
+  if (!p) return <NotFound />
+  const nextId = moreIds[(moreIds.indexOf(id) + 1) % moreIds.length]
+  const next = p.next ?? [nextId, cases[nextId].crumb, t(cases[nextId].facts[2][1])]
+  return (
+    <div className="case"><div className="wrap">
+      <header className="case-head">
+        <div><h1>{p.title}</h1><p>{t(p.lead)}</p><Tags big list={p.tags} /></div>
+        {p.hero && <div className="case-cover" style={{ '--w': `${p.hero[2]}fr`, width: p.hero[2] }}><Img name={p.hero[0]} alt={t(p.hero[1])} loading="eager" style={{ aspectRatio: `${p.hero[2] - 26} / ${p.hero[3] - 26}` }} /></div>}
+      </header>
+
+      <section className="panel panel-main">
+        <dl className="facts">{p.facts.map(([a, b]) => <div key={a}><dt>{t(a)}</dt><dd>{t(b)}</dd></div>)}</dl>
+        <div className="pair">
+          <article><h2>{t('The Challenge')}</h2><p>{t(p.challenge)}</p></article>
+          <article><h2>{t('The Solution')}</h2><p>{t(p.solution)}</p></article>
+        </div>
+        <Metrics items={p.metrics} />
+        {p.images && <ImageRow images={p.images} className="image-row-case" />}
+      </section>
+
+      {p.ecosystem && <>
+        <Panel title={t('The CoopIn ecosystem')} text={t('Five modules share one set of data, so a member, an admin, a producer and a buyer all work in the same system. Each group only sees the part it needs.')}><EcosystemMap /></Panel>
+        <Panel title={t('How value moves')} text={t('Producers used to depend on middlemen who set the price. I put the cooperative in that position, so the margin goes back to its members.')}><ValueFlow /></Panel>
+      </>}
+
+      {p.did && <Panel title={t('What I did')}>
+        <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num">{t(n)}</span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>
+      </Panel>}
+
+      {p.flow && <Panel title={t(p.flow.title)} text={t(p.flow.text)}>
+        <ol className="steps">{p.flow.steps.map((s, i) => <li className="card" key={s}><div><span className="num">{i + 1}</span><p>{t(s)}</p></div><Img name={`bayaraja-step-${i + 1}`} alt="" width="208" height="429" /></li>)}</ol>
+      </Panel>}
+
+      {p.compare && <Panel title={t(p.compare.title)} text={t(p.compare.text)}><Img className="compare" name={p.compare.image} alt={t(p.compare.alt)} width="2000" height="1000" /></Panel>}
+
+      {p.features && <Panel title={t('Main features')}>
+        <div className="pair pair-wrap">{p.features.map(([a, b]) => <article key={a}><h3>{t(a)}</h3><p>{t(b)}</p></article>)}</div>
+      </Panel>}
+
+      {p.gallery && <Panel title={t('Screens')}>
+        <div className="gallery">{p.gallery.map((g) => <Img key={g} name={`g-${g}`} alt="" />)}</div>
+      </Panel>}
+
+      <BarLink dark to={`/projects/${next[0]}`} title={`${t('Next:')} ${next[1]}`} note={t(next[2])} />
+    </div></div>
+  )
+}

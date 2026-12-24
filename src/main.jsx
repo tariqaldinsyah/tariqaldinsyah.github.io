@@ -1,39 +1,11 @@
-import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import '@fontsource-variable/inter/index.css'
+import '@fontsource-variable/manrope/index.css'
+import '@fontsource-variable/hanken-grotesk/index.css'
+import '@fontsource/gelasio/latin-400-italic.css'
+import '@fontsource/plus-jakarta-sans/latin-400.css'
+import '@fontsource/plus-jakarta-sans/latin-500.css'
+import './styles.css'
+import App from './App'
 
-// Initialize theme before first render to avoid flash
-const savedTheme = localStorage.getItem('theme') || 'dark'
-document.documentElement.setAttribute('data-theme', savedTheme)
-import Lenis from 'lenis'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
-
-const lenis = new Lenis({
-  lerp: 0.1,
-  smoothWheel: true,
-  wheelMultiplier: 1,
-  touchMultiplier: 1.5,
-})
-
-window.__lenis = lenis
-
-lenis.on('scroll', ScrollTrigger.update)
-ScrollTrigger.addEventListener('refresh', () => lenis.resize())
-
-gsap.ticker.add(time => lenis.raf(time * 1000))
-gsap.ticker.lagSmoothing(0)
-
-// Refresh ScrollTrigger positions after preloader restores layout
-window.addEventListener('preloader-done', () => {
-  requestAnimationFrame(() => ScrollTrigger.refresh())
-}, { once: true })
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+createRoot(document.getElementById('root')).render(<App />)
