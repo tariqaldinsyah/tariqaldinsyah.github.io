@@ -732,8 +732,8 @@ a.nav-item { padding-right: 0; }
 
 /* ---------- Blueprint ----------
    One paper for the whole site: 20px squares with a heavier line every 100px. */
-:root { --grid-s: .022; --grid-l: .05; }
-[data-theme='light'] { --grid-s: .035; --grid-l: .07; }
+:root { --grid-s: .01; --grid-l: .024; }
+[data-theme='light'] { --grid-s: .018; --grid-l: .036; }
 main, .hero, .case, .st-card, .eco-map, .ex, .lens-wrap, .mods {
   --paper: linear-gradient(rgb(var(--t) / var(--grid-l)) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(90deg, rgb(var(--t) / var(--grid-l)) 1px, transparent 1px) 0 0 / 100px 100px,
     linear-gradient(rgb(var(--t) / var(--grid-s)) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgb(var(--t) / var(--grid-s)) 1px, transparent 1px) 0 0 / 20px 20px;
@@ -742,7 +742,7 @@ main { background: var(--paper), rgb(var(--b)); }
 .hero, .case, .st-card, .eco-map, .ex, .lens-wrap, .mods { background: var(--paper), rgb(var(--a)); }
 
 /* cover */
-.hero { --grid-s: .035; --grid-l: .09; padding: 68px 40px 40px 68px; background-position: 28px 28px, 28px 28px, 28px 28px, 28px 28px, 0 0; }
+.hero { --grid-s: .015; --grid-l: .036; padding: 68px 40px 40px 68px; background-position: 28px 28px, 28px 28px, 28px 28px, 28px 28px, 0 0; }
 .pp { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .pp > * { position: absolute; left: 0; top: 0; }
 .pp-top, .pp-left { background: rgb(var(--b)); }
@@ -816,7 +816,7 @@ main { background: var(--paper), rgb(var(--b)); }
   .kop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sheet-foot .kop-wide { grid-column: span 1; }
   .sheet-foot .kop > div:nth-child(even) { border-right: 0; } .sheet-foot .kop > div:nth-child(odd) { border-right-width: 1px; }
   .cta .kop { margin-inline: -20px; } .cta .kop > div { padding: 12px 20px; } .cta .kop > div:nth-child(even) { border-right: 0; } .cta .kop > div:nth-child(-n+2) { border-bottom: 1px solid rgb(var(--t) / .4); }
-  .ex-iso { height: auto; width: 150px; } .ex-notes b { font-size: 13px; line-height: 17px; } .ex-notes span { display: none; }
+  .ex-iso { height: auto; width: 150px; }
   .lens-wrap { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .ex-track::after { display: none; } .ex-track > .panel { position: static; } .ex { height: 640px; } }
@@ -825,3 +825,16 @@ main { background: var(--paper), rgb(var(--b)); }
 
 [data-theme='light'] { --soft: rgb(var(--t) / .9); }
 @container page (min-width: 641px) and (max-width: 1080px) { .hero h1 { font-size: clamp(34px, 5cqi, 54px); } }
+
+/* the cover and the sections below share one grid, starting where the rulers meet */
+@container page (min-width: 641px) { main:has(.hero) { background-position: 28px 28px, 28px 28px, 28px 28px, 28px 28px, 0 0; } }
+[data-theme='light'] .hero { --grid-s: .022; --grid-l: .045; }
+
+/* five steps, always one row next to the sidebar */
+@container page (min-width: 641px) and (max-width: 1120px) {
+  .workflow ol, [data-bigtext] .workflow ol { flex-wrap: nowrap; align-items: stretch; gap: 6px; padding: 15px; }
+  .workflow-step, [data-bigtext] .workflow-step { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: flex-start; gap: 10px; padding: 14px 8px; text-align: center; white-space: normal; }
+  .workflow-caret { align-self: center; flex: none; }
+}
+.ex-small .ex-notes b { font-size: 13px; line-height: 17px; }
+.ex-small .ex-notes span { display: none; }

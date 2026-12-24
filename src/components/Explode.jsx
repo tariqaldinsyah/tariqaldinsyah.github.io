@@ -24,8 +24,9 @@ export default function Explode() {
     const clamp = gsap.utils.clamp(0, 1), ease = gsap.parseEase('power2.inOut')
     const st = { t: reduced() ? 1 : 0 }
     const draw = () => {
-      const W = el.clientWidth, H = el.clientHeight, small = W < 700, k = iso.clientWidth / 422, a = ease(clamp(st.t / .4))
-      iso.style.transform = `translateY(${a * (small ? 34 : 50)}px) scale(${1 + a * (small ? 0 : .06)}) rotateX(${a * 56}deg) rotateZ(${a * -38}deg)`
+      const W = el.clientWidth, H = el.clientHeight, small = W < 760, k = iso.clientWidth / 422, tight = small ? 1 : clamp((W - 760) / 380), a = ease(clamp(st.t / .4))
+      iso.style.transform = `translateY(${a * (small ? 34 : 50)}px) scale(${1 + a * (small ? 0 : -.26 + .32 * tight)}) rotateX(${a * 56}deg) rotateZ(${a * -38}deg)`
+      el.classList.toggle('ex-small', small)
       whole.style.opacity = 1 - clamp((st.t - .3) / .12)
       pcs.forEach((p, i) => {
         p.style.transform = `translateZ(${1 + ease(clamp((st.t - .38 - i * .035) / .38)) * pieces[i][7] * k * 1.9}px)`
@@ -34,8 +35,8 @@ export default function Explode() {
       const on = clamp((st.t - .8) / .17), used = { l: 0, r: 0 }, box = el.getBoundingClientRect()
       const spots = pieces.map((z, i) => { const b = pcs[i].getBoundingClientRect(), left = z[8] === 'l'; return { i, left, x: (left ? b.left + b.width * .12 : b.right - b.width * .12) - box.left, y: b.top + b.height / 2 - box.top } }).sort((p, q) => p.y - q.y)
       spots.forEach(({ i, left, x, y }) => {
-        const n = notes[i], g = lines[i], lw = small ? 92 : 200, pad = small ? 12 : 32, slots = small ? (left ? [.08, .5, .72] : [.03, .19, .74]) : [.1, .4, .7]
-        const top = slots[used[left ? 'l' : 'r']++] * H, arm = small ? 56 : 150
+        const n = notes[i], g = lines[i], lw = small ? 92 : 150 + 50 * tight, pad = small ? 12 : 32, slots = small ? (left ? [.08, .5, .72] : [.03, .19, .74]) : [.1, .4, .7]
+        const top = slots[used[left ? 'l' : 'r']++] * H, arm = lw + (small ? 4 : 10)
         n.style.left = `${left ? pad : W - pad - lw}px`; n.style.top = `${top}px`; n.style.width = `${lw}px`; n.style.textAlign = left ? 'left' : 'right'; n.style.opacity = on
         const base = top + n.offsetHeight + 8, sx = left ? pad + arm : W - pad - arm
         g.style.opacity = on
