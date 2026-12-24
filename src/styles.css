@@ -554,10 +554,6 @@ a.nav-item { padding-right: 0; }
 .timeline li::before { transform: scale(calc(.79 * var(--dot, 1))); }
 .timeline li::after { transform: scale(var(--draw, 1)); transform-origin: 0 0; }
 
-.strip { overflow: hidden; margin-bottom: 16px; padding: 12px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.strip-in { display: flex; width: max-content; }
-.strip-in span { display: flex; }
-.strip-in i { padding-right: 48px; font: 500 40px/52px var(--num); letter-spacing: -.02em; color: rgb(var(--t) / .32); white-space: nowrap; }
 
 @media (min-width: 1000px) and (min-height: 700px) {
   .work-card { position: sticky; top: 98px; }

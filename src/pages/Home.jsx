@@ -85,7 +85,6 @@ export default function Home() {
         <ul className="highlights">
           {c.highlights.map(([n, icon, s]) => <li className="card" key={s}><strong><Count>{n}</Count></strong><span><Icon name={icon} />{t(s)}</span></li>)}
         </ul>
-        <div className="strip" aria-hidden="true"><div className="strip-in">{[0, 1].map((k) => <span key={k}>{c.names.map((n) => <i key={n}>{n}</i>)}</span>)}</div></div>
         <BarLink to="/projects" title={t('See all 62 product designs')} note={t('38 websites, 24 mobile apps')} />
       </div></section>
 

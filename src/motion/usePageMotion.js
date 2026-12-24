@@ -74,9 +74,6 @@ export function usePageMotion(root, pathname) {
         const cards = gsap.utils.toArray(el.querySelectorAll('.work-card'))
         cards.slice(0, -1).forEach((c, i) => gsap.to(c, { scale: .94, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 120px', scrub: true } }))
       })
-      // Product names travel only while the page is being scrolled.
-      const strip = el.querySelector('.strip-in')
-      if (strip) gsap.fromTo(strip, { xPercent: 0 }, { xPercent: -32, ease: 'none', scrollTrigger: { trigger: strip.parentNode, start: 'top bottom', end: 'bottom top', scrub: .6 } })
     }, el)
 
     let t
