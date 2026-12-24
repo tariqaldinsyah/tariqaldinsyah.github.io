@@ -36,7 +36,7 @@ const selected = {
       ['2 apps', 'Connected outlets with the sales force who serve them', 'by redesigning the Sales Force app as well, where canvassers approve top ups, check stock and deliver orders.'],
     ],
     flow: { title: 'Buying a product', text: 'Example: an outlet buys pulsa for a customer.', steps: ['Pick a product on home', 'Enter the number and pick an amount', 'Check the order', 'Pay with Saldo and confirm with a PIN'] },
-    compare: { title: 'Before and after', text: 'Outlet stock and digital products now have their own tab, with both balances at the top of the page.', image: 'bayaraja-compare', alt: 'Old BayarAja home next to the new one' },
+    compare: { title: 'Before and after', text: 'Outlet stock and digital products now have their own tab, with both balances at the top of the page.', image: 'bayaraja-versus', alt: 'Old BayarAja home next to the new one' },
     next: ['mykisel-redesign', 'MyKisel', 'Active users up 20% in 3 months'],
   },
   'mykisel-redesign': {
@@ -55,7 +55,7 @@ const selected = {
       ['1 out, 2 in', 'Replaced 1 dead feature with 2 new ones', 'by removing Nebengers and adding E-Cafeteria and member transfer.'],
       ['290', 'Designed 290 screens and states', 'by covering every flow before development started, from checkout to loan details.'],
     ],
-    compare: { title: 'Before and after', text: 'Savings, loans and SHU now have their own cards right under the balance.', image: 'mykisel-compare', alt: 'Old MyKisel home next to the new one' },
+    compare: { title: 'Before and after', text: 'Savings, loans and SHU now have their own cards right under the balance.', image: 'mykisel-versus', alt: 'Old MyKisel home next to the new one' },
     next: ['coopin-ecosystem', 'CoopIn', '3 cooperatives on one platform'],
   },
 }

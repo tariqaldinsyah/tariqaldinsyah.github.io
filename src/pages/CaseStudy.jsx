@@ -47,9 +47,9 @@ export default function CaseStudy() {
         <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num"><Count>{t(n)}</Count></span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>
       </Panel>}
 
-      {p.flow && <Panel title={t(p.flow.title)} text={t(p.flow.text)}>
+      {p.flow && <div className="sf-track"><Panel title={t(p.flow.title)} text={t(p.flow.text)}>
         <ScrollFlow steps={p.flow.steps} />
-      </Panel>}
+      </Panel></div>}
 
       {p.compare && <Panel title={t(p.compare.title)} text={t(p.compare.text)}><Compare image={p.compare.image} alt={p.compare.alt} /></Panel>}
 

@@ -19,8 +19,10 @@ export default function ScrollFlow({ steps }) {
       const shots = gsap.utils.toArray('.sf-phone img')
       gsap.set(shots.slice(1), { clipPath: 'inset(0% 0% 0% 100%)' })
       gsap.set('.sf-tap', { opacity: 1, left: `${TAPS[0][0]}%`, top: `${TAPS[0][1]}%` })
+      const track = el.closest('.sf-track'), panel = track.firstElementChild
+      // the whole panel stays in view while the track behind it scrolls by
       const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
-        trigger: li[0], start: 'center center', endTrigger: li[3], end: 'center center', scrub: .4,
+        trigger: track, start: 'top 88px', end: () => `+=${track.offsetHeight - panel.offsetHeight}`, scrub: .4, invalidateOnRefresh: true,
         onUpdate: (s) => { const n = Math.min(3, Math.floor(s.progress * 3 + .45)); li.forEach((l, i) => l.classList.toggle('now', i === n)) },
       } })
       TAPS.forEach(([x, y], i) => {
@@ -35,7 +37,7 @@ export default function ScrollFlow({ steps }) {
   if (plain) return <ol className="steps">{steps.map((s, i) => <li className="card" key={s}><div><span className="num">{i + 1}</span><p>{t(s)}</p></div><Img name={`bayaraja-step-${i + 1}`} alt="" width="208" height="429" /></li>)}</ol>
   return (
     <div className="sf" ref={ref}>
-      <div className="sf-side"><div className="sf-phone">{steps.map((s, i) => <Img key={s} name={`bayaraja-step-${i + 1}`} alt="" loading="eager" />)}<i className="sf-tap" /></div></div>
+      <div className="sf-phone">{steps.map((s, i) => <Img key={s} name={`bayaraja-step-${i + 1}`} alt="" loading="eager" />)}<i className="sf-tap" /></div>
       <ol className="sf-steps">{steps.map((s, i) => <li key={s}><span className="num">{i + 1}</span><p>{t(s)}</p></li>)}</ol>
     </div>
   )
