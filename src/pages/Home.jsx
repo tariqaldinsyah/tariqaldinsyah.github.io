@@ -132,7 +132,6 @@ export default function Home() {
 
       <section className="band"><div className="wrap">
         <div className="card cta">
-          <ul><li><a href="https://www.linkedin.com/in/tariqaldinsyah" target="_blank" rel="noopener">linkedin.com/in/tariqaldinsyah</a></li><li><a href="https://www.behance.net/tariqaldinsyah" target="_blank" rel="noopener">behance.net/tariqaldinsyah</a></li><li><a href="tel:+62811922857">+62 811 922 857</a></li></ul>
           <h2><a href={`mailto:${c.EMAIL}`}><Words>{t('Interested in working together?')}</Words></a></h2>
           <p><span>©2026 Tariq Aldinsyah Portfolio</span><span>{t('Available for work')}</span></p>
         </div>

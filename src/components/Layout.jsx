@@ -146,7 +146,7 @@ function Nav({ section }) {
       </div>
       <div>
         <p className="nav-label">{t('OTHER')}</p>
-        <NavGroup icon="phone" label="Contact Me" spy="contact">
+        <NavGroup icon="phone" label="Online Presence" spy="contact">
           {contacts.map(([s, href]) => <li key={s}><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{t(s)}</a></li>)}
         </NavGroup>
       </div>

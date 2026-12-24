@@ -245,7 +245,6 @@ main:focus { outline: 0; }
 .presence a > .icon { margin-left: auto; }
 
 .cta { display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 376px; padding: 39px; border-radius: var(--r) var(--R); }
-.cta ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; line-height: 14px; font-weight: 500; text-transform: uppercase; }
 .cta h2 { font-size: 60px; line-height: 1; font-weight: 500; text-align: center; }
 .cta h2 a { text-decoration: underline transparent; text-decoration-thickness: 2px; text-underline-offset: .15em; transition: text-decoration-color .2s; }
 .cta p { display: flex; justify-content: space-between; gap: 24px; width: 100%; line-height: 22px; }
@@ -447,8 +446,7 @@ main:focus { outline: 0; }
   .eco-stack, .flow { padding: 16px; }
   .gallery { columns: 1; }
   .cta { min-height: 320px; gap: 40px; padding: 28px 20px; }
-  .cta ul { flex-direction: column; align-items: center; gap: 16px; }
-  .footer > .wrap { flex-direction: column; }
+    .footer > .wrap { flex-direction: column; }
   .footer li { line-height: 24px; }
   .footer li + li { margin-top: 8px; }
 }
@@ -740,3 +738,5 @@ a.nav-item { padding-right: 0; }
   .mod-app p { margin-top: 8px; font-size: 14px; }
   .eco-seg button { padding: 0 13px; }
 }
+
+.cta h2 { margin-block: auto; }
