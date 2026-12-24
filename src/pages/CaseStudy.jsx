@@ -1,12 +1,15 @@
+import { useLayoutEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { BarLink, ImageRow, Img, Metrics, Tags } from '../components/ui'
-import { EcosystemMap, ValueFlow } from '../components/Ecosystem'
+import { EcosystemExplorer, ValueFlow } from '../components/Ecosystem'
 import Compare from '../components/Compare'
 import ScrollFlow from '../components/ScrollFlow'
 import { cases, moreIds } from '../content/cases'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
 import { Count, Words } from '../motion/text'
+import RakitModule from '../components/RakitModule'
+import { closing } from '../motion/trip'
 import NotFound from './NotFound'
 
 function Panel({ title, text, children }) {
@@ -17,12 +20,15 @@ export default function CaseStudy() {
   const { id } = useParams()
   const p = Object.hasOwn(cases, id) ? cases[id] : null
   const { t } = useSettings()
+  const root = useRef(null)
   useMeta(p?.title)
+  // the way out starts from what is on screen at that moment
+  useLayoutEffect(() => { const node = root.current; return () => { if (node) closing(id, node) } }, [id])
   if (!p) return <NotFound />
   const nextId = moreIds[(moreIds.indexOf(id) + 1) % moreIds.length]
   const next = p.next ?? [nextId, cases[nextId].crumb, t(cases[nextId].facts[2][1])]
   return (
-    <div className="case"><div className="wrap">
+    <div className="case" ref={root}><div className="wrap">
       <header className="case-head">
         <div><h1><Words>{p.title}</Words></h1><p>{t(p.lead)}</p><Tags big list={p.tags} /></div>
         {p.hero && <div className="case-cover" style={{ '--w': `${p.hero[2]}fr`, width: p.hero[2] }}><Img name={p.hero[0]} alt={t(p.hero[1])} loading="eager" style={{ aspectRatio: `${p.hero[2] - 26} / ${p.hero[3] - 26}` }} /></div>}
@@ -39,9 +45,11 @@ export default function CaseStudy() {
       </section>
 
       {p.ecosystem && <>
-        <Panel title={t('The CoopIn ecosystem')} text={t('Five modules share one set of data, so a member, an admin, a producer and a buyer all work in the same system. Each group only sees the part it needs.')}><EcosystemMap /></Panel>
+        <Panel title={t('The CoopIn ecosystem')} text={t('Five modules share one set of data, so a member, an admin, a producer and a buyer all work in the same system. Each group only sees the part it needs.')}><EcosystemExplorer /></Panel>
         <Panel title={t('How value moves')} text={t('Producers used to depend on middlemen who set the price. I put the cooperative in that position, so the margin goes back to its members.')}><ValueFlow /></Panel>
       </>}
+
+      {id === 'rakit-ecosystem' && <Panel title={t('One module, four apps')} text={t('The HR module is designed once. Marissa, iFMC, Harmony and Kamila all run on it.')}><RakitModule /></Panel>}
 
       {p.did && <Panel title={t('What I did')}>
         <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num"><Count>{t(n)}</Count></span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>

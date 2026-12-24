@@ -24,3 +24,8 @@ export function scrollToTarget(el, immediate) {
   if (el) lenis.scrollTo(el, { immediate, force: true, duration: 1.1 })
   else lenis.scrollTo(0, { immediate: true, force: true })
 }
+export function scrollToY(y) {
+  if (!lenis) { window.scrollTo(0, y); return }
+  lenis.resize()
+  lenis.scrollTo(y, { immediate: true, force: true })
+}

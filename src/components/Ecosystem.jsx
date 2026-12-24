@@ -1,9 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createTimeline, stagger, svg } from 'animejs'
 import { Icon, Img } from './ui'
 import { useSettings } from '../lib/settings'
 import { useWidth } from '../lib/useWidth'
-import { reduced } from '../motion/scroll'
+import { gsap, reduced } from '../motion/scroll'
 
 const modules = [
   ['m-education', 'Education', 'Kopedia e-learning'],
@@ -24,6 +24,62 @@ function onSight(el, play) {
   const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); tl = play() } }, { threshold: .25 })
   io.observe(el)
   return () => { io.disconnect(); tl?.revert() }
+}
+
+// Who uses which modules. person and link are positions on the map, the first module is the one the person is linked to.
+const roles = [
+  { name: 'Members', person: 0, link: 0, path: [1, 3, 4, 0], text: 'Members save, borrow, shop and learn from one app.' },
+  { name: 'Admins', person: 1, link: 2, path: [3, 1], text: 'Admins approve members, then run savings and loans from the web dashboard.' },
+  { name: 'Producers', person: 2, link: 1, path: [2, 4], text: 'Producers bid on EcraBid and sell on Ecra.' },
+  { name: 'Business buyers', person: 3, link: 3, path: [4, 2], text: 'Business buyers order on Ecra or open a tender.' },
+]
+
+/* Light up one person's route on the map below, with a dot that walks it. */
+function trace(root, role) {
+  const $ = (q) => [...root.querySelectorAll(q)]
+  const mods = $('.eco-module'), people = $('.eco-user'), spokes = $('.eco-spoke'), links = $('.eco-link')
+  const all = [...mods, ...people, ...spokes, ...links, ...$('.eco-cap, ellipse')]
+  const reset = () => all.forEach((n) => n.classList.remove('lit', 'dim'))
+  if (!role) return reset
+  all.forEach((n) => n.classList.add('dim'))
+  const on = (n) => { n?.classList.remove('dim'); n?.classList.add('lit') }
+  const { person, link, path } = role
+  on(people[person])
+  if (reduced() || !links.length) { path.forEach((m) => { on(mods[m]); on(spokes[m]) }); on(links[link]); return reset }
+  const layer = root.querySelector('.eco-map > svg'), dots = []
+  const tl = gsap.timeline()
+  const run = (line, back, at) => {
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), len = line.getTotalLength(), s = { d: 0 }
+    dot.setAttribute('r', 6); dot.setAttribute('class', 'eco-run'); layer.append(dot); dots.push(dot)
+    tl.set(dot, { opacity: 1 }, at)
+      .to(s, { d: 1, duration: .5, ease: 'power2.inOut', onStart: () => on(line), onUpdate: () => { const p = line.getPointAtLength((back ? 1 - s.d : s.d) * len); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y) } }, at)
+      .set(dot, { opacity: 0 }, at + .5)
+  }
+  run(links[link], true, .1)
+  tl.call(on, [mods[path[0]]], .55)
+  run(spokes[path[0]], true, .65)
+  path.slice(1).forEach((m, k) => { run(spokes[m], false, 1.2 + k * .12); tl.call(on, [mods[m]], 1.65 + k * .12) })
+  return () => { tl.kill(); dots.forEach((d) => d.remove()); reset() }
+}
+
+/* The map with a choice of whose route to follow. */
+export function EcosystemExplorer() {
+  const { t, lang } = useSettings()
+  const ref = useRef(null)
+  const [who, setWho] = useState(-1)
+  useEffect(() => trace(ref.current, roles[who]), [who, lang])
+  const click = (e) => { const u = e.target.closest('.eco-user'); if (u) { const i = [...ref.current.querySelectorAll('.eco-user')].indexOf(u); setWho(i === who ? -1 : i) } }
+  return (
+    <>
+      <div className="eco-pick">
+        <div className="eco-seg" role="group" aria-label={t('Follow one role')}>
+          {[{ name: 'Everyone' }, ...roles].map((r, i) => <button key={r.name} type="button" aria-pressed={who === i - 1} onClick={() => setWho(i - 1)}>{t(r.name)}</button>)}
+        </div>
+        <p aria-live="polite">{t(roles[who]?.text ?? 'Pick a role to see the parts they use.')}</p>
+      </div>
+      <div className="eco-wrap" ref={ref} onClick={click}><EcosystemMap /></div>
+    </>
+  )
 }
 
 const MIN = 890 // below this the map and the flow are stacked

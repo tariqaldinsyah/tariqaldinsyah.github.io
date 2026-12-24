@@ -2,13 +2,14 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { flushSync } from 'react-dom'
 import { AnimatePresence, domAnimation, LazyMotion, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon, Img } from './ui'
 import Inspector from './Inspector'
 import { useSettings } from '../lib/settings'
 import { CV, contacts, footerText } from '../content/site'
 import { cases } from '../content/cases'
 import { lockScroll, reduced, startLenis } from '../motion/scroll'
+import { cameFrom } from '../motion/trip'
 import { usePageMotion } from '../motion/usePageMotion'
 
 const works = [['MyKisel', '/projects/mykisel-redesign'], ['CoopIn', '/projects/coopin-ecosystem'], ['BayarAja', '/projects/bayaraja'], ['All Projects', '/projects']]
@@ -171,11 +172,12 @@ function useSection(pathname) {
 
 function Crumbs() {
   const { t } = useSettings()
-  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const { pathname, state } = useLocation()
   if (pathname === '/') return <p className="crumbs"><b>{t('Home')}</b></p>
   const id = pathname.split('/').filter(Boolean)[1]
   const here = !id && pathname.startsWith('/projects') ? t('All Projects') : cases[id]?.crumb ?? t('Page not found')
-  return <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">{t('Home')}</Link><span aria-hidden="true">&gt;</span><b aria-current="page">{here}</b></nav>
+  return <nav className="crumbs" aria-label="Breadcrumb"><Link to="/" onClick={(e) => { if (id && state?.card && cameFrom(id) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); navigate(-1) } }}>{t('Home')}</Link><span aria-hidden="true">&gt;</span><b aria-current="page">{here}</b></nav>
 }
 
 function Footer() {

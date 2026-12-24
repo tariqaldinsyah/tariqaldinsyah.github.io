@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { animate, stagger } from 'animejs'
 import { gsap, reduced, ScrollTrigger } from './scroll'
+import { arrive } from './trip'
 
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
 const RISE = [
@@ -33,22 +34,28 @@ export function usePageMotion(root, pathname) {
     if (reduced()) return
     const el = root.current
     const hero = el.querySelector('.hero')
+    const trip = arrive(el, pathname)
+    // coming back: everything down to the bottom of the screen has been seen already
+    const seen = trip?.skip === 'seen' ? (n) => n.getBoundingClientRect().top < innerHeight : (n) => trip?.skip.includes(n)
+    let gone = false
     const pending = new Set()
     let io
     const ctx = gsap.context(() => {
-      if (hero) {
+      if (hero && !trip) {
         const q = gsap.utils.selector(hero)
         gsap.timeline({ defaults: { ease: 'power4.out' } })
           .from(q('.word > span'), { yPercent: 115, duration: 1, stagger: .07 })
           .from(q('em'), { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power2.out', clearProps: 'opacity,filter' }, .25)
           .from(q('.hero-copy > p, .hero-actions > *'), { opacity: 0, y: 18, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .45)
           .from(q('.metric'), { opacity: 0, y: 44, duration: .9, stagger: .09, clearProps: 'transform,opacity' }, .55)
+      }
+      if (hero) {
         gsap.to(hero, { '--drift': '70px', ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } })
       }
 
-      const rise = [...el.querySelectorAll(RISE)]
-      const veil = [...el.querySelectorAll(UNVEIL)]
-      const heads = [...el.querySelectorAll(HEADS)].filter((n) => !hero?.contains(n))
+      const rise = [...el.querySelectorAll(RISE)].filter((n) => !seen(n))
+      const veil = [...el.querySelectorAll(UNVEIL)].filter((n) => !seen(n))
+      const heads = [...el.querySelectorAll(HEADS)].filter((n) => !hero?.contains(n) && !seen(n))
       gsap.set(rise, { opacity: 0, y: 28 })
       gsap.set(veil, { opacity: 0, clipPath: 'inset(12% 6% 12% 6% round 24px)' })
       heads.forEach((n) => gsap.set(n.querySelectorAll('.word > span'), { yPercent: 115 }))
@@ -67,7 +74,8 @@ export function usePageMotion(root, pathname) {
           if (pics.length) gsap.to(pics, { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, stagger: .1, ease: 'power3.inOut', clearProps: 'clipPath,opacity' })
         })
       }, { rootMargin: '0px 0px -7% 0px' })
-      pending.forEach((n) => io.observe(n))
+      const watch = () => { if (!gone) pending.forEach((n) => io.observe(n)) }
+      if (trip?.wait) trip.wait.then(watch); else watch()
 
       // Selected Work: each card pins, and steps back as the next one slides over it.
       gsap.matchMedia().add('(min-width: 1000px) and (min-height: 700px)', () => {
@@ -82,6 +90,6 @@ export function usePageMotion(root, pathname) {
     // printing shows the whole page
     const show = () => { pending.forEach((n) => { gsap.set([n, ...n.querySelectorAll('.word > span')], { clearProps: 'all' }) }); pending.clear() }
     addEventListener('beforeprint', show)
-    return () => { clearTimeout(t); ro.disconnect(); io?.disconnect(); removeEventListener('beforeprint', show); ctx.revert() }
+    return () => { gone = true; clearTimeout(t); ro.disconnect(); io?.disconnect(); removeEventListener('beforeprint', show); ctx.revert() }
   }, [root, pathname])
 }
