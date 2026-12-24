@@ -17,8 +17,8 @@
 }
 [data-theme='dark'] { --a: 0 41 68; --b: 1 23 40; --l: 14 62 96; --m: 160 184 205; --mark: 1 23 40; }
 [data-theme='light'] {
-  --a: 255 255 255; --b: 241 245 246; --l: 226 234 241; --t: 14 40 76; --m: 78 98 124; --chart: 35 81 151;
-  --mark: 226 234 241; --em: linear-gradient(90deg, #1b4789, #3a7fd0); --line: .1; color-scheme: light;
+  --a: 255 255 255; --b: 238 243 250; --l: 220 230 244; --t: 35 81 151; --m: 74 107 158; --chart: 35 81 151;
+  --mark: 226 234 241; --em: linear-gradient(90deg, #235197, #3a7fd0); --line: .1; color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -822,3 +822,6 @@ main { background: var(--paper), rgb(var(--b)); }
 @media (prefers-reduced-motion: reduce) { .ex-track::after { display: none; } .ex-track > .panel { position: static; } .ex { height: 640px; } }
 @container page (max-width: 900px) and (min-width: 641px) { .sheet .case-cover { width: 40% !important; } }
 .sheet .case-cover img { width: 100%; }
+
+[data-theme='light'] { --soft: rgb(var(--t) / .9); }
+@container page (min-width: 641px) and (max-width: 1080px) { .hero h1 { font-size: clamp(34px, 5cqi, 54px); } }

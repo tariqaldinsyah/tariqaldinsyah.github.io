@@ -30,7 +30,7 @@ export default function Paper() {
     rule(); put()
     const ro = new ResizeObserver(rule); ro.observe(host)
     host.addEventListener('pointermove', move)
-    const t = setTimeout(() => go(host.clientWidth * .74, Math.min(host.clientHeight * .5, innerHeight * .5), 1.6), reduced() ? 0 : 900)
+    const t = setTimeout(() => go(host.clientWidth * .74, (() => { const q = host.querySelector('.hero-actions').getBoundingClientRect(), n = host.querySelector('.metrics').getBoundingClientRect(); return (q.bottom + n.top) / 2 - host.getBoundingClientRect().top })(), 1.6), reduced() ? 0 : 900)
     return () => { clearTimeout(t); ro.disconnect(); host.removeEventListener('pointermove', move); gsap.killTweensOf(p) }
   }, [])
   return (
