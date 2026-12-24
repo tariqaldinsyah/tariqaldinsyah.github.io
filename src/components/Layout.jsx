@@ -1,9 +1,10 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { AnimatePresence, domAnimation, LazyMotion, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Icon, Img } from './ui'
+import Inspector from './Inspector'
 import { useSettings } from '../lib/settings'
 import { CV, contacts, footerText } from '../content/site'
 import { cases } from '../content/cases'
@@ -24,6 +25,16 @@ function Brand({ className = '' }) {
 function CvLink({ className }) {
   const { t } = useSettings()
   return <a className={className} href={CV} target="_blank" rel="noopener"><Icon name="file-text" />{t('Download CV')}</a>
+}
+
+/* A cursor on a selected frame, drawn for this button only. */
+function InspectButton({ on, set, label }) {
+  const { t } = useSettings()
+  return (
+    <button type="button" className="inspect-button" aria-pressed={on} aria-label={t('Design mode')} title={t('Design mode')} onClick={() => set(!on)}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 18H5M5 15V7M8 5h8M18 8v2M4 4h2v2H4zM17 4h2v2h-2zM4 17h2v2H4zM11.5 11.5l8.5 3-3.7 1.8L14.500 20z" /></svg>{label && t('Design mode')}
+    </button>
+  )
 }
 
 function Switches() {
@@ -205,6 +216,8 @@ export default function Layout() {
   const home = loc.pathname === '/'
 
   const main = useRef(null)
+  const [inspect, setInspect] = useState(false)
+  const stopInspect = useCallback(() => setInspect(false), [])
   const section = useSection(loc.pathname)
 
   useEffect(() => { drawer.current?.close() }, [loc])
@@ -222,16 +235,18 @@ export default function Layout() {
         <header className={`topbar${home ? ' topbar-home' : ''}`}>
           <Brand className="only-small" />
           <Crumbs />
-          <div className="topbar-tools"><Switches /><CvLink className="cv-button" /></div>
+          <div className="topbar-tools"><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
           <button type="button" className="icon-button only-small" aria-label={t('Open menu')} onClick={() => { drawer.current.showModal(); lockScroll(true) }}><Icon name="menu" /></button>
         </header>
         <main id="main" tabIndex={-1} ref={main}><Outlet /></main>
         <Footer />
       </div>
+      <Inspector on={inspect} off={stopInspect} />
       <dialog className="drawer" ref={drawer} aria-label="Menu" onClose={() => lockScroll(false)} onClick={(e) => { if (e.target === drawer.current) drawer.current.close() }}>
         <div className="drawer-in">
           <div className="drawer-head"><Brand /><button type="button" className="icon-button" aria-label={t('Close menu')} onClick={() => drawer.current.close()}><Icon name="close" /></button></div>
           <Switches />
+          <InspectButton label on={inspect} set={(v) => { setInspect(v); drawer.current.close() }} />
           <Nav />
           <CvLink className="cv-button" />
         </div>

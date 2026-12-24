@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { BarLink, Icon, ImageRow, Img, Metrics, Tags } from '../components/ui'
 import Radar from '../components/Radar'
+import SketchToUI from '../components/SketchToUI'
 import Pill from '../motion/Pill'
 import { Count, Words } from '../motion/text'
 import { useSettings } from '../lib/settings'
@@ -70,6 +71,7 @@ export default function Home() {
             <Fragment key={s}>{i > 0 && <li className="workflow-caret" aria-hidden="true"><Icon name="chev16" size={16} /></li>}<li className="workflow-step"><span className="icon-box"><Icon name={icon} size={40} /></span>{t(s)}</li></Fragment>
           ))}</ol>
         </div>
+        <SketchToUI />
         <div className="approach">
           {c.approach.map((a) => (
             <article className="card" key={a.title}>

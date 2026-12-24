@@ -55,6 +55,7 @@ const selected = {
       ['1 out, 2 in', 'Replaced 1 dead feature with 2 new ones', 'by removing Nebengers and adding E-Cafeteria and member transfer.'],
       ['290', 'Designed 290 screens and states', 'by covering every flow before development started, from checkout to loan details.'],
     ],
+    compare: { title: 'Before and after', text: 'Savings, loans and SHU now have their own cards right under the balance.', image: 'mykisel-compare', alt: 'Old MyKisel home next to the new one' },
     next: ['coopin-ecosystem', 'CoopIn', '3 cooperatives on one platform'],
   },
 }

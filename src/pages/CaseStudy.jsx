@@ -1,6 +1,8 @@
 import { useParams } from 'react-router-dom'
 import { BarLink, ImageRow, Img, Metrics, Tags } from '../components/ui'
 import { EcosystemMap, ValueFlow } from '../components/Ecosystem'
+import Compare from '../components/Compare'
+import ScrollFlow from '../components/ScrollFlow'
 import { cases, moreIds } from '../content/cases'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
@@ -46,10 +48,10 @@ export default function CaseStudy() {
       </Panel>}
 
       {p.flow && <Panel title={t(p.flow.title)} text={t(p.flow.text)}>
-        <ol className="steps">{p.flow.steps.map((s, i) => <li className="card" key={s}><div><span className="num">{i + 1}</span><p>{t(s)}</p></div><Img name={`bayaraja-step-${i + 1}`} alt="" width="208" height="429" /></li>)}</ol>
+        <ScrollFlow steps={p.flow.steps} />
       </Panel>}
 
-      {p.compare && <Panel title={t(p.compare.title)} text={t(p.compare.text)}><Img className="compare" name={p.compare.image} alt={t(p.compare.alt)} width="2000" height="1000" /></Panel>}
+      {p.compare && <Panel title={t(p.compare.title)} text={t(p.compare.text)}><Compare image={p.compare.image} alt={p.compare.alt} /></Panel>}
 
       {p.features && <Panel title={t('Main features')}>
         <div className="pair pair-wrap">{p.features.map(([a, b]) => <article key={a}><h3>{t(a)}</h3><p>{t(b)}</p></article>)}</div>
