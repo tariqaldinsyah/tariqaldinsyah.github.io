@@ -2,6 +2,7 @@ import { useLayoutEffect } from 'react'
 import { animate, stagger } from 'animejs'
 import { gsap, reduced, ScrollTrigger } from './scroll'
 import { arrive } from './trip'
+import { drawTimeline } from './timeline'
 import { DRAFT, clear, draft, prepare } from './draft'
 
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
@@ -22,11 +23,7 @@ function detail(el) {
   const steps = el.querySelectorAll('.workflow-step, .workflow-caret')
   if (steps.length) animate(steps, { opacity: [0, 1], translateX: [-14, 0], delay: stagger(90, { start: 200 }), duration: 520, ease: 'out(4)' })
   if (el.matches('.kop')) gsap.from(el.querySelectorAll('dd'), { yPercent: 115, duration: .5, stagger: .05, delay: .25, ease: 'power3.out', clearProps: 'transform' })
-  if (el.matches('.timeline')) {
-    gsap.fromTo(el.children, { '--dot': 0 }, { '--dot': 1, duration: .45, stagger: .16, ease: 'back.out(2)' })
-    gsap.fromTo(el.children, { '--draw': 0 }, { '--draw': 1, duration: .5, stagger: .16, delay: .12, ease: 'power2.inOut' })
-    gsap.fromTo(el.querySelectorAll('.year, li > div'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, stagger: .08, delay: .1, ease: 'power3.out', clearProps: 'transform,opacity' })
-  }
+  if (el.matches('.timeline')) drawTimeline(el)
 }
 
 const words = (el) => gsap.fromTo(el.querySelectorAll('.word > span'), { yPercent: 115 }, { yPercent: 0, duration: .8, stagger: .055, ease: 'power4.out', clearProps: 'transform' })

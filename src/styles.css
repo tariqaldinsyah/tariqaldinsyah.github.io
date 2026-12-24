@@ -847,3 +847,16 @@ main { background: var(--paper), rgb(var(--b)); }
 
 /* the Indonesian headline is longer: a slightly smaller size keeps it on two lines */
 @container page (min-width: 641px) { :lang(id) .hero h1 { font-size: clamp(28px, 4.4cqi, 60px); } }
+
+/* education: the plotter head, and a slow pulse on the school still in progress */
+.plotter { position: absolute; left: 0; top: 0; z-index: 3; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.plotter::before, .plotter::after { content: ''; position: absolute; background: rgb(var(--chart)); }
+.plotter::before { left: -.5px; top: -16px; width: 1px; height: 32px; }
+.plotter::after { left: -16px; top: -.5px; width: 32px; height: 1px; }
+.plotter i { position: absolute; left: 6px; top: 7px; padding: 2px 6px; border-radius: 3px; background: rgb(var(--chart)); color: rgb(var(--b)); font-size: 11px; line-height: 16px; font-weight: 500; font-style: normal; font-variant-numeric: tabular-nums; }
+.timeline li:last-child::after { content: ''; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border: 1px solid rgb(var(--t)); border-radius: 50%; opacity: 0; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .timeline li:last-child::after { animation: still-going 2.8s ease-out infinite; }
+  @keyframes still-going { 0% { transform: scale(.5); opacity: calc(.7 * var(--dot, 1)); } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+}
+@container page (max-width: 640px) { .plotter i { display: none; } }
