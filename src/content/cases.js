@@ -2,18 +2,18 @@
 const selected = {
   'coopin-ecosystem': {
     crumb: 'CoopIn Ecosystem', title: 'CoopIn Ecosystem',
-    lead: 'Brought 3 cooperatives and 7,000+ members onto one savings, loans and membership platform by writing the requirements from scratch and designing its web and mobile apps in a 12-person team.',
+    lead: 'Brought 3 cooperatives and 7,000+ members onto one savings, loans and membership platform by writing the requirements from scratch and designing its web and mobile apps with a team of 12 developers.',
     tags: ['Product Design', 'System Analysis', 'Requirement Writing', 'Web and Mobile UI', 'User Flow', 'Client Presentation'],
     hero: ['coopin-hero', 'CoopIn landing page on a laptop', 434.61, 239],
-    facts: [['Role', 'Product Designer and System Analyst'], ['Team', '12 engineers'], ['Platform', 'Web dashboard and mobile app'], ['Used by', 'Koperasi Telkomsel, Koperasi JNE, Klik Digital']],
+    facts: [['Role', 'Product Designer and System Analyst'], ['Team', '12 developers'], ['Platform', 'Web dashboard and mobile app'], ['Used by', 'Koperasi Telkomsel, Koperasi JNE, Klik Digital']],
     challenge: 'Kisel already had an app for the Telkomsel cooperative, but it was tailor-made for that one client and could not be sold to another. Many other cooperatives still kept members, savings and loans in spreadsheets.',
     solution: 'One platform with two sides. Admins manage members, savings, loans and profit sharing on a web dashboard. Members check savings, apply for loans, shop and pay bills in a mobile app.',
-    metrics: [['3', 'cooperatives onboarded'], ['7,000+', 'members across the 3 cooperatives'], ['12', 'people on the delivery team'], ['4', 'designs: admin web, landing page, member app, JNE version']],
+    metrics: [['3', 'cooperatives onboarded'], ['7,000+', 'members across the 3 cooperatives'], ['12', 'developers on the team'], ['4', 'designs: admin web, landing page, member app, JNE version']],
     images: [[366, 'coopin-screens', 'CoopIn member app: meetings, e-learning, marketplace and home screens'], [284, 'coopin-phone', 'CoopIn member app home with balance and savings'], [465, 'coopin-monitor-d', 'CoopIn admin dashboard with members and savings']],
     ecosystem: true,
     did: [
       ['3', 'Moved from 1 client to 3 cooperatives', 'by turning a tailor-made app into shared savings, loans and membership modules that each cooperative can use.'],
-      ['11', 'Gave 11 engineers one specification to build from', 'by writing the requirements myself before design, then covering product design, UI and UX.'],
+      ['12', 'Gave 12 developers one specification to build from', 'by writing the requirements myself before design, then covering product design, UI and UX.'],
       ['2', 'Connected members to 2 commerce platforms, Ecra Bid and Ecra E-Commerce', 'by designing the path from the cooperative app into shopping and procurement.'],
       ['4', 'Kept 4 designs consistent across web and mobile', 'by using one component library for the dashboard, the landing page, the member app and the JNE version.'],
     ],

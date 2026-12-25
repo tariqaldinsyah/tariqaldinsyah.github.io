@@ -53,7 +53,7 @@ export const achievements = [
 
 // number, what changed, how, product, page. The first one is the wide card.
 export const impact = [
-  ['3', 'cooperatives share a platform that started as an app for one client', 'I wrote the requirements and designed the savings, loans and membership modules with 11 engineers.', 'CoopIn', 'coopin-ecosystem'],
+  ['3', 'cooperatives share a platform that started as an app for one client', 'I wrote the requirements and designed the savings, loans and membership modules with 12 developers.', 'CoopIn', 'coopin-ecosystem'],
   ['20%', 'more active users in 3 months', 'From interviews with 50 employees', 'MyKisel', 'mykisel-redesign'],
   ['7,000+', 'employees ask for IT help in one place', 'Across 6 companies', 'Dira', 'dira-helpdesk'],
   ['4', 'HR apps run on one module', 'Reused by 4 companies', 'Rakit', 'rakit-ecosystem'],
@@ -71,7 +71,7 @@ export const approach = [
   { art: ['lamp', 91], title: 'Understand Business & User Problems', text: 'Interviewed 50 Telkomsel employees before the MyKisel redesign, and observed 20 to 30 cooperatives and MSMEs before scoping BayarAja POS.', tags: ['Stakeholder Alignment', 'Problem Discovery', 'Business Goals', 'User Needs'] },
   { art: ['ruler', 118], title: 'Research & Define Experience', text: 'Wrote the CoopIn requirements from scratch as system analyst, covering savings, loans and membership for 3 cooperatives.', tags: ['User Flow', 'Information Architecture', 'UX Mapping', 'System Thinking'] },
   { art: ['compass', 67], title: 'Design Scalable Solution', text: 'Designed Rakit as reusable modules. One HR module now runs in 4 apps: Marissa, iFMC, Harmony and Kamila.', tags: ['Wireframing', 'Design Systems', 'Modular UI', 'Scalability'] },
-  { art: ['grid', 100], title: 'Collaborate & Iterate', text: 'Worked in a 12-person team on CoopIn: 11 people across back end, front end, database and infra, plus me on analysis and design.', tags: ['Cross Functional Collaboration', 'Iteration', 'Product Discussion', 'Design Handoff'] },
+  { art: ['grid', 100], title: 'Collaborate & Iterate', text: 'Worked with 12 developers on CoopIn across back end, front end, database and infra, while I handled analysis and design.', tags: ['Cross Functional Collaboration', 'Iteration', 'Product Discussion', 'Design Handoff'] },
   { art: ['circle', 106], title: 'Validate & Improve', text: 'Tracked active users after the MyKisel release: up 20% in 3 months. Tested BayarAja SF in the field and surveyed outlets.', tags: ['Feedback Loop', 'Usability Improvement', 'User Experience Optimization'] },
 ]
 
