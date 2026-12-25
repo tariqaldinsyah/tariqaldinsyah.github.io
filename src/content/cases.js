@@ -163,7 +163,7 @@ const campus = {
     sheet: 'Final project, ITS',
     challenge: 'When the power fails, a cell tower battery lasts about 1 hour. In Jakarta, 14 mobile units carry generators to the towers by car. Many towers stand in alleys or on top of houses, so technicians park far away and run long cables, and residents complain about the noise.',
     solution: 'An electric three-wheeler that carries lithium batteries instead of a generator. The closed box holds the battery rack, cables and tools, and each side opens with its own doors. It runs quietly and fits where only motorcycles can go.',
-    metrics: [['3 to 4', 'hours of backup from a 48 V, 300 Ah battery'], ['5', 'backup power technicians interviewed'], ['17', 'production stages, from April to September 2023'], ['46', 'pages of idea and detail sketches']],
+    metrics: [['300 Ah', 'battery at 48 V, enough for 3 to 4 hours of backup'], ['5', 'backup power technicians interviewed'], ['17', 'production stages, from April to September 2023'], ['46', 'pages of idea and detail sketches']],
     images: [[366, 'mlbp-rider', 'Trike with a seated rider figure to check the riding position'], [366, 'mlbp-open', 'Trike from behind with the battery and storage doors open'], [366, 'mlbp-exploded', 'Trike taken apart: box, battery rack, body and frame']],
     stages: { title: 'From sketch to a working vehicle', text: 'The same trike in four stages.', items: [
       ['mlbp-stage-1', 'Sketch', 'Setting the shape of the box, body and doors.'],
