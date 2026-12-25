@@ -527,8 +527,6 @@ export const id = {
   "37 websites, 24 mobile apps and 4 other projects. 62 were made at Kisel Group between 14 August 2024 and 22 December 2026, and 3 are industrial design projects from campus. Four of them have a full case study: CoopIn, BayarAja, MyKisel and Rakit.": "Isinya 37 website, 24 aplikasi mobile, dan 4 proyek lainnya. Sebanyak 62 dibuat di Kisel Group sejak 14 Agustus 2024 sampai 22 Desember 2026, dan 3 adalah proyek desain produk industri dari masa kuliah. Empat di antaranya punya studi kasus lengkap: CoopIn, BayarAja, MyKisel, dan Rakit.",
   "products designed, from fintech to electric vehicles": "produk sudah saya desain, dari fintech sampai kendaraan listrik",
   "Other Projects": "Proyek Lainnya",
-  "See all 65 product designs": "Lihat semua 65 desain produk",
-  "37 websites, 24 mobile apps, 4 other projects": "37 website, 24 aplikasi mobile, 4 proyek lainnya",
   "All 65 Projects": "Semua 65 Proyek",
   "65 product designs": "65 desain produk",
   "Other projects": "Proyek lainnya",
@@ -664,4 +662,5 @@ export const id = {
   "To follow": "Menyusul",
   "Previous quote": "Kutipan sebelumnya",
   "Next quote": "Kutipan berikutnya",
+  "See all projects": "Lihat semua proyek",
 }

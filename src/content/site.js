@@ -79,10 +79,6 @@ export const approach = [
   { art: ['circle', 106], title: 'Validate & Improve', text: 'Tracked active users after the MyKisel release: up 20% in 3 months. Tested BayarAja SF in the field and surveyed outlets.', tags: ['Feedback Loop', 'Usability Improvement', 'User Experience Optimization'] },
 ]
 
-export const highlights = [
-  ['65', 'flag', 'Product Designs'], ['37', 'laptop', 'Websites'], ['24', 'mobile', 'Mobile Apps'], ['4', 'star', 'Other Projects'],
-]
-
 // name in the list, short result, sentence under the picture
 export const selected = [
   { id: 'coopin-ecosystem', name: 'CoopIn', short: '3 cooperatives on one platform', image: 'coopin-hero',

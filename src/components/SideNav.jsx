@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import { Link, NavLink, useLocation } from 'react-router-dom'
@@ -6,7 +7,7 @@ import { Icon, Img } from './ui'
 import { useSettings } from '../lib/settings'
 import { contacts, selected } from '../content/site'
 
-const about = [['/#about', 'user', 'About Me'], ['/#education', 'book', 'Education Journey'], ['/#achievement', 'certificate', 'Achievement & Certificate']]
+const about = [['/#about', 'user', 'About Me'], ['/#education', 'book', 'Education Journey'], ['/#achievement', 'certificate', 'Achievement & Certificate'], ['/#approach', 'palette', 'Design Approach']]
 const reach = { Mail: ['mail', 38], Phone: ['phone', 20], TikTok: ['tiktok', 38], Behance: ['behance', 20], LinkedIn: ['in', 18], Threads: ['threads', 38], Instagram: ['ig', 18] }
 const out = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
 const spy = (to) => to.slice(2)
@@ -47,7 +48,7 @@ function Glide({ box }) {
 
 function Works() {
   const { t } = useSettings()
-  return <ul className="side-works">{selected.map((w) => <li key={w.id}><NavLink to={`/projects/${w.id}`}><Img name={w.image} alt="" /><span><b>{w.name}</b>{t(w.short)}</span></NavLink></li>)}</ul>
+  return <ul className="side-works">{selected.map((w) => <li key={w.id}><NavLink to={`/projects/${w.id}`}><Img name={`t-${w.id}-w`} alt="" /><span><b>{w.name}</b>{t(w.short)}</span></NavLink></li>)}</ul>
 }
 const All = () => { const { t } = useSettings(); return <NavLink end to="/projects" className="side-all">{t('All 65 Projects')}<Icon name="chev16" size={16} /></NavLink> }
 const Reach = ({ names, label }) => { const { t } = useSettings(); return <ul className={label ? 'side-list' : 'side-reach'}>{contacts.filter(([n]) => !names || names.includes(n)).map(([n, href]) => <li key={n}><a href={href} aria-label={label ? undefined : t(n)} title={label ? undefined : t(n)} {...out(href)}><span className="side-ic"><Icon name={reach[n][0]} size={reach[n][1]} /></span>{label && t(n)}</a></li>)}</ul> }
@@ -63,13 +64,13 @@ export function FullNav({ section }) {
     <nav className="side-full" aria-label="Main" ref={ref} onPointerOver={over} onPointerLeave={leave}>
       <Glide box={box} />
       <div><p className="nav-label">{t('Profile')}</p>{about.map(item)}</div>
-      <div><p className="nav-label">{t('Work')}</p>{item(['/#approach', 'palette', 'Design Approach'])}<Works /><All /></div>
+      <div><p className="nav-label">{t('Selected Work')}</p><Works /><All /></div>
       <div className="side-end"><p className="nav-label">{t('Online Presence')}</p><Reach /></div>
     </nav>
   )
 }
 
-/* A rail button with a panel beside it. Opens on hover, click or Enter; stays open while the pointer is on the way to it. */
+/* A rail button with a panel beside it. The panel lives outside the menu, because Safari cuts off whatever sticks out of it. Opens on hover, click or Enter; stays open while the pointer is on the way to it. */
 function Fly({ icon, label, here, children }) {
   const { t } = useSettings()
   const { pathname } = useLocation()
@@ -92,7 +93,7 @@ function Fly({ icon, label, here, children }) {
   }, [at])
   useEffect(() => {
     if (!at) return
-    const away = (e) => { if (!root.current.contains(e.target)) close() }
+    const away = (e) => { if (!root.current.contains(e.target) && !panel.current?.contains(e.target)) close() }
     const key = (e) => { if (e.key === 'Escape') { close(); root.current.querySelector('button').focus() } }
     addEventListener('pointerdown', away); addEventListener('keydown', key); addEventListener('focusin', away)
     return () => { removeEventListener('pointerdown', away); removeEventListener('keydown', key); removeEventListener('focusin', away) }
@@ -100,7 +101,7 @@ function Fly({ icon, label, here, children }) {
   return (
     <div className="fly-root" ref={root} onPointerEnter={(e) => { if (e.pointerType === 'mouse') open() }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') close(180) }}>
       <button type="button" className="rail-item" aria-label={t(label)} aria-expanded={!!at} aria-controls={id} data-here={here || undefined} onClick={(e) => { if (!at) open(); else if (e.detail === 0 || e.nativeEvent.pointerType !== 'mouse') close() }}><Icon name={icon} /></button>
-      {at && <div className="fly" id={id} ref={panel} style={{ left: at.left }}><p>{t(label)}</p>{children}</div>}
+      {at && createPortal(<div className="fly" id={id} ref={panel} style={{ left: at.left }}><p>{t(label)}</p>{children}</div>, document.body)}
     </div>
   )
 }
@@ -116,7 +117,7 @@ export function Rail({ section }) {
     <nav className="rail" aria-label="Main" ref={ref} onPointerOver={(e) => { if (!e.target.closest('.fly')) over(e) }} onPointerLeave={leave}>
       <Glide box={box} />
       {about.map(item)}
-      {item(['/#approach', 'palette', 'Design Approach'])}
+      <hr />
       <Fly icon="briefcase" label="Selected Work" here={section === 'work' || pathname.startsWith('/projects')}><Works /><All /></Fly>
       <span className="rail-gap" />
       <Fly icon="phone" label="Online Presence" here={section === 'contact'}><Reach label /></Fly>
@@ -124,14 +125,19 @@ export function Rail({ section }) {
     </nav>
   )
 }
-// the name sits beside the rail, so it is placed by hand when it appears
+/* The name of a rail icon, shown beside the menu. Outside of it for the same reason as the panel. */
 function Tip({ children }) {
   const ref = useRef(null)
+  const [at, setAt] = useState(null)
   useEffect(() => {
-    const n = ref.current, a = n.parentElement
-    const put = () => { const r = a.getBoundingClientRect(); n.style.left = `${r.right + 24}px`; n.style.top = `${r.top + r.height / 2}px` }
-    a.addEventListener('pointerenter', put); a.addEventListener('focus', put)
-    return () => { a.removeEventListener('pointerenter', put); a.removeEventListener('focus', put) }
+    const a = ref.current.parentElement
+    const show = () => { const r = a.getBoundingClientRect(); setAt({ left: r.right + 24, top: r.top + r.height / 2 }) }
+    const focus = () => { if (a.matches(':focus-visible')) show() }
+    const hide = () => setAt(null)
+    const enter = (e) => { if (e.pointerType === 'mouse') show() }
+    a.addEventListener('pointerenter', enter); a.addEventListener('focus', focus)
+    for (const n of ['pointerleave', 'blur', 'click']) a.addEventListener(n, hide)
+    return () => { a.removeEventListener('pointerenter', enter); a.removeEventListener('focus', focus); for (const n of ['pointerleave', 'blur', 'click']) a.removeEventListener(n, hide) }
   }, [])
-  return <span className="tip" ref={ref} aria-hidden="true">{children}</span>
+  return <span ref={ref} hidden>{at && createPortal(<span className="tip" style={at} aria-hidden="true">{children}</span>, document.body)}</span>
 }

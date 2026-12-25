@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { BarLink, Icon, Img, Metrics, Tags } from '../components/ui'
+import { Icon, Img, Metrics, Tags } from '../components/ui'
 import SkillBoard from '../components/Radar'
 import SelectedWork from '../components/SelectedWork'
 import SketchToUI from '../components/SketchToUI'
 import Workflow from '../components/Workflow'
+import ProjectWall from '../components/ProjectWall'
 import Quotes from '../components/Quotes'
 import Paper from '../components/Paper'
 import { TitleBlock } from '../components/Sheet'
@@ -89,10 +90,7 @@ export default function Home() {
 
       <section className="band"><div className="wrap">
         <h2><Words>{t('Projects Highlight')}</Words></h2>
-        <ul className="highlights">
-          {c.highlights.map(([n, icon, s]) => <li className="card" key={s}><strong><Count>{n}</Count></strong><span><Icon name={icon} />{t(s)}</span></li>)}
-        </ul>
-        <BarLink to="/projects" title={t('See all 65 product designs')} note={t('37 websites, 24 mobile apps, 4 other projects')} />
+        <ProjectWall />
       </div></section>
 
       <section id="work" className="band"><div className="wrap work">

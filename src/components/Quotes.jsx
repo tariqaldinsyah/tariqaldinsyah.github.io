@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { cases } from '../content/cases'
-import { quotes, slots } from '../content/quotes'
+import { quotes as list } from '../content/quotes'
 import { useSettings } from '../lib/settings'
 import { reduced } from '../motion/scroll'
 import { Words } from '../motion/text'
 import { Icon } from './ui'
 
-const draft = import.meta.env.VITE_DRAFT === '1'
-const list = quotes.length ? quotes : draft ? slots : []
 const n = list.length
 const initials = (s) => s.split(' ').filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('')
 
@@ -38,10 +36,10 @@ export default function Quotes() {
   return (
     <section id="quotes" className="band"><div className="wrap">
       <h2><Words>{t('What people I work with say')}</Words></h2>
-      <div className={`qt${quotes.length ? '' : ' qt-draft'}`}>
+      <div className="qt">
         <div className="qt-who">
           <ol>{list.map((q, i) => (
-            <li key={i}><button type="button" aria-pressed={i === on} onClick={() => setOn(i)}><i>{quotes.length ? initials(q.name) : i + 1}</i><span><b>{say(q.name)}</b>{say(q.role)}</span></button></li>
+            <li key={i}><button type="button" aria-pressed={i === on} onClick={() => setOn(i)}><i>{initials(q.name)}</i><span><b>{say(q.name)}</b>{say(q.role)}</span></button></li>
           ))}</ol>
           {n > 1 && <div className="qt-go"><button type="button" aria-label={t('Previous quote')} onClick={() => go(-1)}><Icon name="chev16" size={16} /></button><span className="num">{on + 1}/{n}</span><button type="button" aria-label={t('Next quote')} onClick={() => go(1)}><Icon name="chev16" size={16} /></button></div>}
         </div>
@@ -55,7 +53,7 @@ export default function Quotes() {
                 <figcaption>
                   <div><small>{t('Name')}</small><b>{say(q.name)}</b></div>
                   <div><small>{t('Role')}</small><b>{say(q.role)}</b></div>
-                  <div><small>{t('Project')}</small><b>{q.project ? <Link to={`/projects/${q.project}`}>{cases[q.project].crumb}</Link> : t('To follow')}</b></div>
+                  <div><small>{t(q.project ? 'Project' : 'Company')}</small><b>{q.project ? <Link to={`/projects/${q.project}`}>{cases[q.project].crumb}</Link> : q.company}</b></div>
                 </figcaption>
               </figure>
             )
