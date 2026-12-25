@@ -59,11 +59,15 @@ export default function Home() {
         </ul>
       </div></section>
 
-      <section id="built" className="band"><div className="wrap">
-        <header className="intro"><h2><Words>{t('What I have built at Kisel Group')}</Words></h2><p>{t('I joined in August 2024. Since then I have designed products for savings, payments, HR, IT support and retail. Some run inside Kisel, others are used by outside cooperatives and outlets.')}</p></header>
-        <ul className="card built">
-          {c.built.map(([n, a, b, name, id]) => (
-            <li key={name}><span className="num"><Count>{t(n)}</Count></span><div><h3>{t(a)}</h3><p>{t(b)}</p></div><Link to={`/projects/${id}`}>{name}</Link></li>
+      <section id="impact" className="band"><div className="wrap">
+        <header className="intro"><h2><Words>{t('The impact of my work')}</Words></h2><p>{t('7 results I can put a number on, from savings and HR to electric vehicles.')}</p></header>
+        <ul className="impact">
+          {c.impact.map(([n, a, b, name, id]) => (
+            <li className="card" key={id}><Link to={`/projects/${id}`}>
+              <span className="num"><Count>{t(n)}</Count></span>
+              <span className="impact-text"><strong>{t(a)}</strong><span>{t(b)}</span></span>
+              <span className="impact-name">{name}<Icon name="chev16" size={16} /></span>
+            </Link></li>
           ))}
         </ul>
       </div></section>

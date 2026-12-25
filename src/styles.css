@@ -172,12 +172,7 @@ main:focus { outline: 0; }
 
 .intro { padding: 16px 0; margin-bottom: 16px; }
 .intro p { margin-top: 8px; font-size: 16px; line-height: 24px; }
-.built { padding: 8px 24px; border-radius: var(--r) var(--R); }
-.built li { display: grid; grid-template-columns: 176px minmax(0, 1fr) 104px; align-items: center; gap: 24px; padding: 24px 0; }
-.built li + li, .did li + li { border-top: 1px solid rgb(var(--t) / .12); }
-.built .num { font-size: 40px; line-height: 55px; }
-.built h3 { line-height: 26px; margin-bottom: 8px; }
-.built a { text-align: right; color: rgb(var(--m)); line-height: 17px; }
+.did li + li { border-top: 1px solid rgb(var(--t) / .12); }
 
 .approach-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 0; margin-bottom: 16px; }
 .approach-head > div { padding: 16px 0; }
@@ -331,7 +326,7 @@ main:focus { outline: 0; }
 .drawer-in { display: grid; gap: 16px; padding: 16px; }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; }
 .drawer .nav { padding: 0; }
-.drawer .switches { justify-content: space-between; padding: 0; }
+.drawer .switches { justify-content: space-between; padding: 0; } .impact-name .icon { display: inline-flex; }
 .icon-button { place-items: center; width: 44px; height: 44px; border-radius: 8px; background: rgb(var(--a)); }
 .drawer .icon-button { display: grid; background: rgb(var(--b)); }
 
@@ -341,7 +336,7 @@ main:focus { outline: 0; }
   .work-card:hover .work-head .icon { transform: translateX(4px); }
   :root:not([data-inspect]) .pill:hover { background: rgb(var(--t)); color: rgb(var(--b)); }
   .presence a:hover { filter: brightness(1.08); }
-  .footer li a:hover, .crumbs a:hover, .built a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .footer li a:hover, .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .cta h2 a:hover { text-decoration-color: currentColor; }
 }
 
@@ -422,10 +417,8 @@ main:focus { outline: 0; }
   .timeline li:nth-last-child(2)::after { border-left-style: dashed; }
   .awards, .steps, .skills, .pair, .presence { grid-template-columns: minmax(0, 1fr); }
   .awards h3, .award-name, .steps li > div { min-height: 0; }
-  .built { padding: 4px 20px; }
-  .built li, .did li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 0; }
-  .built .num, .did .num { font-size: 32px; line-height: 40px; }
-  .built a { text-align: left; padding: 6px 0; }
+  .did li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 20px 0; }
+  .did .num { font-size: 32px; line-height: 40px; }
   .art-marks { display: none; }
   .approach-head { padding: 0; }
   .workflow ol { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -471,7 +464,7 @@ h3, h4, b, strong, .pair h2, .bar-link strong, .chart strong, .chart .strong { f
 .pill, .crumbs b, .lists a, .lists b { font-weight: 500; }
 .footer h2 { font-weight: 600; }
 .award-name b { font-weight: 400; }
-.hero-copy > p, .about p, .timeline p, .award-top, .award-name, .intro p, .built p, .approach-head p, .approach p, .metric dd,
+.hero-copy > p, .about p, .timeline p, .award-top, .award-name, .intro p, .approach-head p, .approach p, .metric dd,
 .work-head span > span, .bar-link span, .chart figcaption span, .charts-head p, .case-head p, .panel > header p, .pair p,
 .did p, .steps p, .lists p, .eco-user p, .eco-module span:not(.icon), .flow-step span, .footer-about p, .footer li, .cta p { font-weight: 400; color: var(--soft); }
 .did p b, .award-name b, .award-top .year { color: rgb(var(--t)); }
@@ -576,7 +569,7 @@ a.nav-item { padding-right: 0; }
 
 @media (hover: hover) {
   /* Cards answer with the shape the design already uses: the large corners come out. */
-  :root:not([data-inspect]) :is(.metric, .awards li, .approach .card, .highlights li, .skills .card, .chart, .steps li, .pair article):hover { translate: 0 -4px; border-radius: var(--R); border-color: rgb(var(--t) / .22); }
+  :root:not([data-inspect]) :is(.metric, .awards li, .approach .card, .impact li, .highlights li, .skills .card, .chart, .steps li, .pair article):hover { translate: 0 -4px; border-radius: var(--R); border-color: rgb(var(--t) / .22); }
   .eco-module:hover { border-color: rgb(var(--t) / .7); }
   .nav-item:hover .icon:first-child { transform: scale(1.1); }
   :root:not([data-inspect]) .pill:hover .roll > span { transform: translateY(-100%); }
@@ -760,7 +753,7 @@ main { background: var(--paper), rgb(var(--b)); }
 .pp-tag { padding: 4px 8px; border-radius: 4px; background: rgb(var(--chart)); color: rgb(var(--b)); font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* cards being drafted */
-.metric, .awards li, .approach .card, .highlights li, .skills .card { position: relative; }
+.metric, .awards li, .approach .card, .impact li, .highlights li, .skills .card { position: relative; }
 .draft { position: absolute; left: -1px; top: -1px; overflow: visible; pointer-events: none; }
 .dr-guide { fill: none; stroke: rgb(var(--t) / .3); } .dr-line { fill: none; stroke: rgb(var(--t)); stroke-width: 1.75; } .dr-size { fill: none; stroke: rgb(var(--chart)); }
 .dr-note text { fill: rgb(var(--chart)); font: 600 12px var(--num); text-anchor: middle; } .dr-note rect { fill: rgb(var(--b)); }
@@ -1103,3 +1096,18 @@ svg.rk-sample { width: min(100%, 330px); height: 72px; fill: rgb(var(--t)); }
   .rd-stats > div { padding: 8px 10px; } .rd-stats dd { font-size: 19px; line-height: 26px; } .rd-stats dt { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .sig { height: auto; } .sig-stage { height: min(560px, 90vw); } .sig-steps li, .sig-steps li.now { grid-area: auto !important; opacity: 1 !important; } }
+
+/* impact: seven results in two short rows */
+.impact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.impact li:nth-child(1) { grid-column: span 2; border-radius: var(--r) var(--R); } .impact li:nth-child(3) { border-top-right-radius: var(--R); } .impact li:nth-child(4) { border-bottom-left-radius: var(--R); } .impact li:nth-child(6) { border-radius: var(--r) var(--R); } .impact li:nth-child(7) { border-bottom-right-radius: var(--R); }
+.impact a { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 4px 12px; height: 100%; padding: 14px 20px 16px; border-radius: inherit; }
+.impact .num { font-size: 32px; line-height: 42px; white-space: nowrap; }
+.impact-text { grid-row: 2; grid-column: 1 / -1; } .impact-text > * { display: block; } .impact strong { font-size: 15px; line-height: 21px; font-weight: 500; }
+.impact-text > span { margin-top: 2px; color: var(--soft); }
+.impact-name { display: flex; align-items: center; gap: 4px; align-self: start; padding-top: 6px; font-size: 13px; line-height: 20px; color: rgb(var(--m)); white-space: nowrap; }
+.impact li:nth-child(3) .impact-name { padding-right: 8px; }
+.impact-name .icon { display: none; } .impact a:hover .impact-name { color: rgb(var(--t)); }
+.impact li:nth-child(1) a { grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; } .impact li:nth-child(1) .num { grid-row: 1 / 3; font-size: 96px; line-height: 100px; align-self: center; }
+.impact li:nth-child(1) .impact-text { grid-column: 2; } .impact li:nth-child(1) strong { font-size: 18px; line-height: 25px; } .impact li:nth-child(1) .impact-name { justify-self: end; padding-right: 8px; }
+@container page (max-width: 900px) { .impact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+@container page (max-width: 640px) { .impact { gap: 8px; } .impact a { padding: 10px 12px 12px; } .impact .num { grid-column: 1 / -1; font-size: 26px; line-height: 32px; } .impact strong { font-size: 14px; line-height: 19px; } .impact li:not(:first-child) .impact-text > span { display: none; } .impact li:not(:first-child) .impact-name { grid-row: 3; grid-column: 1 / -1; justify-content: space-between; padding: 0; } .impact-name .icon { display: inline-flex; } .impact li:nth-child(1) .num { grid-column: 1; font-size: 64px; line-height: 64px; } .impact li:nth-child(1) strong { font-size: 15px; line-height: 21px; } .impact li:nth-child(1) a { column-gap: 14px; } }

@@ -52,13 +52,15 @@ export const achievements = [
   ['BDI Surabaya', '2023', '5th Place', 'Kompetisi Desain Inovasi Produk Solutif', 'Mobile Lithium Backup Power'],
 ]
 
-export const built = [
-  ['3', 'Turned a one-client app into a platform for 3 cooperatives', 'By writing the requirements from scratch and designing shared savings, loans and membership modules with 11 engineers.', 'CoopIn', 'coopin-ecosystem'],
-  ['20%', 'Grew active users by 20% in 3 months', 'By interviewing 50 employees, redesigning the whole app, and replacing a carpooling feature nobody used with cafeteria orders and member transfers.', 'MyKisel', 'mykisel-redesign'],
-  ['4', 'Designed one HR module that 4 companies in the group use', 'By building it once as a reusable module, so each company gets its own app without starting from zero.', 'Rakit', 'rakit-ecosystem'],
-  ['7,000+', 'Gave 7,000+ employees one place to ask for IT help', 'By replacing manual requests in 6 subsidiaries with a help desk. Resolution time can now be measured.', 'Dira', 'dira-helpdesk'],
-  ['1 month', 'Took a cashier app from zero to release in 1 month', 'By scoping it from visits to 20 to 30 cooperatives and small businesses. Kisel’s own supermarket runs on it.', 'BayarAja POS', 'bayaraja-pos'],
-  ['9 to 14', 'Redesigned the app that outlets across Indonesia sell with', 'By expanding the catalog from 9 to 14 digital products and keeping every purchase to 4 screens.', 'BayarAja', 'bayaraja'],
+// number, what changed, how, product, page. The first one is the wide card.
+export const impact = [
+  ['3', 'cooperatives share a platform that started as an app for one client', 'I wrote the requirements and designed the savings, loans and membership modules with 11 engineers.', 'CoopIn', 'coopin-ecosystem'],
+  ['20%', 'more active users in 3 months', 'From interviews with 50 employees', 'MyKisel', 'mykisel-redesign'],
+  ['7,000+', 'employees ask for IT help in one place', 'Across 6 companies', 'Dira', 'dira-helpdesk'],
+  ['4', 'HR apps run on one module', 'Reused by 4 companies', 'Rakit', 'rakit-ecosystem'],
+  ['1 month', 'from zero to a released cashier app', 'After 20 to 30 field visits', 'BayarAja POS', 'bayaraja-pos'],
+  ['9 to 14', 'digital products in the outlet catalog', '4 screens for every purchase', 'BayarAja', 'bayaraja'],
+  ['17', 'stages from sketch to a working trike', 'Backup power for cell towers', 'PEDATI', 'mobile-lithium-backup-power'],
 ]
 
 export const workflow = [

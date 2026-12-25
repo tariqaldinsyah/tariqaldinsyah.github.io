@@ -1,7 +1,7 @@
 import { gsap } from './scroll'
 
 /* Cards that are drafted before they are filled in: guide lines, radius, width, outline, then the content. */
-export const DRAFT = ['.metrics-hero .metric', '.awards li', '.approach .card', '.highlights li', '.skills .card', '.case .metric'].join()
+export const DRAFT = ['.metrics-hero .metric', '.awards li', '.approach .card', '.impact li', '.highlights li', '.skills .card', '.case .metric'].join()
 
 const NS = 'http://www.w3.org/2000/svg'
 const parts = (card) => [...card.children].filter((n) => n.tagName !== 'svg')
