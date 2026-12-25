@@ -41,7 +41,7 @@ export function Wires({ plan, dep }) {
   }, [dep])
   return (
     <div className="wires" ref={self} aria-hidden="true">
-      <svg>{lines.map(({ d, tip }, i) => <g key={i}><path d={d} pathLength="1" style={{ '--i': i }} />{tip && <path className="tip" d="M-7 -5L0 0L-7 5" transform={`translate(${tip[0]} ${tip[1]}) rotate(${tip[2]})`} />}</g>)}</svg>
+      <svg>{lines.map(({ d, tip }, i) => <g key={i}><path d={d} pathLength="1" style={{ '--i': i }} />{tip && <path className="wire-head" d="M-7 -5L0 0L-7 5" transform={`translate(${tip[0]} ${tip[1]}) rotate(${tip[2]})`} />}</g>)}</svg>
       {lines.flatMap(({ d, run }, i) => (run ? Array.from({ length: run.n || 1 }, (_, j) => <i key={`${i}-${j}`} className={run.text ? 'coin' : 'dot'} style={{ offsetPath: `path('${d}')`, '--time': `${run.time}s`, '--late': `${-(run.late || 0) - j * (run.gap || 0)}s`, '--rest': `${(run.rest ?? 50) - j * (run.step || 0)}%` }}>{run.text}</i>) : []))}
     </div>
   )

@@ -37,6 +37,12 @@ export function ImageRow({ images, className = '' }) {
   )
 }
 
+/* Screens in columns of the same height: the taller the pictures of a column, the narrower it gets. Each picture comes with its height / width. */
+export function Gallery({ columns }) {
+  const high = columns.map((c) => c.reduce((a, [, r]) => a + r, 0))
+  return <div className="gallery" style={{ gridTemplateColumns: high.map((h) => `${(1 / h).toFixed(3)}fr`).join(' ') }}>{columns.map((c, i) => <div key={i}>{c.map(([name, r]) => <Img key={name} name={`g-${name}`} alt="" style={{ aspectRatio: `1 / ${r}` }} />)}</div>)}</div>
+}
+
 export function BarLink({ to, title, note, dark }) {
   return <Link className={`bar-link${dark ? ' bar-dark' : ''}`} to={to}><strong>{title}</strong><span>{note}</span></Link>
 }

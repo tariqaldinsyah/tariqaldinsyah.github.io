@@ -106,7 +106,7 @@ const more = {
     solution: 'Simpler flows for attendance, leave and personal data, points and streaks for attendance, and a forum for company communication.',
     metrics: [['4', 'apps share this HR module'], ['2', 'new features: attendance gamification and forum'], ['2', 'platforms: web and mobile']],
     features: [['Attendance gamification', 'Points and streaks for consistent attendance.'], ['Employee forum', 'Threads for announcements, team updates and shared knowledge.'], ['Leave requests', 'Employees apply and follow the approval status in one place.'], ['Self-service', 'Payslips, contracts and training records without contacting HR.']],
-    gallery: ['marissa-g1', 'marissa-g2', 'marissa-g4', 'marissa-g5'],
+    gallery: [[['marissa-g1', .617], ['marissa-g4', .429]], [['marissa-g2', .592], ['marissa-g5', .461]]],
   },
   ifmc: {
     crumb: 'iFMC', title: 'iFMC',
@@ -117,7 +117,7 @@ const more = {
     solution: 'One role-based system that brings the four areas together, with dashboards for supervisors and a mobile app for field workers.',
     metrics: [['4', 'areas in one system: HR, attendance, buildings and field operations'], ['2', 'platforms: web and mobile'], ['1 of 4', 'apps on the same HR module']],
     features: [['Field worker app', 'Daily tasks, check in, check out and work orders.'], ['Building management', 'Assets, maintenance schedules and facilities.'], ['HR core', 'Employee records, attendance and leave.'], ['Operations dashboard', 'Team status and task progress for supervisors.']],
-    gallery: ['ifmc-g2', 'ifmc-g1', 'ifmc-g3'],
+    gallery: [[['ifmc-g2', .489], ['ifmc-g1', .798]], [['ifmc-g3', 1.797]]],
   },
   'dira-helpdesk': {
     crumb: 'Dira', title: 'Dira Help Desk',
@@ -128,7 +128,7 @@ const more = {
     solution: 'A help desk with request categories, routing to the right team, status tracking for requesters and a dashboard for agents.',
     metrics: [['7,000+', 'employees served'], ['6', 'subsidiaries on one help desk'], ['1', 'place to submit and track a request']],
     features: [['Request form', 'Structured forms by category, sent to the right team.'], ['Agent dashboard', 'Queue, ticket details, notes and replies.'], ['Status tracking', 'Requesters see progress without calling the agent.'], ['Reporting', 'Resolution time and service level for managers.']],
-    gallery: ['dira-g1', 'dira-g2', 'dira-g3'],
+    gallery: [[['dira-g1', .536]], [['dira-g2', 1]]],
   },
   'bayaraja-pos': {
     crumb: 'BayarAja POS', title: 'BayarAja POS',
@@ -139,7 +139,7 @@ const more = {
     solution: 'A light POS for transactions, products and daily sales reports, with large targets and little text.',
     metrics: [['1 month', 'from zero to release'], ['20 to 30', 'cooperatives and MSMEs observed'], ['2', 'platforms: tablet and mobile']],
     features: [['Checkout', 'Pick products, confirm and pay in a short flow.'], ['Product catalog', 'Products with photo, price and stock.'], ['Sales reports', 'Daily and monthly summaries for the owner.'], ['CoopIn connection', 'Works together with the cooperative platform.']],
-    gallery: ['more-pos'],
+    gallery: [[['more-pos', .62]]],
   },
   'bayaraja-canvasser': {
     crumb: 'BayarAja SF', title: 'BayarAja Sales Force',
@@ -150,7 +150,7 @@ const more = {
     solution: 'A mobile app with a daily task list, visit log and outlet registration, tested in the field.',
     metrics: [['2', 'apps connected: outlet and sales force'], ['3', 'core tasks: approve top ups, check stock, deliver orders'], ['2', 'platforms: mobile app and admin web']],
     features: [['Daily tasks', 'Targets, visit schedule and progress for the day.'], ['Visit log', 'Visits recorded with photos, notes and results.'], ['Outlet registration', 'New outlets registered in the app.'], ['Performance', 'Targets and finished visits for canvassers and managers.']],
-    gallery: ['canvasser-g3', 'canvasser-g2', 'canvasser-g1', 'canvasser-g4'],
+    gallery: [[['canvasser-g3', .532], ['canvasser-g1', .532], ['canvasser-g4', .586]], [['canvasser-g2', 1.509]]],
   },
   'nexus-care': {
     crumb: 'Nexus Care', title: 'Nexus Care',
@@ -161,7 +161,7 @@ const more = {
     solution: 'Structured forms that follow the nursing standards, with a reference from symptoms to diagnosis.',
     metrics: [['3', 'nursing standard sets in the app'], ['2', 'platforms: web and mobile'], ['1', 'patient record from assessment to discharge']],
     features: [['Patient documentation', 'Standard forms for intake, assessment and discharge.'], ['Care plan templates', 'Templates for common conditions.'], ['Diagnosis reference', 'From symptoms to the matching nursing diagnosis.'], ['Ward dashboard', 'Patient status and pending documents.']],
-    gallery: ['nexus-g1', 'nexus-g2', 'nexus-g3'],
+    gallery: [[['nexus-g1', .536]], [['nexus-g2', 1]]],
   },
   'selynar-oms': {
     crumb: 'Selynar OMS', title: 'Selynar OMS',
@@ -172,7 +172,7 @@ const more = {
     solution: 'One system for orders, stock and delivery, with a separate view for each role.',
     metrics: [['3', 'roles, each with its own view'], ['5', 'stages: request, approval, packing, dispatch and delivery'], ['1', 'system instead of spreadsheets and calls']],
     features: [['Order form', 'Category, quantity and urgency in one form.'], ['Warehouse dashboard', 'Pick lists, priorities and packing confirmation.'], ['Stock', 'Stock levels and low stock alerts.'], ['Delivery tracking', 'Order status until it is received.']],
-    gallery: ['selynar-g1', 'selynar-g2', 'selynar-g3'],
+    gallery: [[['selynar-g1', .536]], [['selynar-g2', 1]]],
   },
 }
 

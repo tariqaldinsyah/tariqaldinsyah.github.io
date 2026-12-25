@@ -139,5 +139,5 @@ function Tip({ children }) {
     for (const n of ['pointerleave', 'blur', 'click']) a.addEventListener(n, hide)
     return () => { a.removeEventListener('pointerenter', enter); a.removeEventListener('focus', focus); for (const n of ['pointerleave', 'blur', 'click']) a.removeEventListener(n, hide) }
   }, [])
-  return <span ref={ref} hidden>{at && createPortal(<span className="tip" style={at} aria-hidden="true">{children}</span>, document.body)}</span>
+  return <span ref={ref} hidden>{at && createPortal(<span className="side-tip" style={at} aria-hidden="true">{children}</span>, document.body)}</span>
 }

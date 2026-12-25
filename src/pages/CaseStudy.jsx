@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
-import { BarLink, ImageRow, Img, Metrics } from '../components/ui'
+import { BarLink, Gallery, ImageRow, Metrics } from '../components/ui'
 import { EcosystemExplorer, ValueFlow } from '../components/Ecosystem'
 import Explode from '../components/Explode'
 import Lens from '../components/Lens'
@@ -100,7 +100,7 @@ export default function CaseStudy() {
       </Panel>}
 
       {p.gallery && <Panel title={t('Screens')}>
-        <div className="gallery">{p.gallery.map((g) => <Img key={g} name={`g-${g}`} alt="" />)}</div>
+        <Gallery columns={p.gallery} />
       </Panel>}
 
       {chapters[id] && <Chapters list={chapters[id]} />}

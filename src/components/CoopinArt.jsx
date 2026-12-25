@@ -136,7 +136,7 @@ export function Approval({ steps, checks, admin, yes, no, end }) {
     return [
       ...r.slice(1).map((b, i) => line(r[i], b)), { d: road(first), tip: [up.x, up.t - 2, 90] }, line(up, id),
       ...(down ? [line(id, ad), line(ad, y), { d: road([[y.x, y.y], [w - 10, y.y], [w - 10, app.y], [app.x, app.y]]), tip: [app.r + 2, app.y, 180], run: { time: 4, rest: 50 } }, { d: road([[x.x, x.y], [10, x.y], [10, up.y], [up.x, up.y]]), tip: [up.l - 2, up.y, 0], run: { time: 6, rest: 50 } }]
-        : [side(id, ad), side(ad, y), side(ad, x), { ...line(y, app), run: { time: 3, rest: 60 } }, { d: road([[x.x, x.y], [x.x, x.b + 26], [10, x.b + 26], [10, up.y], [up.x, up.y]]), tip: [up.l - 2, up.y, 0], run: { time: 7, rest: 50 } }]),
+        : [side(id, ad), side(ad, y), side(ad, x), { ...line(y, { ...app, y: y.y }), run: { time: 3, rest: 60 } }, { d: road([[x.x, x.y], [x.x, x.b + 26], [10, x.b + 26], [10, up.y], [up.x, up.y]]), tip: [up.l - 2, up.y, 0], run: { time: 7, rest: 50 } }]),
     ]
   }
   return (
