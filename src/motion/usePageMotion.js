@@ -4,6 +4,7 @@ import { EASE, play } from './play'
 import { gsap, reduced, ScrollTrigger } from './scroll'
 import { arrive } from './trip'
 import { drawTimeline } from './timeline'
+import { opening } from './opening'
 import { DRAFT, clear, draft, prepare } from './draft'
 
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
@@ -69,10 +70,11 @@ export function usePageMotion(root, pathname) {
     const ctx = gsap.context(() => {
       if (hero && !trip) {
         const q = gsap.utils.selector(hero)
-        gsap.timeline({ defaults: { ease: 'power4.out' } })
-          .from(q('.word > span'), { yPercent: 115, duration: 1, stagger: .07 })
+        const tl = gsap.timeline({ paused: !!opening, defaults: { ease: 'power4.out' } })
+        tl.from(q('.word > span'), { yPercent: 115, duration: 1, stagger: .07 })
           .from(q('em'), { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power2.out', clearProps: 'opacity,filter' }, .25)
           .from(q('.hero-copy > p, .hero-actions > *'), { opacity: 0, y: 18, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .45)
+        opening?.then(() => { if (!gone) tl.play() })
       }
 
       const rise = [...el.querySelectorAll(RISE)].filter((n) => !seen(n))
@@ -102,7 +104,8 @@ export function usePageMotion(root, pathname) {
         })
       }, { rootMargin: '0px 0px -7% 0px' })
       const watch = () => { if (!gone) pending.forEach((n) => io.observe(n)) }
-      if (trip?.wait) trip.wait.then(watch); else watch()
+      const wait = trip?.wait ?? opening
+      if (wait) wait.then(watch); else watch()
     }, el)
 
     let t

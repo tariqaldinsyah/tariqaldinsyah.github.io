@@ -4,6 +4,7 @@ import { domAnimation, LazyMotion } from 'motion/react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon, Img } from './ui'
 import Inspector from './Inspector'
+import Opening from './Opening'
 import { FullNav, Rail } from './SideNav'
 import { useSettings } from '../lib/settings'
 import { CV, footerText } from '../content/site'
@@ -12,6 +13,7 @@ import { lockScroll, reduced, startLenis } from '../motion/scroll'
 import { countEvent } from '../lib/stats'
 import { cameFrom } from '../motion/trip'
 import { usePageMotion } from '../motion/usePageMotion'
+import { begins } from '../motion/opening'
 
 function Brand({ className = '' }) {
   return (
@@ -153,6 +155,8 @@ export default function Layout() {
   const drawer = useRef(null)
   const home = loc.pathname === '/'
 
+  const [sheet, setSheet] = useState(() => begins(loc.pathname, loc.hash))
+  const closeSheet = useCallback(() => setSheet(false), [])
   const main = useRef(null)
   const [inspect, setInspect] = useState(false)
   const stopInspect = useCallback(() => setInspect(false), [])
@@ -187,6 +191,7 @@ export default function Layout() {
         <main id="main" tabIndex={-1} ref={main}><Outlet /></main>
         <Footer />
       </div>
+      {sheet && <Opening gone={closeSheet} />}
       <Inspector on={inspect} off={stopInspect} />
       <dialog className="drawer" ref={drawer} aria-label="Menu" onClose={() => lockScroll(false)} onClick={(e) => { if (e.target === drawer.current) drawer.current.close() }}>
         <div className="drawer-in">
