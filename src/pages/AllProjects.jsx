@@ -12,8 +12,8 @@ export default function AllProjects() {
   return (
     <div className="case"><div className="wrap">
       <Sheet title={t('65 product designs')} lead="37 websites, 24 mobile apps and 4 other projects. 62 were made at Kisel Group between 14 August 2024 and 22 December 2026, and 3 are industrial design projects from campus. Four of them have a full case study: CoopIn, BayarAja, MyKisel and Rakit." facts={[['Websites', '37'], ['Mobile apps', '24'], ['Other projects', '4'], ['Period', '2023 to 2026']]} last={['Sheet', 'Index', true]} />
-      {catalog.map((s) => (
-        <section className="panel" key={s.title}>
+      {catalog.map((s, k) => (
+        <section className="panel" id={['websites', 'mobile', 'other'][k]} key={s.title}>
           <header><h2><Words>{t(s.title)}</Words></h2></header>
           <div className="lists">{s.columns.map((col, i) => (
             <ol key={i} start={i * s.columns[0].length + 1}>{col.map(([name, text, id], j) => (

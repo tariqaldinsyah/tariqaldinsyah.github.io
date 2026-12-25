@@ -663,4 +663,8 @@ export const id = {
   "Previous quote": "Kutipan sebelumnya",
   "Next quote": "Kutipan berikutnya",
   "See all projects": "Lihat semua proyek",
+  "and": "dan",
+  "more": "lainnya",
+  "New findings": "Ada temuan",
+  "Round": "Putaran",
 }
