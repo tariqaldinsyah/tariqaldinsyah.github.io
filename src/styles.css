@@ -1200,3 +1200,4 @@ svg.rk-sample { width: min(100%, 330px); height: 72px; fill: rgb(var(--t)); }
   .ci-tabs { margin-inline: -16px; padding-inline: 16px; } .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @container page (max-width: 760px) { .ci-tris { grid-template-columns: minmax(0, 1fr); } }
+@container page (max-width: 420px) { .ci-numbers .rk-tile { padding-inline: 12px; } .ci-numbers .rk-tile .num { font-size: 21px !important; } .ci-versus th:first-child { width: 34%; font-size: 12px; } .ci-steps li { gap: 8px; padding-inline: 10px; font-size: 13px; } }
