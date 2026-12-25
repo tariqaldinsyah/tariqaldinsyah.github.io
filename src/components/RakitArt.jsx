@@ -169,23 +169,5 @@ export function GraphicStyle({ texts }) {
   return <div className="rk-grid rk-2"><div className="rk-tile"><b>{say(texts[0])}</b><p>{say(texts[1])}</p><Icons /></div><div className="rk-tile"><b>{say(texts[2])}</b><p>{say(texts[3])}</p><Pattern /></div></div>
 }
 
-/* ---- four apps drawn as wireframes ---- */
-const box = (x, y, w, h, r = 6, c) => <rect key={`${x}-${y}-${w}`} x={x} y={y} width={w} height={h} rx={r} className={c} />
-const line = (x, y, w, c = 'txt') => <rect key={`${x}_${y}`} x={x} y={y} width={w} height="4" rx="2" className={c} />
-const screens = [
-  // team: today's attendance, menu, list of leave requests
-  <>{box(14, 48, 132, 62, 10, 'on')}{line(26, 62, 44, 'ink')}<circle cx="122" cy="79" r="14" className="ink-line" /><path d="M122 71v8l6 4" className="ink-line" />{line(26, 78, 60, 'ink')}{box(26, 90, 38, 11, 5, 'ink')}{[14, 49, 84, 119].map((x) => box(x, 122, 27, 27, 8))}{[164, 198, 232].map((y) => <g key={y}>{box(14, y, 132, 28, 8)}<circle cx="30" cy={y + 14} r="7" className="f" />{line(44, y + 8, 50)}{line(44, y + 17, 32)}<circle cx="132" cy={y + 14} r="4" className={y === 198 ? 'f' : 'f-on'} /></g>)}</>,
-  // tickets: event banner, date chips, ticket with a stub
-  <>{box(14, 48, 132, 70, 10, 'on')}<path d="M58 100l22-30 14 18 8-10 18 22" className="ink-line" /><circle cx="112" cy="66" r="6" className="ink-line" />{[14, 48, 82, 116].map((x, i) => box(x, 130, 30, 14, 7, i ? undefined : 'f'))}<path d="M22 158h116a8 8 0 018 8v18a8 8 0 000 16v44a8 8 0 01-8 8H22a8 8 0 01-8-8v-44a8 8 0 000-16v-18a8 8 0 018-8z" /><path d="M22 192h116" className="dash" />{line(28, 168, 70)}{line(28, 178, 44)}{Array.from({ length: 16 }, (_, i) => <rect key={i} x={30 + i * 6.4} y="206" width={i % 3 ? 2 : 4} height="32" className="f" />)}</>,
-  // transport: map with a route, driver card
-  <>{box(14, 48, 132, 132, 10)}<path d="M14 92h132M62 48v132M14 142h48M108 92v88" className="dim" /><path d="M32 164v-40h52V74h42" className="route" /><circle cx="32" cy="164" r="6" className="f" /><circle cx="126" cy="74" r="6" className="f-on" />{box(14, 192, 132, 68, 10)}<circle cx="36" cy="214" r="11" className="f" />{line(56, 206, 56)}{line(56, 217, 34)}{box(26, 236, 108, 15, 7, 'on')}</>,
-  // shop: search, categories, product grid
-  <>{box(14, 48, 132, 18, 9)}<circle cx="26" cy="57" r="4" />{line(36, 55, 40)}{[14, 49, 84, 119].map((x, i) => box(x, 76, 27, 27, 13, i ? undefined : 'on'))}{[[14, 114], [84, 114], [14, 190], [84, 190]].map(([x, y], i) => <g key={i}>{box(x, y, 62, 68, 8)}<path d={`M${x + 20} ${y + 12}l6-3h10l6 3 6 8-6 4v14H${x + 20}V${y + 24}l-6-4z`} className={i ? 'f' : 'on'} />{line(x + 8, y + 48, 40)}{line(x + 8, y + 57, 24, 'f-on')}</g>)}</>,
-]
-export function Apps({ items }) {
-  const say = useSay()
-  return <ul className="rk-grid rk-4 rk-apps">{items.map(([name, title, text], i) => <li key={name}><svg className="rk-line" viewBox="0 0 160 300" aria-hidden="true"><rect x="2" y="2" width="156" height="296" rx="24" className="body" /><rect x="58" y="12" width="44" height="9" rx="4.5" className="f" />{line(14, 32, 48)}<circle cx="138" cy="33" r="6" className="f" />{screens[i]}<path d="M62 286h36" className="home" /></svg><b>{name}</b><p className="rk-role">{say(title)}</p><p>{say(text)}</p></li>)}</ul>
-}
-
 // eslint-disable-next-line react-refresh/only-export-components
-export const rakitKinds = { services: Services, join: Join, hub: Hub, lanes: Lanes, logos: LogoSet, safe: SafeZone, lockups: Lockups, placement: Placement, backgrounds: Backgrounds, misuse: Misuse, faces: Faces, graphic: GraphicStyle, apps: Apps }
+export const rakitKinds = { services: Services, join: Join, hub: Hub, lanes: Lanes, logos: LogoSet, safe: SafeZone, lockups: Lockups, placement: Placement, backgrounds: Backgrounds, misuse: Misuse, faces: Faces, graphic: GraphicStyle }

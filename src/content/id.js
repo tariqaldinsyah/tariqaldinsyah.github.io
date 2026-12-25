@@ -513,7 +513,6 @@ export const id = {
   "From parts to light": "Dari komponen sampai menyala",
   "Scroll to put the 6 parts together.": "Scroll untuk merakit 6 komponennya.",
   "Rakit logo mark on yellow": "Simbol logo Rakit di atas warna kuning",
-  "Four Rakit apps drawn as wireframes": "Empat aplikasi Rakit dalam bentuk wireframe",
   "Six loose blocks joined into one structure": "Enam balok yang disatukan menjadi satu struktur",
   "Built reusable modules for HR, payments and cooperatives, so one HR module now runs in 4 apps. 1st place, Kisel Innovation Award 2024.": "Modul untuk HR, pembayaran, dan koperasi yang bisa dipakai berulang. Satu modul HR kini dipakai di 4 aplikasi. Juara 1 Kisel Innovation Award 2024.",
   "Designed an electric cargo trike that brings backup power to cell towers in narrow alleys, from 5 technician interviews to a working vehicle in 17 stages.": "Motor listrik roda tiga yang membawa daya cadangan ke BTS di gang sempit. Dimulai dari wawancara 5 teknisi sampai jadi kendaraan yang bisa dipakai dalam 17 tahap.",

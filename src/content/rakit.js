@@ -1,4 +1,4 @@
-import { list, picture, table, x } from './campus'
+import { list, table, x } from './campus'
 
 // The Rakit case study, told in the order of the original presentation.
 export const rakit = [
@@ -77,15 +77,6 @@ export const rakit = [
         ['Inter', x('Secondary font', 'Huruf sekunder'), x('6 weights: Extra Light, Light, Regular, Medium, Semi Bold, Bold', '6 ketebalan: Extra Light, Light, Regular, Medium, Semi Bold, Bold')],
       ] }] },
       { title: x('Icons and graphics', 'Ikon dan grafis'), body: [{ kind: 'graphic', texts: [x('Iconography', 'Ikonografi'), x('Simple line icons, one color for the active state.', 'Ikon garis sederhana, satu warna untuk yang aktif.'), x('Graphic style', 'Gaya grafis'), x('Flat shapes taken from the mark, with no more than 3 colors.', 'Bentuk datar dari simbol logo, maksimal 3 warna.')] }] },
-    ],
-  },
-  {
-    title: x('Application', 'Penerapan'), text: x('The brand in real products.', 'Mereknya di produk nyata.'),
-    blocks: [
-      { title: x('4 apps, one family', '4 aplikasi, satu keluarga'), text: x('Each app keeps “rakit” in its name and gets its own color. The drawings show the main screen of each app.', 'Setiap aplikasi memakai kata “rakit” di namanya dan punya warna sendiri. Gambarnya menunjukkan layar utama tiap aplikasi.'), body: [{ kind: 'apps', items: [
-        ['Rakitim', x('HR', 'HR'), x('Attendance, leave and team', 'Kehadiran, cuti, dan tim')], ['Rakitix', x('Ticketing', 'Tiket'), x('Events, booking and tickets', 'Acara, pemesanan, dan tiket')], ['Rakitrans', x('Transport', 'Transportasi'), x('Trips, orders and drivers', 'Perjalanan, order, dan pengemudi')], ['Rakitoko', x('Shop', 'Toko'), x('Products, cart and delivery', 'Produk, keranjang, dan pengiriman')],
-      ] }] },
-      { title: x('Brand graphics', 'Grafis merek'), text: x('Used on the website and merchandise.', 'Dipakai di website dan merchandise.'), body: [picture('g-rakit-3', x('Rakit brand graphic with service names in rounded labels', 'Grafis merek Rakit dengan nama layanan di dalam label'))] },
     ],
   },
 ]

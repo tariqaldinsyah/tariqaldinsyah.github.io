@@ -941,9 +941,6 @@ svg.rk-sample { width: min(100%, 330px); height: 72px; fill: rgb(var(--t)); }
 .rk-icons li:first-child { background: rgb(var(--chart)); color: rgb(var(--b)); } [data-theme='light'] .rk-icons li:first-child { color: #fff; }
 .rk-pattern { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 16px; padding: 4px; border-radius: var(--r); overflow: hidden; background: #F6B82F; }
 .rk-pattern i { aspect-ratio: 1; background: #BF8B17; opacity: .55; } .rk-pattern .q0 { border-radius: 50%; } .rk-pattern .q1 { border-radius: 50% 0 50% 50%; } .rk-pattern .q2 { border-radius: 50% 50% 50% 0; background: #2C2B29; opacity: .9; } .rk-pattern .q3 { border-radius: 50% 0; } .rk-pattern .q4 { border-radius: 0 50%; }
-.rk-apps li { text-align: center; } .rk-apps svg { max-width: 176px; margin: 0 auto 14px; } .rk-apps b { font-size: 16px; line-height: 22px; } .rk-role { color: rgb(var(--t)) !important; }
-.rk-apps .body { fill: rgb(var(--b)); stroke-width: 2; } .rk-apps .txt { fill: rgb(var(--t) / .55); stroke: none; } .rk-apps .ink { fill: rgb(var(--b)); stroke: none; } .rk-apps .ink-line { stroke: rgb(var(--b)); } .rk-apps .home { stroke-width: 3; } .rk-apps .route { stroke: rgb(var(--chart)); stroke-width: 3; }
-.rk-apps rect:not([class]) { stroke: rgb(var(--t) / .35); stroke-width: 1.2; }
 @container page (max-width: 900px) {
   .rk-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rk-lane { grid-template-columns: minmax(0, 1fr); gap: 12px; }
