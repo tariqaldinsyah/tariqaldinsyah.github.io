@@ -17,7 +17,7 @@ const page = (path, title, text) => {
   mkdirSync(`dist${path}`, { recursive: true })
   writeFileSync(`dist${path}/index.html`, out)
 }
-page('/projects', 'All Projects', 'All 62 product designs: 37 websites, 24 mobile apps and 1 modular system, from August 2024 to December 2026. Plus 3 industrial design projects from campus.')
+page('/projects', 'All Projects', 'All 65 product designs: 37 websites, 24 mobile apps and 4 other projects, from 2023 to 2026.')
 for (const [id, c] of Object.entries(cases)) page(`/projects/${id}`, c.title, c.lead)
 writeFileSync('dist/404.html', html)
 console.log(`pages: ${Object.keys(cases).length + 1}`)

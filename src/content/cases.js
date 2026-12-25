@@ -67,6 +67,7 @@ const more = {
     lead: 'Designed reusable modules for HR, payments and cooperatives, so a new product is assembled from parts that already exist. One HR module now runs in 4 apps.',
     tags: ['Product Design', 'Design Systems', 'System Thinking', 'Modular UI'],
     facts: [['Role', 'Product Designer'], ['Company', 'Kisel Group'], ['Platform', 'Web and mobile modules'], ['Award', '1st place, Kisel Innovation Award 2024']],
+    hero: ['rakit-cover', 'Rakit logo mark on yellow', 360, 276],
     challenge: 'Each new product at Kisel Group rebuilt similar features from scratch. The results were inconsistent and took more engineering time than they should.',
     solution: 'A set of modules with shared components, tokens and flows. Teams pick the modules a product needs and assemble them.',
     metrics: [['4', 'HR apps built on one module: Marissa, iFMC, Harmony and Kamila'], ['3', 'module families: HR, payments and cooperatives'], ['1st place', 'at the Kisel Innovation Award 2024']],

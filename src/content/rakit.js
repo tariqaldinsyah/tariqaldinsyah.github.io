@@ -1,4 +1,4 @@
-import { figs, list, picture, table, x } from './campus'
+import { list, picture, table, x } from './campus'
 
 // The Rakit case study, told in the order of the original presentation.
 export const rakit = [
@@ -85,10 +85,6 @@ export const rakit = [
       { title: x('4 apps, one family', '4 aplikasi, satu keluarga'), text: x('Each app keeps “rakit” in its name and gets its own color. The drawings show the main screen of each app.', 'Setiap aplikasi memakai kata “rakit” di namanya dan punya warna sendiri. Gambarnya menunjukkan layar utama tiap aplikasi.'), body: [{ kind: 'apps', items: [
         ['Rakitim', x('HR', 'HR'), x('Attendance, leave and team', 'Kehadiran, cuti, dan tim')], ['Rakitix', x('Ticketing', 'Tiket'), x('Events, booking and tickets', 'Acara, pemesanan, dan tiket')], ['Rakitrans', x('Transport', 'Transportasi'), x('Trips, orders and drivers', 'Perjalanan, order, dan pengemudi')], ['Rakitoko', x('Shop', 'Toko'), x('Products, cart and delivery', 'Produk, keranjang, dan pengiriman')],
       ] }] },
-      { title: 'ECRA', text: x('The marketplace for cooperative products, from the storefront to checkout.', 'Marketplace produk koperasi, dari etalase sampai pembelian.'), body: [{ ...figs(4, [['s-rakit-ecra1', x('Home', 'Beranda')], ['s-rakit-ecra2', x('Product detail', 'Detail produk')], ['s-rakit-ecra3', x('All cooperatives', 'Semua koperasi')], ['s-rakit-ecra4', x('Storefront', 'Etalase produk')]]), tall: true }] },
-      { side: true, title: 'CoopIn', text: x('Cooperative services in one app: savings, bill payments and loan requests.', 'Layanan koperasi dalam satu aplikasi: simpanan, pembayaran tagihan, dan pengajuan pinjaman.'), body: [
-        table([x('Screen', 'Layar'), x('What members do', 'Yang dilakukan anggota')], [[x('Home', 'Beranda'), x('Check the balance and savings', 'Mengecek saldo dan simpanan')], [x('Bill payments (PPOB)', 'Penjualan PPOB'), x('Buy credit and pay bills', 'Membeli pulsa dan membayar tagihan')], [x('Loan request', 'Ajukan pinjaman'), x('Fill in the amount and tenor, then see the cost', 'Mengisi nominal dan tenor, lalu melihat biayanya')]]),
-        { ...figs(2, [['s-rakit-coop1', x('Home', 'Beranda')], ['s-rakit-coop2', x('Loan request', 'Ajukan pinjaman')]]), tall: true }] },
       { title: x('Brand graphics', 'Grafis merek'), text: x('Used on the website and merchandise.', 'Dipakai di website dan merchandise.'), body: [picture('g-rakit-3', x('Rakit brand graphic with service names in rounded labels', 'Grafis merek Rakit dengan nama layanan di dalam label'))] },
     ],
   },

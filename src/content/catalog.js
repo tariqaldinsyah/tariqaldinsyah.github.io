@@ -1,4 +1,4 @@
-// The 62 product designs at Kisel, then campus work. Third value: id of the detail page, when there is one.
+// All 65 product designs: 62 at Kisel, 3 from campus. Third value: id of the detail page, when there is one.
 export const catalog = [
   { title: 'Websites (37)', columns: [
     [
@@ -74,7 +74,7 @@ export const catalog = [
     ],
   ] },
   // Not a website or an app. Rakit belongs to the 62 designs at Kisel, the other three are from campus.
-  { title: 'Other (4)', campus: 3, columns: [
+  { title: 'Other (4)', columns: [
     [
       ["Rakit Ecosystem", "Modular system, 1st place award 2024", "rakit-ecosystem"],
       ["Mobile Lithium Backup Power", "Final project at ITS, electric cargo trike for cell towers", "mobile-lithium-backup-power"],

@@ -12,7 +12,7 @@ import { lockScroll, reduced, startLenis } from '../motion/scroll'
 import { cameFrom } from '../motion/trip'
 import { usePageMotion } from '../motion/usePageMotion'
 
-const works = [['MyKisel', '/projects/mykisel-redesign'], ['CoopIn', '/projects/coopin-ecosystem'], ['BayarAja', '/projects/bayaraja'], ['All Projects', '/projects']]
+const works = [['MyKisel', '/projects/mykisel-redesign'], ['CoopIn', '/projects/coopin-ecosystem'], ['BayarAja', '/projects/bayaraja'], ['Rakit', '/projects/rakit-ecosystem'], ['Lithium Backup Power', '/projects/mobile-lithium-backup-power'], ['E-Tricycle', '/projects/e-tricycle'], ['All Projects', '/projects']]
 
 function Brand({ className = '' }) {
   return (
@@ -193,7 +193,7 @@ function Footer() {
               <li><Link to="/projects/mykisel-redesign">MyKisel</Link></li>
               <li><Link to="/projects/bayaraja">BayarAja</Link></li>
               <li><Link to="/projects/coopin-ecosystem">CoopIn</Link></li>
-              <li><Link to="/projects">{t('All 62 Projects')}</Link></li>
+              <li><Link to="/projects">{t('All 65 Projects')}</Link></li>
             </ul>
           </div>
           <div>

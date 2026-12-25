@@ -4,7 +4,7 @@ import { catalog } from '../content/catalog'
 import { useSettings } from '../lib/settings'
 import { Words } from '../motion/text'
 
-const sheets = catalog.flatMap((s) => s.columns.flat().slice(0, s.campus ? -s.campus : undefined)) // the 62 designs at Kisel
+const sheets = catalog.flatMap((s) => s.columns.flat()) // all 65 designs
 const subscribe = (f) => { addEventListener('resize', f); return () => removeEventListener('resize', f) }
 
 /* Title block, as on a technical drawing. */

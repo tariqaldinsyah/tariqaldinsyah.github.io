@@ -14,6 +14,7 @@ import { rakit } from '../content/rakit'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
 import { Count, Words } from '../motion/text'
+import { CollectionRound, LampBuild, PedatiParts } from '../components/Signature'
 import RoleMap from '../components/RoleMap'
 import RakitModule from '../components/RakitModule'
 import { closing } from '../motion/trip'
@@ -65,6 +66,12 @@ export default function CaseStudy() {
       </Panel>}
 
       {id === 'bayaraja' && <Panel title={t('User management')} text={t('One app, 6 roles. Each role only sees the menus it needs.')}><RoleMap /></Panel>}
+
+      {id === 'mobile-lithium-backup-power' && <div className="ex-track"><Panel title={t('PEDATI, taken apart')} text={t('Scroll to open the vehicle part by part.')}><PedatiParts /></Panel></div>}
+
+      {id === 'e-tricycle' && <div className="ex-track"><Panel title={t('One collection round')} text={t('Scroll to ride the route. The map is schematic.')}><CollectionRound /></Panel></div>}
+
+      {id === 'ring-light' && <div className="ex-track"><Panel title={t('From parts to light')} text={t('Scroll to put the 6 parts together.')}><LampBuild /></Panel></div>}
 
       {p.flow && <div className="sf-track"><Panel title={t(p.flow.title)} text={t(p.flow.text)}>
         <ScrollFlow steps={p.flow.steps} />

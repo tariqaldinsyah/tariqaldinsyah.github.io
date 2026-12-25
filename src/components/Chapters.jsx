@@ -24,9 +24,9 @@ function List({ rows }) {
   return <ol className="rows">{rows.map(([a, b], i) => <li key={i}><b>{say(a)}</b><span>{say(b)}</span></li>)}</ol>
 }
 
-function Figs({ n, items, tall }) {
+function Figs({ n, items }) {
   const say = useSay()
-  return <ul className={`figs${tall ? ' figs-tall' : ''}`} style={{ '--n': n }}>{items.map(([name, text]) => <li key={name}><Img name={name} alt="" /><p>{say(text)}</p></li>)}</ul>
+  return <ul className="figs" style={{ '--n': n }}>{items.map(([name, text]) => <li key={name}><Img name={name} alt="" /><p>{say(text)}</p></li>)}</ul>
 }
 
 const Picture = ({ name, alt }) => <Img name={name} alt={useSay()(alt)} className="block-pic" />

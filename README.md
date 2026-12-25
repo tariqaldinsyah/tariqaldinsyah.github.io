@@ -10,7 +10,7 @@ Pushing to `main` deploys to GitHub Pages.
 
 - `src/content/site.js`: Home copy, numbers and contact links
 - `src/content/cases.js`: case studies
-- `src/content/catalog.js`: the 62 projects
+- `src/content/catalog.js`: the 65 projects
 - `src/content/id.js`: Indonesian copy, keyed by the English text
 - `src/styles.css`: color, radius and type tokens (three themes), layout
 - `public/tariq-cv.pdf`: the file behind "Download CV"

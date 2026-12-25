@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react'
-import { animate, stagger } from 'animejs'
+import { animate, stagger, svg } from 'animejs'
 import { gsap, reduced, ScrollTrigger } from './scroll'
 import { arrive } from './trip'
 import { drawTimeline } from './timeline'
@@ -14,6 +14,31 @@ const RISE = [
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
 const HEADS = 'main .words'
 
+// The blocks of a chapter are filled in the way a sheet is drawn: rows one by one, lines traced, parts put in place.
+function chapter(el) {
+  const list = (q) => [...el.querySelectorAll(q)]
+  const rows = el.matches('.table') ? list('tbody tr') : el.matches('.rows') ? list('li') : []
+  if (rows.length) animate(rows, { opacity: [0, 1], translateX: [-16, 0], delay: stagger(Math.min(70, 600 / rows.length)), duration: 480, ease: 'out(3)' })
+  if (el.matches('.swatches')) animate(list('i'), { clipPath: ['inset(0% 100% 0% 0% round 8px)', 'inset(0% 0% 0% 0% round 8px)'], delay: stagger(120), duration: 700, ease: 'inOut(3)' })
+  if (el.matches('.matrix')) animate(list('b'), { scale: [0, 1], opacity: [0, 1], delay: stagger(110, { start: 200 }), duration: 520, ease: 'outBack(1.8)' })
+  if (el.matches('.figs li')) animate(list('img'), { clipPath: ['inset(0% 0% 100% 0% round 8px)', 'inset(0% 0% 0% 0% round 8px)'], duration: 800, ease: 'inOut(3)' })
+  if (el.matches('.rk-lane')) animate(list('li'), { opacity: [0, 1], translateX: [-18, 0], delay: stagger(130, { start: 120 }), duration: 520, ease: 'out(4)' })
+  const lines = list('.rk-line :is(path, rect, circle):not(.on, .f, .f-on, .dash, .dim, .txt, .ink, .ghost, .rk-part *, .body)')
+  if (el.matches('.rk-grid > *') && lines.length) {
+    const fills = list('.rk-line :is(.on, .f, .f-on, .txt, .ink)')
+    const run = animate(svg.createDrawable(lines), { draw: ['0 0', '0 1'], delay: stagger(Math.min(40, 700 / lines.length)), duration: 700, ease: 'inOut(3)' })
+    run.then(() => run.revert())
+    if (fills.length) animate(fills, { opacity: [0, 1], delay: stagger(20, { start: 500 }), duration: 350, ease: 'out(2)' })
+  }
+  // the mark of Rakit is assembled from its five shapes
+  const mark = el.matches('.rk-grid > *, .rk-wide, .rk-tones li') && !el.closest('.rk-wrong') ? list('svg > g:not([class])').find((g) => g.childElementCount === 5) : null
+  if (mark) animate([...mark.children], { translateX: (_, i) => [[-70, -30, -20, 40, 70][i], 0], translateY: (_, i) => [[30, -60, 60, 50, -50][i], 0], opacity: [0, 1], delay: stagger(90, { start: 150 }), duration: 750, ease: 'out(4)' })
+  const guides = el.matches('.rk-wide') ? list('.guide path') : []
+  if (guides.length) animate(guides, { opacity: [0, 1], delay: stagger(60, { start: 700 }), duration: 300, ease: 'linear' })
+  const tiles = list('.rk-pattern i, .rk-icons li')
+  if (tiles.length) animate(tiles, { scale: [0, 1], delay: stagger(18, { start: 150 }), duration: 420, ease: 'outBack(1.4)' })
+}
+
 function detail(el) {
   // Anime.js: the small parts inside a card, in order
   const tags = el.querySelectorAll('.tags li')
@@ -24,6 +49,7 @@ function detail(el) {
   if (steps.length) animate(steps, { opacity: [0, 1], translateX: [-14, 0], delay: stagger(90, { start: 200 }), duration: 520, ease: 'out(4)' })
   if (el.matches('.kop')) gsap.from(el.querySelectorAll('dd'), { yPercent: 115, duration: .5, stagger: .05, delay: .25, ease: 'power3.out', clearProps: 'transform' })
   if (el.matches('.timeline')) drawTimeline(el)
+  chapter(el)
 }
 
 const words = (el) => gsap.fromTo(el.querySelectorAll('.word > span'), { yPercent: 115 }, { yPercent: 0, duration: .8, stagger: .055, ease: 'power4.out', clearProps: 'transform' })
