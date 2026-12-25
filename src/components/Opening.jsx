@@ -8,7 +8,7 @@ export default function Opening({ gone }) {
   const ref = useRef(null)
   useLayoutEffect(() => {
     const root = document.documentElement, layer = ref.current
-    const hero = document.querySelector('.hero'), tag = hero.querySelector('.pp-tag')
+    const hero = document.querySelector('.hero')
     const q = gsap.utils.selector(layer)
     const [frame, hand, size] = [q('.op-frame')[0], q('.op-hand')[0], q('.op-size')[0]]
     const r = hero.getBoundingClientRect()
@@ -26,27 +26,22 @@ export default function Opening({ gone }) {
     const enter = () => { if (!open) { open = true; letIn() } }
     const ctx = gsap.context(() => {
       gsap.set(frame, { left: r.left, top: r.top })
-      gsap.set(q('.op-x'), { x: r.left }); gsap.set(q('.op-y'), { y: r.top })
-      gsap.set(tag, { opacity: 0 })
       put()
     })
     const bars = ['.sidebar', '.topbar'].map((s) => document.querySelector(s))
     const tl = gsap.timeline({ onComplete: gone })
     ctx.add(() => {
-      tl.from(q('.op-x'), { scaleY: 0, duration: .7, ease: 'power3.inOut' }, .05)
-        .from(q('.op-y'), { scaleX: 0, duration: .7, ease: 'power3.inOut' }, .05)
-        .from(q('.op-hand svg'), { x: 70, y: 90, opacity: 0, duration: .6, ease: 'power3.out' }, .15)
-        .from(frame, { opacity: 0, duration: .15 }, .72)
-        .to(p, { x: 1, duration: 1.25, ease: 'power3.inOut', onUpdate: put }, .75)
-        .to(p, { y: 1, duration: 1.25, ease: 'power3.inOut' }, .81)
-        .from(size, { opacity: 0, duration: .25 }, 1.1)
-        .from(bars[0], { xPercent: -101, duration: .9, ease: 'power3.out' }, 1.45)
-        .from(bars[1], { yPercent: -101, duration: .9, ease: 'power3.out' }, 1.45)
-        .add(enter, 1.72)
-        .to(p, { rest: 1, duration: .5, ease: 'power2.inOut', onUpdate: put }, 2.02)
-        .to([size, hand], { opacity: 0, duration: .3 }, 2.02)
-        .to([frame, ...q('.op-x, .op-y')], { opacity: 0, duration: .45 }, 2.02)
-        .to(tag, { opacity: 1, duration: .3 }, 2.1)
+      tl.from(q('.op-hand svg'), { x: 70, y: 90, opacity: 0, duration: .6, ease: 'power3.out' }, .05)
+        .from(frame, { opacity: 0, duration: .15 }, .37)
+        .to(p, { x: 1, duration: 1.25, ease: 'power3.inOut', onUpdate: put }, .40)
+        .to(p, { y: 1, duration: 1.25, ease: 'power3.inOut' }, .46)
+        .from(size, { opacity: 0, duration: .25 }, .75)
+        .from(bars[0], { xPercent: -101, duration: .9, ease: 'power3.out' }, 1.10)
+        .from(bars[1], { yPercent: -101, duration: .9, ease: 'power3.out' }, 1.10)
+        .add(enter, 1.37)
+        .to(p, { rest: 1, duration: .5, ease: 'power2.inOut', onUpdate: put }, 1.67)
+        .to([size, hand], { opacity: 0, duration: .3 }, 1.67)
+        .to(frame, { opacity: 0, duration: .45 }, 1.67)
     })
     // any input hurries it along, the movement itself stays whole
     const hurry = (e) => { if (e.cancelable && /wheel|touchmove/.test(e.type)) e.preventDefault(); tl.timeScale(5) }
@@ -58,7 +53,6 @@ export default function Opening({ gone }) {
   }, [gone])
   return (
     <div className="op" ref={ref} aria-hidden="true">
-      <i className="op-x" /><i className="op-y" />
       <span className="op-frame"><i /><i /><i /><i /></span>
       <span className="op-hand"><b className="op-size num" /><svg width="28" height="28" viewBox="0 0 28 28"><path d="M3 3l8.2 21 3.3-9.500L24 11.200z" strokeWidth="1.75" strokeLinejoin="round" /></svg></span>
     </div>

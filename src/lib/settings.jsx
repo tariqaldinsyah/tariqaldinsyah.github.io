@@ -10,7 +10,7 @@ const write = (k, v) => { try { localStorage.setItem(k, v) } catch { /* storage 
 export function SettingsProvider({ children }) {
   const [theme, setTheme] = useState(() => read('theme-v2', ['light', 'dark', 'blue'], 'blue'))
   const [lang, setLang] = useState(() => read('lang', ['en', 'id'], 'en'))
-  useEffect(() => { document.documentElement.dataset.theme = theme; write('theme-v2', theme) }, [theme])
+  useEffect(() => { document.documentElement.dataset.theme = theme; write('theme-v2', theme); document.querySelector('meta[name=theme-color]')?.setAttribute('content', `rgb(${getComputedStyle(document.documentElement).getPropertyValue('--b').trim().replace(/ /g, ', ')})`) }, [theme])
   useEffect(() => { document.documentElement.lang = lang; write('lang', lang) }, [lang])
   const t = useCallback((s) => (lang === 'id' && id[s]) || s, [lang])
   const value = useMemo(() => ({ theme, setTheme, lang, setLang, t }), [theme, lang, t])

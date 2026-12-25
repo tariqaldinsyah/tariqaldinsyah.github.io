@@ -35,7 +35,7 @@ const selected = {
       ['2 tabs', 'Separated outlet stock from digital products', 'by giving each its own tab, and splitting the coin balance into Saldo for all purchases and Koin for outlet stock.'],
       ['2 apps', 'Connected outlets with the sales force who serve them', 'by redesigning the Sales Force app as well, where canvassers approve top ups, check stock and deliver orders.'],
     ],
-    flow: { title: 'Try it yourself', text: 'You are the outlet, a customer wants pulsa. Tap through the 4 screens.', steps: ['Pick a product on home', 'Enter the number and pick an amount', 'Check the order', 'Pay with Saldo and confirm with a PIN'] },
+    flow: { title: 'Try it yourself', text: 'You are the outlet, a customer wants pulsa. Tap through the 4 screens.', steps: ['Pick a product on home', 'Enter number and amount', 'Check the order', 'Pay with Saldo and a PIN'] },
     compare: { title: 'Before and after', text: 'Outlet stock and digital products now have their own tab, with both balances at the top of the page.', image: 'bayaraja-versus', alt: 'Old BayarAja home next to the new one' },
     next: ['mykisel-redesign', 'MyKisel', 'Active users up 20% in 3 months'],
   },

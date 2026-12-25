@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useInView } from 'motion/react'
 import { Img } from './ui'
@@ -19,11 +19,12 @@ export default function SelectedWork() {
   const [hold, setHold] = useState(false)
   const seen = useInView(box, { amount: .4 })
   const show = (i) => setOn(([n, w]) => (i === n ? [n, w] : [i, n]))
-  // back from a project: the swiped row stands at the card it was opened from
-  useLayoutEffect(() => { const s = stage.current; if (on && s.scrollWidth > s.clientWidth + 4) s.scrollLeft = s.children[on].offsetLeft - s.children[0].offsetLeft }, []) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (seen) selected.forEach((p) => preload(src(p))) }, [seen])
   const open = (e, p, i) => openCard(e, { id: p.id, src: src(p), card: stage.current.children[i], go: () => navigate(`/projects/${p.id}`, { state: { card: true } }) })
   const wait = hold || !seen
+  const drag = useRef(null)
+  const swipe = (e) => { const d = e.clientX - (drag.current ?? e.clientX); drag.current = null; if (Math.abs(d) > 44) { show((on + (d < 0 ? 1 : -1) + selected.length) % selected.length); return true } }
+  const swiped = useRef(false)
   return (
     <div className={`works${auto ? ' works-auto' : ''}${wait ? ' works-hold' : ''}${was >= 0 ? ' works-moved' : ''}`} ref={box}
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)} onPointerLeave={() => setHold(false)}
@@ -35,12 +36,13 @@ export default function SelectedWork() {
           </Link>
         </li>
       ))}</ol>
-      <div className="works-stage" ref={stage}>{selected.map((p, i) => (
+      <div className="works-stage" ref={stage} onPointerDown={(e) => { swiped.current = false; if (e.pointerType !== 'mouse') drag.current = e.clientX }} onPointerUp={(e) => { swiped.current = !!swipe(e) }} onPointerCancel={() => { drag.current = null }} onClickCapture={(e) => { if (swiped.current) { e.preventDefault(); e.stopPropagation(); swiped.current = false } }}>{selected.map((p, i) => (
         <Link className={`work-card${i === on ? ' on' : i === was ? ' was' : ''}`} to={`/projects/${p.id}`} key={p.id} data-card={p.id} onClick={(e) => open(e, p, i)}>
           <span className="work-head"><span><strong>{p.name}</strong><span>{t(p.text)}</span></span><span className="work-go">{t('View project')}</span></span>
           <span className="image-row"><span className="shot" style={{ display: 'block' }}><Img name={p.image} alt="" className="fill" /></span></span>
         </Link>
       ))}</div>
+      <div className="works-dots" role="group" aria-label={t('Selected Work')}>{selected.map((p, i) => <button key={p.id} type="button" className="num" aria-label={p.name} aria-pressed={i === on} onClick={() => { setAuto(false); show(i) }}>{i + 1}</button>)}</div>
       {!reduced() && <button type="button" className="works-pause" aria-label={t(auto ? 'Pause the slideshow' : 'Play the slideshow')} onClick={() => setAuto(!auto)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={auto ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'} /></svg></button>}
     </div>
   )

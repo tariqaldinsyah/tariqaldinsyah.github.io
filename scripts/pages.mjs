@@ -16,8 +16,12 @@ const page = (path, title, text, img) => {
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${u}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${t}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${d}`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${t}`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${d}`)
+    .replace(/(<meta (?:property="og|name="twitter):image:alt" content=")[^"]*/g, `$1${esc(title)}: ${d}`)
+    .replace(/<script type="application\/ld\+json">.*?<\/script>/, '')
   const pic = `/og/${img}.jpg`
-  const full = existsSync(`dist${pic}`) ? out.replaceAll('/og-2026.jpg', pic) : out
+  const full = existsSync(`dist${pic}`) ? out.replaceAll('/og-2026.jpg?v=2', `${pic}?v=2`) : out
   mkdirSync(`dist${path}`, { recursive: true })
   writeFileSync(`dist${path}/index.html`, full)
 }

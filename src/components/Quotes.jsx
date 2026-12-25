@@ -26,8 +26,8 @@ export default function Quotes() {
     const dir = (on - was + n) % n === 1 || n === 1 ? -1 : 1
     deck.current.children[was].animate([
       { transform: 'none', zIndex: 9, opacity: 1 },
-      { transform: `translateX(${dir * 26}%) rotate(${dir * 5}deg)`, zIndex: 9, opacity: .9, offset: .45, easing: 'cubic-bezier(.4, 0, .6, 1)' },
-      { transform: `translateX(${dir * 22}%) rotate(${dir * 3}deg)`, zIndex: 0, opacity: .9, offset: .46 },
+      { transform: `translateX(${dir * 26}%) rotate(${dir * 5}deg)`, zIndex: 9, opacity: 1, offset: .45, easing: 'cubic-bezier(.4, 0, .6, 1)' },
+      { transform: `translateX(${dir * 22}%) rotate(${dir * 3}deg)`, zIndex: 0, opacity: 1, offset: .46 },
     ], { duration: 620, easing: 'cubic-bezier(.3, 0, .3, 1)' })
   }, [on])
   if (!n) return null
@@ -48,8 +48,7 @@ export default function Quotes() {
             const k = (i - on + n) % n
             return (
               <figure className="qt-sheet" key={i} style={{ '--k': k, zIndex: n - k }} inert={k > 0} aria-hidden={k > 0 || undefined}>
-                <svg className="qt-mark" viewBox="0 0 120 84" aria-hidden="true"><path pathLength="1" d="M50 6C24 12 8 30 8 54c0 14 8 24 20 24 11 0 19-8 19-18 0-11-8-18-18-18-2 0-4 0-6 1 3-12 13-21 27-25zM112 6C86 12 70 30 70 54c0 14 8 24 20 24 11 0 19-8 19-18 0-11-8-18-18-18-2 0-4 0-6 1 3-12 13-21 27-25z" /></svg>
-                <blockquote>{say(q.text)}</blockquote>
+                <blockquote><p><span className="qt-open">“</span>{say(q.text)}”</p></blockquote>
                 <figcaption>
                   <div><small>{t('Name')}</small><b>{say(q.name)}</b></div>
                   <div><small>{t('Role')}</small><b>{say(q.role)}</b></div>

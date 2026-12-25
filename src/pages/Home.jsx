@@ -119,6 +119,7 @@ export default function Home() {
       <section className="band"><div className="wrap">
         <div className="card cta">
           <h2><a href={`mailto:${c.EMAIL}`}><Words>{t('Interested in working together?')}</Words></a></h2>
+          <div className="cta-go"><Pill solid href={`mailto:${c.EMAIL}`}>{t('Email me today')}</Pill></div>
           <TitleBlock rows={[['Drawn by', 'Tariq Aldinsyah'], ['Year', '2026'], ['Scale', ''], ['Status', 'Available for work']]} />
         </div>
       </div></section>
