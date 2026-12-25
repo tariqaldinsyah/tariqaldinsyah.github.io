@@ -1,7 +1,8 @@
-// All 65 product designs: 62 at Kisel, 3 from campus. Third value: id of the detail page, when there is one.
+// All 66 product designs: 63 at Kisel, 3 from campus. Third value: id of the detail page, when there is one.
 export const catalog = [
-  { title: 'Websites (37)', columns: [
+  { title: 'Websites (38)', columns: [
     [
+      ["APIHUB", "Switching service for digital products, 5 pages", "apihub"],
       ["KUT Schedule", "Project control for the KUT IT team"],
       ["Fujifilm Service Center", "Service and warehouse system for 5 roles"],
       ["Fujifilm Landing Page", "Landing page for service customers"],
@@ -73,7 +74,7 @@ export const catalog = [
       ["Society Management App", "Community management"],
     ],
   ] },
-  // Not a website or an app. Rakit belongs to the 62 designs at Kisel, the other three are from campus.
+  // Not a website or an app. Rakit belongs to the 63 designs at Kisel, the other three are from campus.
   { title: 'Other (4)', columns: [
     [
       ["Rakit Ecosystem", "Modular system, 1st place award 2024", "rakit-ecosystem"],

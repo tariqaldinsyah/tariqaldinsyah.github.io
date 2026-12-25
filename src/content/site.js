@@ -23,14 +23,14 @@ export const presence = [
 ]
 
 export const heroMetrics = [
-  ['65', 'products designed, from fintech to electric vehicles'],
+  ['66', 'products designed, from fintech to electric vehicles'],
   ['12,000+', 'members and employees served by the products I designed'],
   ['70+', 'people and businesses interviewed or observed before I designed'],
   ['1st place', 'at the Kisel Innovation Award 2024'],
 ]
 
 export const about = [
-  'I’m a Product Designer with 28 months at Kisel Group, the business group of the Telkomsel cooperative. I have delivered 65 product designs: 37 websites, 24 mobile apps and 4 other projects. 62 of them were made at Kisel, across fintech, cooperatives, HR and field operations.',
+  'I’m a Product Designer with 28 months at Kisel Group, the business group of the Telkomsel cooperative. I have delivered 66 product designs: 38 websites, 24 mobile apps and 4 other projects. 63 of them were made at Kisel, across fintech, cooperatives, HR and field operations.',
   'My work starts before the screens. I interviewed 50 Telkomsel employees before redesigning MyKisel, observed 20 to 30 cooperatives and MSMEs before designing BayarAja POS, and wrote the CoopIn requirements myself as its system analyst.',
   'I’m finishing a Master of Management at Telkom University, expected in early 2027. My thesis studies CoopIn and how a digital ecosystem can give fair value to every party in it.',
 ]
@@ -108,4 +108,4 @@ export const skills = [
   ['Domains', ['Fintech', 'Digital Payments', 'POS', 'Cooperatives', 'HRIS', 'E-Commerce', 'Procurement']],
 ]
 
-export const footerText = 'Product Designer in South Jakarta. 65 product designs across fintech, cooperatives, HR, field operations and industrial design, from requirement writing to design handoff.'
+export const footerText = 'Product Designer in South Jakarta. 66 product designs across fintech, cooperatives, HR, field operations and industrial design, from requirement writing to design handoff.'

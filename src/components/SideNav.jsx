@@ -50,7 +50,7 @@ function Works() {
   const { t } = useSettings()
   return <ul className="side-works">{selected.map((w) => <li key={w.id}><NavLink to={`/projects/${w.id}`}><Img name={`t-${w.id}-w`} alt="" /><span><b>{w.name}</b>{t(w.short)}</span></NavLink></li>)}</ul>
 }
-const All = () => { const { t } = useSettings(); return <NavLink end to="/projects" className="side-all">{t('All 65 Projects')}<Icon name="chev16" size={16} /></NavLink> }
+const All = () => { const { t } = useSettings(); return <NavLink end to="/projects" className="side-all">{t('All 66 Projects')}<Icon name="chev16" size={16} /></NavLink> }
 const Reach = ({ names, label }) => { const { t } = useSettings(); return <ul className={label ? 'side-list' : 'side-reach'}>{contacts.filter(([n]) => !names || names.includes(n)).map(([n, href]) => <li key={n}><a href={href} aria-label={label ? undefined : t(n)} title={label ? undefined : t(n)} {...out(href)}><span className="side-ic"><Icon name={reach[n][0]} size={reach[n][1]} /></span>{label && t(n)}</a></li>)}</ul> }
 
 /* The full menu: names, project pictures and every way to get in touch. Also used in the drawer on phones. */

@@ -5,6 +5,8 @@ import '@fontsource-variable/hanken-grotesk/index.css'
 import '@fontsource/gelasio/latin-400-italic.css'
 import '@fontsource/plus-jakarta-sans/latin-400.css'
 import '@fontsource/plus-jakarta-sans/latin-500.css'
+import '@fontsource/plus-jakarta-sans/latin-600.css'
+import '@fontsource/plus-jakarta-sans/latin-700.css'
 import './styles.css'
 import App from './App'
 

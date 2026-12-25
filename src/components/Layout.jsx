@@ -129,7 +129,7 @@ function Footer() {
               <li><Link to="/projects/mykisel-redesign">MyKisel</Link></li>
               <li><Link to="/projects/bayaraja">BayarAja</Link></li>
               <li><Link to="/projects/coopin-ecosystem">CoopIn</Link></li>
-              <li><Link to="/projects">{t('All 65 Projects')}</Link></li>
+              <li><Link to="/projects">{t('All 66 Projects')}</Link></li>
             </ul>
           </div>
           <div>

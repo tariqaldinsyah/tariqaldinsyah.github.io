@@ -9,6 +9,7 @@ import Compare from '../components/Compare'
 import Chapters from '../components/Chapters'
 import Brief from '../components/Brief'
 import Decisions from '../components/Decisions'
+import { DesignKit, PageCompare, ServiceFinder, States } from '../components/Apihub'
 import Jump from '../components/Jump'
 import TryBayarAja from '../components/TryBayarAja'
 import { cases, moreIds } from '../content/cases'
@@ -86,6 +87,13 @@ export default function CaseStudy() {
       {p.flow && <Panel title={t(p.flow.title)} text={t(p.flow.text)}><TryBayarAja steps={p.flow.steps} /></Panel>}
 
       {p.compare && <Panel title={t(p.compare.title)} text={t(p.compare.text)}><Compare image={p.compare.image} alt={p.compare.alt} /></Panel>}
+
+      {id === 'apihub' && <>
+        <Panel title={t(p.pages.title)} text={t(p.pages.text)}><PageCompare pages={p.pages.list} alt={p.pages.alt} /></Panel>
+        <Panel title={t('Find a service')} text={t('Type a name, or pick one below the search field.')}><ServiceFinder /></Panel>
+        <Panel title={t('Design system')} text={t('One sheet the developers can build from.')}><DesignKit /></Panel>
+        <Panel title={t('Every state is drawn')} text={t('Not only the normal screen, also what people see when something goes wrong.')}><States items={p.states} /></Panel>
+      </>}
 
       {p.features && <Panel title={t('Main features')}>
         <div className="pair pair-wrap">{p.features.map(([a, b]) => <article key={a}><h3>{t(a)}</h3><p>{t(b)}</p></article>)}</div>

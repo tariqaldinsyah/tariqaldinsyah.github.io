@@ -4,7 +4,7 @@ import { catalog } from '../content/catalog'
 import { useSettings } from '../lib/settings'
 import { Words } from '../motion/text'
 
-const sheets = catalog.flatMap((s) => s.columns.flat()) // all 65 designs
+const sheets = catalog.flatMap((s) => s.columns.flat()) // all 66 designs
 const subscribe = (f) => { addEventListener('resize', f); return () => removeEventListener('resize', f) }
 
 /* Title block, as on a technical drawing. */

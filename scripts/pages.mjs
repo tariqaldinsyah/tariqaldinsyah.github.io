@@ -21,7 +21,7 @@ const page = (path, title, text, img) => {
   mkdirSync(`dist${path}`, { recursive: true })
   writeFileSync(`dist${path}/index.html`, full)
 }
-page('/projects', 'All Projects', 'All 65 product designs: 37 websites, 24 mobile apps and 4 other projects, from 2023 to 2026.', 'projects')
+page('/projects', 'All Projects', 'All 66 product designs: 38 websites, 24 mobile apps and 4 other projects, from 2023 to 2026.', 'projects')
 for (const [id, c] of Object.entries(cases)) page(`/projects/${id}`, c.title, c.lead, id)
 writeFileSync('dist/404.html', html)
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${base}${p}/</loc></url>`).join('\n')}\n</urlset>\n`)
