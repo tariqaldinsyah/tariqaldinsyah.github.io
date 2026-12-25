@@ -6,8 +6,10 @@ import Explode from '../components/Explode'
 import Lens from '../components/Lens'
 import Sheet from '../components/Sheet'
 import Compare from '../components/Compare'
+import Chapters from '../components/Chapters'
 import ScrollFlow from '../components/ScrollFlow'
 import { cases, moreIds } from '../content/cases'
+import { campus } from '../content/campus'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
 import { Count, Words } from '../motion/text'
@@ -54,10 +56,6 @@ export default function CaseStudy() {
 
       {id === 'rakit-ecosystem' && <Panel title={t('One module, four apps')} text={t('The HR module is designed once. Marissa, iFMC, Harmony and Kamila all run on it.')}><RakitModule /></Panel>}
 
-      {p.stages && <Panel title={t(p.stages.title)} text={t(p.stages.text)}>
-        <ol className="stages">{p.stages.items.map(([name, a, b]) => <li key={name}><span className="stage-pic"><Img name={name} alt="" /></span><h3>{t(a)}</h3><p>{t(b)}</p></li>)}</ol>
-      </Panel>}
-
       {p.did && <Panel title={t('What I did')}>
         <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num"><Count>{t(n)}</Count></span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>
       </Panel>}
@@ -72,9 +70,11 @@ export default function CaseStudy() {
         <div className="pair pair-wrap">{p.features.map(([a, b]) => <article key={a}><h3>{t(a)}</h3><p>{t(b)}</p></article>)}</div>
       </Panel>}
 
-      {p.gallery && <Panel title={t(p.galleryTitle ?? 'Screens')}>
+      {p.gallery && <Panel title={t('Screens')}>
         <div className="gallery">{p.gallery.map((g) => <Img key={g} name={`g-${g}`} alt="" />)}</div>
       </Panel>}
+
+      {campus[id] && <Chapters list={campus[id]} />}
 
       <BarLink dark to={`/projects/${next[0]}`} title={`${t('Next:')} ${next[1]}`} note={t(next[2])} />
     </div></div>

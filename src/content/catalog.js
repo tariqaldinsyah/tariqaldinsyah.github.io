@@ -73,11 +73,14 @@ export const catalog = [
       ["Society Management App", "Community management"],
     ],
   ] },
-]
-
-// Not a website or an app: shown as cards. The first belongs to the 62 designs at Kisel, the other two are from campus.
-export const other = [
-  ['Rakit Ecosystem', 'Modular system, 1st place award 2024', 'rakit-ecosystem', 'other-rakit', 'Kisel Group, 2024'],
-  ['Mobile Lithium Backup Power', 'Electric cargo trike that powers cell towers for 3 to 4 hours', 'mobile-lithium-backup-power', 'other-mlbp', 'Final project, 2024'],
-  ['E-Tricycle', 'Cargo tricycle for collecting 200 kg of waste in narrow streets', 'e-tricycle', 'other-trike', 'Course project, 2023'],
+  // Not a website or an app. Rakit belongs to the 62 designs at Kisel, the other two are from campus.
+  { title: 'Other (3)', campus: 2, columns: [
+    [
+      ["Rakit Ecosystem", "Modular system, 1st place award 2024", "rakit-ecosystem"],
+      ["Mobile Lithium Backup Power", "Final project at ITS, electric cargo trike for cell towers", "mobile-lithium-backup-power"],
+    ],
+    [
+      ["E-Tricycle", "Course project at ITS, cargo tricycle for waste collection", "e-tricycle"],
+    ],
+  ] },
 ]

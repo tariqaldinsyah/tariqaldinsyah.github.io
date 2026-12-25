@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import Sheet from '../components/Sheet'
-import { Img } from '../components/ui'
-import { catalog, other } from '../content/catalog'
+import { catalog } from '../content/catalog'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
 import { Words } from '../motion/text'
@@ -22,12 +21,6 @@ export default function AllProjects() {
           ))}</div>
         </section>
       ))}
-      <section className="panel">
-        <header><h2><Words>{t('Other (3)')}</Words></h2></header>
-        <ul className="others">{other.map(([name, text, id, img, when]) => (
-          <li key={id}><Link className="card" to={`/projects/${id}`}><span className="other-pic"><Img name={img} alt="" /></span><h3>{name}</h3><p>{t(text)}</p><span className="year">{t(when)}</span></Link></li>
-        ))}</ul>
-      </section>
     </div></div>
   )
 }

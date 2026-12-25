@@ -165,20 +165,12 @@ const campus = {
     solution: 'An electric three-wheeler that carries lithium batteries instead of a generator. The closed box holds the battery rack, cables and tools, and each side opens with its own doors. It runs quietly and fits where only motorcycles can go.',
     metrics: [['300 Ah', 'battery at 48 V, enough for 3 to 4 hours of backup'], ['5', 'backup power technicians interviewed'], ['17', 'production stages, from April to September 2023'], ['46', 'pages of idea and detail sketches']],
     images: [[366, 'mlbp-rider', 'Trike with a seated rider figure to check the riding position'], [366, 'mlbp-open', 'Trike from behind with the battery and storage doors open'], [366, 'mlbp-exploded', 'Trike taken apart: box, battery rack, body and frame']],
-    stages: { title: 'From sketch to a working vehicle', text: 'The same trike in four stages.', items: [
-      ['mlbp-stage-1', 'Sketch', 'Setting the shape of the box, body and doors.'],
-      ['mlbp-stage-2', 'Technical drawing', '6 sheets with sizes and parts for the workshop.'],
-      ['mlbp-stage-3', '3D render', 'Checking storage, color and logo.'],
-      ['mlbp-stage-4', 'Finished unit', 'Built in 2023, presented in January 2024.'],
-    ] },
     did: [
       ['5', 'Set the requirements from 5 technician interviews', 'by asking how they reach a tower, what they carry and what residents complain about.'],
       ['3 km', 'Found a route 3 km shorter and 7 minutes faster', 'by comparing a car (14.8 km, 33 minutes) with a motorcycle (11.8 km, 26 minutes) between the same two towers in Jakarta, without traffic.'],
       ['3', 'Checked the frame under 3 loads before cutting steel', 'by running a static stress simulation at 3,300 N, 1,000 N and 300 N.'],
       ['17', 'Took the design to a working vehicle in 17 stages', 'by going from research and simulation to welding, wiring, assembly and painting.'],
     ],
-    galleryTitle: 'Drawings, renders and photos',
-    gallery: ['mlbp-1', 'mlbp-3', 'mlbp-5', 'mlbp-2', 'mlbp-4', 'mlbp-6'],
     next: ['e-tricycle', 'E-Tricycle', 'Cargo tricycle for collecting 200 kg of waste in narrow streets'],
   },
   'e-tricycle': {
@@ -198,8 +190,6 @@ const campus = {
       ['2', 'Compared 2 tricycle layouts and put the two wheels in front', 'because that layout turns more easily and is simpler to park and get on.'],
       ['6', 'Fitted 6 dimensions to the rider, from saddle to handlebar', 'by using average body measurements and a riding position suited to longer trips.'],
     ],
-    galleryTitle: 'Dimensions and renders',
-    gallery: ['trike-1', 'trike-2', 'trike-4', 'trike-3'],
     next: ['rakit-ecosystem', 'Rakit', 'Modular system, 1st place award 2024'],
   },
 }
