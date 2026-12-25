@@ -1,7 +1,8 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { SettingsProvider } from './lib/settings'
 import { scrollToTarget, scrollToY } from './motion/scroll'
+import { countPage } from './lib/stats'
 import { list, returnTo } from './motion/trip'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -13,6 +14,7 @@ function ScrollManager() {
   const { pathname, hash, key } = useLocation()
   const last = useRef(pathname)
   const pop = useNavigationType() === 'POP'
+  useEffect(() => countPage(pathname), [pathname])
   useLayoutEffect(() => {
     const el = hash && document.getElementById(hash.slice(1))
     const toList = pathname === '/projects' && last.current.startsWith('/projects/')

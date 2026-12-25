@@ -9,6 +9,7 @@ import { useSettings } from '../lib/settings'
 import { CV, contacts, footerText } from '../content/site'
 import { cases } from '../content/cases'
 import { lockScroll, reduced, startLenis } from '../motion/scroll'
+import { countEvent } from '../lib/stats'
 import { cameFrom } from '../motion/trip'
 import { usePageMotion } from '../motion/usePageMotion'
 
@@ -25,7 +26,7 @@ function Brand({ className = '' }) {
 
 function CvLink({ className }) {
   const { t } = useSettings()
-  return <a className={className} href={CV} target="_blank" rel="noopener"><Icon name="file-text" />{t('Download CV')}</a>
+  return <a className={className} href={CV} target="_blank" rel="noopener" onClick={() => countEvent('cv')}><Icon name="file-text" />{t('Download CV')}</a>
 }
 
 /* A cursor on a selected frame, drawn for this button only. */

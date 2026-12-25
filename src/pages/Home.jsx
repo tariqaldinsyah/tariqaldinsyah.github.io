@@ -1,14 +1,16 @@
-import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { BarLink, Icon, Img, Metrics, Tags } from '../components/ui'
-import Radar from '../components/Radar'
+import SkillBoard from '../components/Radar'
 import SelectedWork from '../components/SelectedWork'
 import SketchToUI from '../components/SketchToUI'
+import Workflow from '../components/Workflow'
+import Quotes from '../components/Quotes'
 import Paper from '../components/Paper'
 import { TitleBlock } from '../components/Sheet'
 import Pill from '../motion/Pill'
 import { Count, Words } from '../motion/text'
 import { useSettings } from '../lib/settings'
+import { countEvent } from '../lib/stats'
 import { useMeta } from '../lib/useMeta'
 import * as c from '../content/site'
 
@@ -24,7 +26,7 @@ export default function Home() {
             <h1><Words>{t('Building Scalable')}</Words> <em>{t('digital ecosystem').replace(' ', '\u00a0 ')}</em> <br /><Words>{t('and User Centered Products')}</Words></h1>
             <p>{t('Product Designer at PT Kinarya Utama Teknik, Kisel Group, since August 2024. South Jakarta, Indonesia.')}</p>
             <div className="hero-actions">
-              <Pill solid href={c.CV} target="_blank" rel="noopener">{t('Download CV')}</Pill>
+              <Pill solid href={c.CV} target="_blank" rel="noopener" onClick={() => countEvent('cv')}>{t('Download CV')}</Pill>
               <Pill to="/projects">{t('My Work')}</Pill>
             </div>
           </div>
@@ -73,12 +75,7 @@ export default function Home() {
           <div><h2><Words>{t('Design Approach')}</Words></h2><p>{t('Five steps I follow on every product, each with an example from a product I worked on.')}</p></div>
           <span className="art art-marks" aria-hidden="true" />
         </header>
-        <div className="card workflow">
-          <h3>{t('Workflow Highlights')}</h3>
-          <ol>{c.workflow.map(([icon, s], i) => (
-            <Fragment key={s}>{i > 0 && <li className="workflow-caret" aria-hidden="true"><Icon name="chev16" size={16} /></li>}<li className="workflow-step"><span className="icon-box"><Icon name={icon} size={40} /></span>{t(s)}</li></Fragment>
-          ))}</ol>
-        </div>
+        <Workflow />
         <SketchToUI />
         <div className="approach">
           {c.approach.map((a) => (
@@ -103,19 +100,12 @@ export default function Home() {
         <SelectedWork />
       </div></section>
 
-      <section className="band"><div className="wrap">
-        <header className="charts-head">
-          <h2><Words>{t('Skills used in each project')}</Words></h2>
-          <p><span><svg width="20" height="14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2" className="radar-area" /></svg>{t('This project')}</span>
-            <span><svg width="24" height="14" aria-hidden="true"><path d="M0 7h2.3M5.7 7h4.6M13.7 7h4.6M21.7 7H24" className="radar-average" /></svg>{t('Average of the 3 projects')}</span></p>
-        </header>
-        <div className="charts">{c.radar.map((r) => <Radar key={r.name} {...r} />)}</div>
+      <section id="skills" className="band"><div className="wrap">
+        <header className="intro"><h2><Words>{t('Skills')}</Words></h2><p>{t('Pick a project to see how much of each skill it used.')}</p></header>
+        <SkillBoard />
       </div></section>
 
-      <section id="skills" className="band"><div className="wrap">
-        <h2><Words>{t('Skills')}</Words></h2>
-        <div className="skills">{c.skills.map(([s, list]) => <article className="card" key={s}><h3>{t(s)}</h3><Tags big list={list} /></article>)}</div>
-      </div></section>
+      <Quotes />
 
       <section id="contact" className="band"><div className="wrap">
         <h2><Words>{t('Online Presence')}</Words></h2>

@@ -7,8 +7,12 @@ import Lens from '../components/Lens'
 import Sheet from '../components/Sheet'
 import Compare from '../components/Compare'
 import Chapters from '../components/Chapters'
-import ScrollFlow from '../components/ScrollFlow'
+import Brief from '../components/Brief'
+import Decisions from '../components/Decisions'
+import Jump from '../components/Jump'
+import TryBayarAja from '../components/TryBayarAja'
 import { cases, moreIds } from '../content/cases'
+import { brief } from '../content/brief'
 import { campus } from '../content/campus'
 import { coopin } from '../content/coopin'
 import { rakit } from '../content/rakit'
@@ -23,8 +27,8 @@ import NotFound from './NotFound'
 
 const chapters = { ...campus, 'rakit-ecosystem': rakit, 'coopin-ecosystem': coopin }
 
-function Panel({ title, text, children }) {
-  return <section className="panel"><header><h2><Words>{title}</Words></h2>{text && <p>{text}</p>}</header>{children}</section>
+function Panel({ title, text, children, ...rest }) {
+  return <section className="panel" {...rest}><header><h2><Words>{title}</Words></h2>{text && <p>{text}</p>}</header>{children}</section>
 }
 
 export default function CaseStudy() {
@@ -37,17 +41,20 @@ export default function CaseStudy() {
   useLayoutEffect(() => { const node = root.current; return () => { if (node) closing(id, node) } }, [id])
   if (!p) return <NotFound />
   const nextId = moreIds[(moreIds.indexOf(id) + 1) % moreIds.length]
+  const b = brief[id]
   const next = p.next ?? [nextId, cases[nextId].crumb, t(cases[nextId].facts[2][1])]
   return (
     <div className="case" ref={root}><div className="wrap">
       <Sheet id={id} title={p.title} lead={p.lead} tags={p.tags} facts={p.facts} hero={p.hero} last={p.sheet && ['Sheet', p.sheet, true]} />
 
       <section className="panel panel-main">
-        <div className="pair">
-          <article><h2>{t('The Challenge')}</h2><p>{t(p.challenge)}</p></article>
-          <article><h2>{t('The Solution')}</h2><p>{t(p.solution)}</p></article>
-        </div>
-        <Metrics items={p.metrics} />
+        {b ? <><header><h2><Words>{t('The project in 30 seconds')}</Words></h2></header><Brief p={p} b={b} /></> : <>
+          <div className="pair">
+            <article><h2>{t('The Challenge')}</h2><p>{t(p.challenge)}</p></article>
+            <article><h2>{t('The Solution')}</h2><p>{t(p.solution)}</p></article>
+          </div>
+          <Metrics items={p.metrics} />
+        </>}
         {p.images && <ImageRow images={p.images} className="image-row-case" />}
       </section>
 
@@ -62,6 +69,8 @@ export default function CaseStudy() {
 
       {id === 'rakit-ecosystem' && <Panel title={t('One module, four apps')} text={t('The HR module is designed once. Marissa, iFMC, Harmony and Kamila all run on it.')}><RakitModule /></Panel>}
 
+      {b?.pick && <Panel id="decisions" title={t('Design decisions')} text={t('Three choices that shaped the product, with the option I left behind.')}><Decisions items={b.pick} /></Panel>}
+
       {p.did && <Panel title={t('What I did')}>
         <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num"><Count>{t(n)}</Count></span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>
       </Panel>}
@@ -74,9 +83,7 @@ export default function CaseStudy() {
 
       {id === 'ring-light' && <div className="ex-track"><Panel title={t('From parts to light')} text={t('Scroll to put the 6 parts together.')}><LampBuild /></Panel></div>}
 
-      {p.flow && <div className="sf-track"><Panel title={t(p.flow.title)} text={t(p.flow.text)}>
-        <ScrollFlow steps={p.flow.steps} />
-      </Panel></div>}
+      {p.flow && <Panel title={t(p.flow.title)} text={t(p.flow.text)}><TryBayarAja steps={p.flow.steps} /></Panel>}
 
       {p.compare && <Panel title={t(p.compare.title)} text={t(p.compare.text)}><Compare image={p.compare.image} alt={p.compare.alt} /></Panel>}
 
@@ -91,6 +98,6 @@ export default function CaseStudy() {
       {chapters[id] && <Chapters list={chapters[id]} />}
 
       <BarLink dark to={`/projects/${next[0]}`} title={`${t('Next:')} ${next[1]}`} note={t(next[2])} />
-    </div></div>
+    </div><Jump root={root} id={id} /></div>
   )
 }

@@ -8,9 +8,9 @@ import { DRAFT, clear, draft, prepare } from './draft'
 
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
 const RISE = [
-  '.about p', '.timeline', '.intro p', '.approach-head p', '.workflow', '.bar-link',
-  '.works-list li', '.charts-head p', '.chart', '.presence li', '.cta',
-  '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
+  '.about p', '.timeline', '.intro p', '.approach-head p', '.wf', '.bar-link',
+  '.works-list li', '.chart', '.bento-box', '.presence li', '.cta',
+  '.brief-picks', '.pick-why', '.try', '.quotes li', '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
 const HEADS = 'main .words'
@@ -46,8 +46,6 @@ function detail(el) {
   if (tags.length) play(tags, { opacity: 0, translate: '0 8px' }, { delay: 220, gap: 35, duration: 420 })
   const art = el.querySelector('.art')
   if (art) play([art], { clipPath: 'inset(0% 100% 0% 0%)' }, { to: { clipPath: 'inset(0% 0% 0% 0%)' }, delay: 150, duration: 900, ease: EASE.soft })
-  const steps = el.querySelectorAll('.workflow-step, .workflow-caret')
-  if (steps.length) play(steps, { opacity: 0, translate: '-14px 0' }, { delay: 200, gap: 90, duration: 520 })
   if (el.matches('.kop')) play(el.querySelectorAll('dd'), { translate: '0 115%' }, { delay: 250, gap: 50, duration: 500 })
   if (el.matches('.timeline')) drawTimeline(el)
   chapter(el)

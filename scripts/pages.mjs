@@ -1,11 +1,13 @@
 // After the build: one HTML file per route, so deep links return 200 and show the right preview when shared.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { cases } from '../src/content/cases.js'
 
 const base = 'https://tariqaldinsyah.github.io'
 const html = readFileSync('dist/index.html', 'utf8')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const page = (path, title, text) => {
+const paths = ['']
+const page = (path, title, text, img) => {
+  paths.push(path)
   const t = esc(`${title} | Tariq Aldinsyah`), d = esc(text), u = `${base}${path}/`
   const out = html
     .replace(/<title>.*?<\/title>/, `<title>${t}</title>`)
@@ -14,10 +16,14 @@ const page = (path, title, text) => {
     .replace(/(<meta property="og:url" content=")[^"]*/, `$1${u}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${t}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${d}`)
+  const pic = `/og/${img}.jpg`
+  const full = existsSync(`dist${pic}`) ? out.replaceAll('/og-2026.jpg', pic) : out
   mkdirSync(`dist${path}`, { recursive: true })
-  writeFileSync(`dist${path}/index.html`, out)
+  writeFileSync(`dist${path}/index.html`, full)
 }
-page('/projects', 'All Projects', 'All 65 product designs: 37 websites, 24 mobile apps and 4 other projects, from 2023 to 2026.')
-for (const [id, c] of Object.entries(cases)) page(`/projects/${id}`, c.title, c.lead)
+page('/projects', 'All Projects', 'All 65 product designs: 37 websites, 24 mobile apps and 4 other projects, from 2023 to 2026.', 'projects')
+for (const [id, c] of Object.entries(cases)) page(`/projects/${id}`, c.title, c.lead, id)
 writeFileSync('dist/404.html', html)
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${base}${p}/</loc></url>`).join('\n')}\n</urlset>\n`)
+writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`)
 console.log(`pages: ${Object.keys(cases).length + 1}`)

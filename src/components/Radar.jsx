@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
-import { axes, axisTotals, radar } from '../content/site'
+import { axes, axisTotals, radar, skills } from '../content/site'
 import { useSettings } from '../lib/settings'
 import { gsap, reduced } from '../motion/scroll'
+import { Tags } from './ui'
 
 const R = 84, CX = 160, CY = 132
 const pt = (i, v) => { const a = (-90 + 72 * i) * Math.PI / 180; return [CX + Math.cos(a) * R * v, CY + Math.sin(a) * R * v] }
@@ -12,39 +13,76 @@ const average = axes.map((_, i) => radar.reduce((a, p) => a + share(p.used)[i], 
 const total = axisTotals.reduce((a, b) => a + b, 0)
 // label anchor, x, baseline of the first line
 const labels = [['middle', 160, 17.6], ['start', 247.89, 101.6], ['middle', 243.37, 227.6], ['middle', 82.63, 227.6], ['end', 72.11, 101.6]]
+// which axis a box of skills belongs to (Data and Tools has none), and its place in the grid
+const boxes = [['product', 0], ['research', 1], ['ui', 2], ['delivery', 3], ['tools', -1], ['domains', 4]]
 
-export default function Radar({ name, used }) {
+/* One chart for the three projects. Its shape moves from one project to the next, the points are set straight on the drawing. */
+function Chart({ name, used, axis, setAxis }) {
   const { t } = useSettings()
   const ref = useRef(null)
+  const now = useRef(null)
   const seen = useInView(ref, { once: true, margin: '0px 0px -15% 0px' })
-  const [k, setK] = useState(() => (reduced() ? 1 : 0)) // 0 = collapsed on the center, 1 = real values
-  const [axis, setAxis] = useState(null)
   useEffect(() => {
-    if (!seen || reduced()) return
-    const at = { k: 0 }
-    const run = gsap.to(at, { k: 1, duration: 1.2, delay: .25, ease: 'back.out(1.4)', onUpdate: () => setK(at.k) })
+    const svg = ref.current, dots = [...svg.querySelectorAll('.radar-dot')], to = share(used), first = !now.current
+    now.current ??= reduced() ? to.slice() : axes.map(() => 0)
+    const at = now.current
+    const put = () => {
+      svg.querySelector('.radar-area').setAttribute('points', poly(at))
+      dots.forEach((d, i) => { const [x, y] = pt(i, at[i]); d.setAttribute('cx', x); d.setAttribute('cy', y) })
+    }
+    put()
+    if (!seen) return
+    if (reduced()) { to.forEach((v, i) => { at[i] = v }); put(); return }
+    const run = gsap.to(at, { ...to, duration: first ? 1.1 : .6, ease: first ? 'back.out(1.4)' : 'power3.out', onUpdate: put })
     return () => run.kill()
-  }, [seen])
-  const grow = (vals) => poly(vals.map((v) => v * k))
-  const sum = used.reduce((a, b) => a + b, 0)
-  const summary = axes.map((a, i) => `${t(a)} ${used[i]} ${t('of')} ${axisTotals[i]}`).join(', ')
+  }, [used, seen])
   return (
-    <figure className="card chart">
-      <figcaption><strong>{name}</strong><span>{sum} {t('of')} {total} {t('skills')}</span></figcaption>
-      <svg ref={ref} viewBox="0 0 333 262" role="img" data-axis={axis} onPointerLeave={() => setAxis(null)} aria-label={`${name}: ${summary}`}>
-        <g fill="none" className="radar-grid">
-          {[.25, .5, .75, 1].map((k) => <circle key={k} cx={CX} cy={CY} r={R * k} />)}
-          {axes.map((a, i) => { const [x, y] = pt(i, 1); return <path key={a} d={`M${CX} ${CY}L${x} ${y}`} /> })}
-        </g>
-        <polygon className="radar-area" points={grow(share(used))} />
-        <polygon className="radar-average" points={grow(average)} />
-        {share(used).map((v, i) => { const [x, y] = pt(i, v * k); return <circle key={axes[i]} className={`radar-dot${axis === i ? ' on' : ''}`} cx={x} cy={y} r={4} /> })}
-        {axes.map((a, i) => {
-          const [anchor, x, y] = labels[i]
-          return <g key={a} textAnchor={anchor} className={`radar-label${axis !== null && axis !== i ? ' off' : ''}`}><text x={x} y={y}>{t(a)}</text><text className="strong" x={x} y={y + 19}>{used[i]} {t('of')} {axisTotals[i]}</text></g>
-        })}
-        {axes.map((a, i) => { const [p, q] = [pt(i - .5, 1.6), pt(i + .5, 1.6)]; return <path key={a} className="radar-hit" d={`M${CX} ${CY}L${p}L${q}Z`} onPointerEnter={() => setAxis(i)} /> })}
-      </svg>
-    </figure>
+    <svg ref={ref} viewBox="0 0 333 262" role="img" onPointerLeave={() => setAxis(null)} aria-label={`${name}: ${axes.map((a, i) => `${t(a)} ${used[i]} ${t('of')} ${axisTotals[i]}`).join(', ')}`}>
+      <g fill="none" className="radar-grid">
+        {[.25, .5, .75, 1].map((k) => <circle key={k} cx={CX} cy={CY} r={R * k} />)}
+        {axes.map((a, i) => { const [x, y] = pt(i, 1); return <path key={a} d={`M${CX} ${CY}L${x} ${y}`} /> })}
+      </g>
+      <polygon className="radar-area" />
+      <polygon className="radar-average" points={poly(average)} />
+      {axes.map((a, i) => <circle key={a} className={`radar-dot${axis === i ? ' on' : ''}`} r={4} />)}
+      {axes.map((a, i) => {
+        const [anchor, x, y] = labels[i]
+        return <g key={a} textAnchor={anchor} className={`radar-label${axis !== null && axis !== i ? ' off' : ''}`}><text x={x} y={y}>{t(a)}</text><text className="strong" x={x} y={y + 19}>{used[i]} {t('of')} {axisTotals[i]}</text></g>
+      })}
+      {axes.map((a, i) => { const [p, q] = [pt(i - .5, 1.6), pt(i + .5, 1.6)]; return <path key={a} className="radar-hit" d={`M${CX} ${CY}L${p}L${q}Z`} onPointerEnter={() => setAxis(i)} /> })}
+    </svg>
+  )
+}
+
+/* Skills as one board: the chart in the large box, the skills around it. Pick a project and every box counts along;
+   point at a box and its side of the chart lights up. */
+export default function SkillBoard() {
+  const { t } = useSettings()
+  const [on, setOn] = useState(0)
+  const [axis, setAxis] = useState(null)
+  const p = radar[on]
+  return (
+    <div className="bento">
+      <figure className="card chart bento-chart">
+        <figcaption>
+          <div className="bento-tabs" role="group" aria-label={t('Project')}>{radar.map((r, i) => <button key={r.name} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{r.name}</button>)}</div>
+          <span>{p.used.reduce((a, b) => a + b, 0)} {t('of')} {total} {t('skills')}</span>
+        </figcaption>
+        <Chart {...p} axis={axis} setAxis={setAxis} />
+        <p className="bento-key">
+          <span><svg width="20" height="14" aria-hidden="true"><rect x="1" y="1" width="18" height="12" rx="2" className="radar-area" /></svg>{t('This project')}</span>
+          <span><svg width="24" height="14" aria-hidden="true"><path d="M0 7h2.3M5.7 7h4.6M13.7 7h4.6M21.7 7H24" className="radar-average" /></svg>{t('Average of the 3 projects')}</span>
+        </p>
+      </figure>
+      {skills.map(([title, list], i) => {
+        const [area, k] = boxes[i]
+        return (
+          <article className={`card bento-box${k >= 0 && axis === k ? ' lit' : ''}`} style={{ gridArea: area }} key={title} onPointerEnter={() => setAxis(k < 0 ? null : k)} onPointerLeave={() => setAxis(null)}>
+            <header><h3>{t(title)}</h3>{k >= 0 && <span className="bento-count" aria-label={`${p.used[k]} ${t('of')} ${axisTotals[k]}`}>{Array.from({ length: axisTotals[k] }, (_, j) => <i key={j} className={j < p.used[k] ? 'on' : undefined} />)}</span>}</header>
+            <Tags big list={list} />
+          </article>
+        )
+      })}
+    </div>
   )
 }
