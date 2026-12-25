@@ -129,6 +129,8 @@ export const id = {
   "Move the lens over the screen to see the layout, spacing and sizes under it.": "Gerakkan lensa di atas layar untuk melihat susunan, jarak, dan ukurannya.",
   "New MyKisel home": "Beranda MyKisel baru",
   "Workflow Highlights": "Alur Kerja",
+  "Goals & Objectives": "Tujuan",
+  "Finalize Design": "Desain Final",
   "Research": "Riset",
   "Prototyping": "Prototyping",
   "Understand Business & User Problems": "Memahami Masalah Bisnis & User",

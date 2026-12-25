@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { workflow } from '../content/site'
 import { useSettings } from '../lib/settings'
+import { Icon } from './ui'
 import { EASE, play } from '../motion/play'
 import { reduced } from '../motion/scroll'
 
-/* Design thinking as one endless loop: what comes out of a test goes straight back to the people it is for.
-   Two rings joined by crossing lanes. Test is the lane on top, Define turns into Ideate underneath it. */
+/* The design process as one endless loop: what comes out of a finished design goes straight back to the goals.
+   Two rings joined by crossing lanes. The last lane runs on top, Research turns into Wireframe underneath it. */
 const R = 120, T = 36, c = R * Math.SQRT2, q = R * Math.SQRT1_2
 const at = (cx, deg) => [cx + R * Math.cos(deg * Math.PI / 180), -R * Math.sin(deg * Math.PI / 180)]
 const f = (n) => n.toFixed(2)
@@ -17,15 +18,6 @@ const lanes = [
   { d: `M${f(c + R)} 0A${R} ${R} 0 0 1 ${f(q)} ${f(q)}`, tip: [q, q, -135] },
   { d: `M${f(q)} ${f(q)}L${f(-q)} ${f(-q)}`, tip: [-q, -q, -135] },
 ]
-const marks = [
-  <path d="M24 40S7 30 7 18.5a9 9 0 0117-4 9 9 0 0117 4C41 30 24 40 24 40z" />,
-  <><circle cx="21" cy="21" r="13" /><path d="M31 31l10 10" /></>,
-  <path d="M18 34c0-4-6-7-6-15a12 12 0 0124 0c0 8-6 11-6 15zM19 41h10M24 34V23" />,
-  <path d="M30 9l9 9-21 21-11 2 2-11zM25 14l9 9" />,
-  <path d="M10 8h28v32H10zM16 18l3 3 5-6M29 19h4M16 30l3 3 5-6M29 31h4" />,
-]
-const Mark = ({ k }) => <svg viewBox="0 0 48 48" aria-hidden="true">{marks[k]}</svg>
-
 // the ball rests on every stage and then runs on to the next one, as one endless round
 const LAP = 13000, REST = .11
 const { frames, glow } = (() => {
@@ -79,7 +71,7 @@ export default function Workflow() {
       play(all('.dt-ball circle'), { opacity: 0 }, { duration: 300, delay: 1800 })
       runs.current = [
         ...[...all('.dt-ball')].map((b) => b.animate(frames, { ...loop, fill: 'backwards' })),
-        // the copy above the Test lane only shows while the ball is on that lane
+        // the copy above the last lane only shows while the ball is on that lane
         el.querySelector('.dt-over').animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .71 }, { opacity: 1, offset: .711 }, { opacity: 1, offset: .999 }, { opacity: 0, offset: 1 }], { ...loop, fill: 'backwards' }),
         ...[...all('.dt-hot')].map((h, k) => h.animate(glow(k), loop)),
       ]
@@ -101,7 +93,7 @@ export default function Workflow() {
           {!plain && <g className="dt-over">{ball}</g>}
         </svg>
         <ol>
-          {workflow.map((name, k) => <li key={name} className={`dt-stage dt-${k}`}><span className="dt-mark"><Mark k={k} />{!plain && <b className="dt-hot"><Mark k={k} /></b>}</span>{t(name)}</li>)}
+          {workflow.map(([icon, name], k) => <li key={name} className={`dt-stage dt-${k}`}><span className="dt-mark"><Icon name={icon} size={56} />{!plain && <b className="dt-hot"><Icon name={icon} size={56} /></b>}</span>{t(name)}</li>)}
         </ol>
       </div>
     </div>
