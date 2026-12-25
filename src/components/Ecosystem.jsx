@@ -5,6 +5,9 @@ import { useSettings } from '../lib/settings'
 import { useWidth } from '../lib/useWidth'
 import { gsap, reduced } from '../motion/scroll'
 
+// every line of the map is straight: read both ends once, no measuring while it moves
+const along = (line, len) => { const a = line.getPointAtLength(0), b = line.getPointAtLength(len); return (dot, k) => { dot.setAttribute('cx', a.x + (b.x - a.x) * k); dot.setAttribute('cy', a.y + (b.y - a.y) * k) } }
+
 const modules = [
   ['m-education', 'Education', 'Kopedia e-learning'],
   ['m-finance', 'Financial services', 'Savings, loans, profit sharing'],
@@ -49,10 +52,10 @@ function trace(root, role) {
   const layer = root.querySelector('.eco-map > svg'), dots = []
   const tl = gsap.timeline()
   const run = (line, back, at) => {
-    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), len = line.getTotalLength(), s = { d: 0 }
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'), go = along(line, line.getTotalLength()), s = { d: 0 }
     dot.setAttribute('r', 6); dot.setAttribute('class', 'eco-run'); layer.append(dot); dots.push(dot)
     tl.set(dot, { opacity: 1 }, at)
-      .to(s, { d: 1, duration: .5, ease: 'power2.inOut', onStart: () => on(line), onUpdate: () => { const p = line.getPointAtLength((back ? 1 - s.d : s.d) * len); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y) } }, at)
+      .to(s, { d: 1, duration: .5, ease: 'power2.inOut', onStart: () => on(line), onUpdate: () => go(dot, back ? 1 - s.d : s.d) }, at)
       .set(dot, { opacity: 0 }, at + .5)
   }
   run(links[link], true, .1)
@@ -116,10 +119,9 @@ export function EcosystemMap() {
         .add($('.eco-user, .eco-cap'), { opacity: [0, 1], delay: stagger(70) }, 1350)
       $('.eco-line').forEach((line, i) => {
         const len = line.getTotalLength()
-        const at = { d: 0 }, dot = $('.eco-dot')[i]
+        const at = { d: 0 }, dot = $('.eco-dot')[i], go = along(line, len)
         tl.add(at, { d: len, duration: 1300, loop: 1, ease: 'inOut(2)', onUpdate: () => {
-          const p = line.getPointAtLength(at.d)
-          dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y)
+          go(dot, at.d / len)
           dot.style.opacity = at.d < 4 || at.d > len - 4 ? 0 : 1
         } }, 2100 + i * 90)
       })

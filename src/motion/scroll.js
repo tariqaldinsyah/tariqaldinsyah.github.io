@@ -1,4 +1,5 @@
-// Lenis (smooth wheel scrolling) driven by the GSAP ticker, plus one place to scroll from.
+// The page scrolls natively, so the browser keeps it smooth even while something else is busy.
+// Lenis only runs the jumps to a section, it never holds back the wheel or the trackpad.
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -11,11 +12,13 @@ export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matc
 let lenis = null
 export function startLenis() {
   if (reduced()) return () => {}
-  lenis = new Lenis({ lerp: .12, prevent: (n) => n.closest?.('.sidebar, dialog') })
+  lenis = new Lenis({ smoothWheel: false, eventsTarget: document.createElement('div') })
   const tick = (t) => lenis.raf(t * 1000)
-  lenis.on('scroll', ScrollTrigger.update)
+  // a hand on the wheel or the screen always wins from a running jump
+  const stop = () => { if (lenis.isScrolling === 'smooth') lenis.scrollTo(scrollY, { immediate: true, force: true }) }
+  addEventListener('wheel', stop, { passive: true }); addEventListener('touchstart', stop, { passive: true })
   gsap.ticker.add(tick)
-  return () => { gsap.ticker.remove(tick); lenis.destroy(); lenis = null }
+  return () => { removeEventListener('wheel', stop); removeEventListener('touchstart', stop); gsap.ticker.remove(tick); lenis.destroy(); lenis = null }
 }
 export const lockScroll = (on) => { if (on) lenis?.stop(); else lenis?.start() }
 export function scrollToTarget(el, immediate) {

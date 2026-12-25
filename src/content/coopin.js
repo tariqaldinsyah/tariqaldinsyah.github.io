@@ -29,7 +29,7 @@ export const coopin = [
   {
     title: x('The solution', 'Solusi'), text: x('The cooperative becomes the link in the middle.', 'Koperasi jadi penghubung di tengah.'),
     blocks: [
-      { title: x('Value that comes back', 'Nilai yang kembali ke anggota'), text: x('Goods move down to the buyer, the profit moves back up to members.', 'Barang mengalir ke pembeli, keuntungannya kembali ke anggota.'), body: [{ kind: 'loop',
+      { title: x('Value that comes back', 'Nilai yang kembali ke anggota'), text: x('Goods move forward to the buyer, the profit comes back to members.', 'Barang mengalir ke pembeli, keuntungannya kembali ke anggota.'), body: [{ kind: 'loop',
         back: s(['Value flows back', 'Nilai kembali'], ['Surplus and profit are shared with members.', 'Surplus dan keuntungan dibagi ke anggota.']), forward: s(['Value flows forward', 'Nilai mengalir'], ['Better products, open prices and stable supply.', 'Produk lebih baik, harga terbuka, dan pasokan stabil.']),
         steps: [['u-members', x('Cooperative members', 'Anggota koperasi'), x('Take part and share the benefit', 'Ikut serta dan ikut menikmati hasilnya')], ['u-producers', x('Producer cooperative', 'Koperasi produsen'), x('Collects supply and manages distribution', 'Mengumpulkan pasokan dan mengatur distribusi')], ['m-commerce', 'Ecra & EcraBid', x('Marketplace and tenders with open transactions', 'Marketplace dan tender dengan transaksi terbuka')], ['u-buyers', x('Business buyers', 'Pembeli bisnis'), x('Companies that buy in volume', 'Perusahaan yang membeli dalam jumlah besar')]] }] },
       { title: x('What each side gains', 'Yang didapat tiap pihak'), body: [table([x('Role', 'Peran'), x('Gain', 'Manfaat')], [

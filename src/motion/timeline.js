@@ -13,11 +13,15 @@ export function drawTimeline(ol) {
 
   // where the head is, read from the layout so that it stays right after a resize
   const at = { v: 0 }
+  let geo
+  const measure = () => {
+    const o = items[0], col = stacked()
+    geo = items.map((li) => { const s = getComputedStyle(li, '::after'); return { col, x: li.offsetLeft - o.offsetLeft, y: li.offsetTop - o.offsetTop, len: parseFloat(col ? s.height : s.width) || 0 } })
+  }
   const put = () => {
-    const i = Math.min(Math.floor(at.v), n - 1), p = at.v - i, li = items[i], o = items[0]
-    const s = getComputedStyle(li, '::after'), col = stacked()
-    const run = i < n - 1 ? 12 + 12 * Math.min(1, p * 6) + parseFloat(col ? s.height : s.width) * p + 12 * Math.max(0, p * 6 - 5) : 12
-    pen.style.transform = `translate(${li.offsetLeft - o.offsetLeft + (col ? 12 : run)}px, ${li.offsetTop - o.offsetTop + (col ? run : 12)}px)`
+    const i = Math.min(Math.floor(at.v), n - 1), p = at.v - i, { col, x, y, len } = geo[i]
+    const run = i < n - 1 ? 12 + 12 * Math.min(1, p * 6) + len * p + 12 * Math.max(0, p * 6 - 5) : 12
+    pen.style.transform = `translate(${x + (col ? 12 : run)}px, ${y + (col ? run : 12)}px)`
     tag.textContent = Math.round(span[i][0] + ((i < n - 1 ? span[i + 1][0] : span[i][0]) - span[i][0]) * p)
   }
 
@@ -36,7 +40,9 @@ export function drawTimeline(ol) {
     t += d + .08
   })
   tl.to(pen, { opacity: 0, duration: .3 }, t + .5)
-  put()
+  measure(); put()
+  const ro = new ResizeObserver(() => { if (!ol.isConnected) return ro.disconnect(); measure(); put() })
+  ro.observe(ol)
 
   const finish = () => { tl.scrollTrigger?.kill(); tl.progress(1) }
   addEventListener('beforeprint', finish, { once: true })

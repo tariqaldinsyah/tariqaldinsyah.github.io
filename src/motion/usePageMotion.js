@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { animate, stagger, svg } from 'animejs'
+import { EASE, play } from './play'
 import { gsap, reduced, ScrollTrigger } from './scroll'
 import { arrive } from './trip'
 import { drawTimeline } from './timeline'
@@ -18,11 +19,11 @@ const HEADS = 'main .words'
 function chapter(el) {
   const list = (q) => [...el.querySelectorAll(q)]
   const rows = el.matches('.table, .ci-versus') ? list('tbody tr') : el.matches('.rows') ? list('li') : []
-  if (rows.length) animate(rows, { opacity: [0, 1], translateX: [-16, 0], delay: stagger(Math.min(70, 600 / rows.length)), duration: 480, ease: 'out(3)' })
-  if (el.matches('.swatches')) animate(list('i'), { clipPath: ['inset(0% 100% 0% 0% round 8px)', 'inset(0% 0% 0% 0% round 8px)'], delay: stagger(120), duration: 700, ease: 'inOut(3)' })
-  if (el.matches('.matrix')) animate(list('b'), { scale: [0, 1], opacity: [0, 1], delay: stagger(110, { start: 200 }), duration: 520, ease: 'outBack(1.8)' })
-  if (el.matches('.figs li')) animate(list('img'), { clipPath: ['inset(0% 0% 100% 0% round 8px)', 'inset(0% 0% 0% 0% round 8px)'], duration: 800, ease: 'inOut(3)' })
-  if (el.matches('.rk-lane')) animate(list('li'), { opacity: [0, 1], translateX: [-18, 0], delay: stagger(130, { start: 120 }), duration: 520, ease: 'out(4)' })
+  if (rows.length) play(rows, { opacity: 0, translate: '-16px 0' }, { gap: Math.min(70, 600 / rows.length), duration: 480 })
+  if (el.matches('.swatches')) play(list('i'), { clipPath: 'inset(0% 100% 0% 0% round 8px)' }, { to: { clipPath: 'inset(0% 0% 0% 0% round 8px)' }, gap: 120, duration: 700, ease: EASE.soft })
+  if (el.matches('.matrix')) play(list('b'), { scale: 0, opacity: 0 }, { delay: 200, gap: 110, duration: 520, ease: EASE.back })
+  if (el.matches('.figs li')) play(list('img'), { clipPath: 'inset(0% 0% 100% 0% round 8px)' }, { to: { clipPath: 'inset(0% 0% 0% 0% round 8px)' }, duration: 800, ease: EASE.soft })
+  if (el.matches('.rk-lane')) play(list('li'), { opacity: 0, translate: '-18px 0' }, { delay: 120, gap: 130, duration: 520 })
   const lines = list('.rk-line :is(path, rect, circle):not(.on, .f, .f-on, .dash, .dim, .txt, .ink, .ghost, .rk-part *, .body)')
   if (el.matches('.rk-grid > *') && lines.length) {
     const fills = list('.rk-line :is(.on, .f, .f-on, .txt, .ink)')
@@ -36,23 +37,25 @@ function chapter(el) {
   const guides = el.matches('.rk-wide') ? list('.guide path') : []
   if (guides.length) animate(guides, { opacity: [0, 1], delay: stagger(60, { start: 700 }), duration: 300, ease: 'linear' })
   const tiles = list('.rk-pattern i, .rk-icons li')
-  if (tiles.length) animate(tiles, { scale: [0, 1], delay: stagger(18, { start: 150 }), duration: 420, ease: 'outBack(1.4)' })
+  if (tiles.length) play(tiles, { scale: 0 }, { delay: 150, gap: 18, duration: 420, ease: EASE.back })
 }
 
 function detail(el) {
   // Anime.js: the small parts inside a card, in order
   const tags = el.querySelectorAll('.tags li')
-  if (tags.length) animate(tags, { opacity: [0, 1], translateY: [8, 0], delay: stagger(35, { start: 220 }), duration: 420, ease: 'out(3)' })
+  if (tags.length) play(tags, { opacity: 0, translate: '0 8px' }, { delay: 220, gap: 35, duration: 420 })
   const art = el.querySelector('.art')
-  if (art) animate(art, { clipPath: ['inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)'], delay: 150, duration: 900, ease: 'inOut(3)' })
+  if (art) play([art], { clipPath: 'inset(0% 100% 0% 0%)' }, { to: { clipPath: 'inset(0% 0% 0% 0%)' }, delay: 150, duration: 900, ease: EASE.soft })
   const steps = el.querySelectorAll('.workflow-step, .workflow-caret')
-  if (steps.length) animate(steps, { opacity: [0, 1], translateX: [-14, 0], delay: stagger(90, { start: 200 }), duration: 520, ease: 'out(4)' })
-  if (el.matches('.kop')) gsap.from(el.querySelectorAll('dd'), { yPercent: 115, duration: .5, stagger: .05, delay: .25, ease: 'power3.out', clearProps: 'transform' })
+  if (steps.length) play(steps, { opacity: 0, translate: '-14px 0' }, { delay: 200, gap: 90, duration: 520 })
+  if (el.matches('.kop')) play(el.querySelectorAll('dd'), { translate: '0 115%' }, { delay: 250, gap: 50, duration: 500 })
   if (el.matches('.timeline')) drawTimeline(el)
   chapter(el)
 }
 
-const words = (el) => gsap.fromTo(el.querySelectorAll('.word > span'), { yPercent: 115 }, { yPercent: 0, duration: .8, stagger: .055, ease: 'power4.out', clearProps: 'transform' })
+const spans = (el) => el.querySelectorAll('.word > span')
+const words = (el) => { spans(el).forEach((n) => { n.style.translate = '' }); play(spans(el), { translate: '0 115%' }, { duration: 800, gap: 55, ease: EASE.strong }) }
+const free = (n) => { n.style.opacity = n.style.clipPath = '' }
 
 export function usePageMotion(root, pathname) {
   useLayoutEffect(() => {
@@ -79,9 +82,9 @@ export function usePageMotion(root, pathname) {
       const cards = [...el.querySelectorAll(DRAFT)].filter((n) => !seen(n))
       const heads = [...el.querySelectorAll(HEADS)].filter((n) => !hero?.contains(n) && !seen(n))
       prepare(cards)
-      gsap.set(rise, { opacity: 0, y: 28 })
-      gsap.set(veil, { opacity: 0, clipPath: 'inset(12% 6% 12% 6% round 24px)' })
-      heads.forEach((n) => gsap.set(n.querySelectorAll('.word > span'), { yPercent: 115 }))
+      rise.forEach((n) => { n.style.opacity = 0 })
+      veil.forEach((n) => { n.style.opacity = 0 })
+      heads.forEach((n) => spans(n).forEach((w) => { w.style.translate = '0 115%' }))
       ;[...rise, ...veil, ...cards, ...heads].forEach((n) => pending.add(n))
 
       io = new IntersectionObserver((entries) => {
@@ -91,11 +94,13 @@ export function usePageMotion(root, pathname) {
         ctx.add(() => {
           now.filter((n) => n.matches('.words')).forEach(words)
           const up = now.filter((n) => n.matches(RISE))
-          if (up.length) gsap.to(up, { opacity: 1, y: 0, duration: .8, stagger: Math.min(.08, .5 / up.length), ease: 'power3.out', clearProps: 'transform,opacity' })
+          up.forEach(free)
+          play(up, { opacity: 0, translate: '0 28px' }, { duration: 800, gap: Math.min(80, 500 / up.length) })
           up.forEach(detail)
-          now.filter((n) => n.matches(DRAFT)).forEach((n, i) => draft(n, (hero?.contains(n) ? .5 : 0) + i * .14, () => detail(n)))
+          draft(now.filter((n) => n.matches(DRAFT)), (n, i) => (hero?.contains(n) ? .5 : 0) + i * .14, detail)
           const pics = now.filter((n) => n.matches(UNVEIL))
-          if (pics.length) gsap.to(pics, { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, stagger: .1, ease: 'power3.inOut', clearProps: 'clipPath,opacity' })
+          pics.forEach(free)
+          play(pics, { opacity: 0, clipPath: 'inset(12% 6% 12% 6% round 24px)' }, { to: { opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)' }, duration: 1000, gap: 100, ease: EASE.both })
         })
       }, { rootMargin: '0px 0px -7% 0px' })
       const watch = () => { if (!gone) pending.forEach((n) => io.observe(n)) }
@@ -108,6 +113,6 @@ export function usePageMotion(root, pathname) {
     // printing shows the whole page
     const show = () => { pending.forEach((n) => { if (n.matches(DRAFT)) clear(n); gsap.set([n, ...n.querySelectorAll('.word > span')], { clearProps: 'all' }) }); pending.clear() }
     addEventListener('beforeprint', show)
-    return () => { gone = true; clearTimeout(t); ro.disconnect(); io?.disconnect(); removeEventListener('beforeprint', show); ctx.revert() }
+    return () => { gone = true; clearTimeout(t); ro.disconnect(); io?.disconnect(); removeEventListener('beforeprint', show); pending.forEach((n) => { free(n); if (n.matches(DRAFT)) clear(n); spans(n).forEach((w) => { w.style.translate = '' }) }); ctx.revert() }
   }, [root, pathname])
 }

@@ -1,4 +1,4 @@
-import { gsap } from './scroll'
+import { play } from './play'
 
 /* Cards that are drafted before they are filled in: guide lines, radius, width, outline, then the content. */
 export const DRAFT = ['.metrics-hero .metric', '.awards li', '.approach .card', '.impact li', '.highlights li', '.skills .card', '.case .metric'].join()
@@ -6,15 +6,24 @@ export const DRAFT = ['.metrics-hero .metric', '.awards li', '.approach .card', 
 const NS = 'http://www.w3.org/2000/svg'
 const parts = (card) => [...card.children].filter((n) => n.tagName !== 'svg')
 
-export function prepare(cards) {
-  cards.forEach((c) => { gsap.set(c, { backgroundColor: 'transparent', borderColor: 'transparent' }); gsap.set(parts(c), { opacity: 0 }) })
-}
-export function clear(card) { card.querySelector(':scope > .draft')?.remove(); gsap.set([card, ...parts(card)], { clearProps: 'backgroundColor,borderColor,opacity,transform' }) }
+const hide = (n, v) => { n.style.opacity = v }
 
-export function draft(card, delay, done) {
-  const s = getComputedStyle(card), w = card.offsetWidth, h = card.offsetHeight
+export function prepare(cards) {
+  cards.forEach((c) => { c.style.backgroundColor = c.style.borderColor = 'transparent'; parts(c).forEach((n) => hide(n, 0)) })
+}
+export function clear(card) { card.querySelector(':scope > .draft')?.remove(); card.style.backgroundColor = card.style.borderColor = ''; parts(card).forEach((n) => hide(n, '')) }
+
+const size = (card) => { const s = getComputedStyle(card); return { w: card.offsetWidth, h: card.offsetHeight, r: [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map(parseFloat) } }
+
+/* All cards are measured first and drawn after that, so the page is laid out once and not once per card. */
+export function draft(cards, wait, done) {
   const k = innerWidth < 700 ? 12 : 26 // how far the guides run past the corner
-  const [a, b, c, d] = [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map((v) => Math.min(parseFloat(v), h / 2))
+  const boxes = cards.map(size)
+  cards.forEach((card, i) => sketch(card, boxes[i], k, wait(card, i) * 1000, () => done(card)))
+}
+
+function sketch(card, { w, h, r }, k, delay, done) {
+  const [a, b, c, d] = r.map((v) => Math.min(v, h / 2))
   const R = Math.max(a, b, c, d), q = R * .29
   const x = b === R || c === R ? w - R : R, y = c === R || d === R ? h - R : R
   const [ex, ey] = [x > w / 2 ? w - q : q, y > h / 2 ? h - q : q]
@@ -24,21 +33,22 @@ export function draft(card, delay, done) {
     + `<circle class="dr-guide" pathLength="1" cx="${x}" cy="${y}" r="${R}"/><path class="dr-size" pathLength="1" d="M${x} ${y}L${ex} ${ey}"/>`
     + `<g class="dr-note"><text x="${x}" y="${y + 15}">R${Math.round(R)}</text><rect x="${w / 2 - 20}" y="${h - 9}" width="40" height="18"/><text x="${w / 2}" y="${h + 4}">${w}</text></g>`
     + `<path class="dr-line" pathLength="1" d="M${a} .5H${w - b}A${b} ${b} 0 0 1 ${w - .5} ${b}V${h - c}A${c} ${c} 0 0 1 ${w - c} ${h - .5}H${d}A${d} ${d} 0 0 1 .5 ${h - d}V${a}A${a} ${a} 0 0 1 ${a} .5Z"/>`
-  const keep = card.style.backgroundColor
-  card.style.backgroundColor = ''
-  const fill = getComputedStyle(card).backgroundColor
-  card.style.backgroundColor = keep
   card.append(svg)
   const $ = (n) => svg.querySelectorAll(n)
-  gsap.set($('[pathLength]'), { strokeDasharray: 1, strokeDashoffset: 1 }); gsap.set($('.dr-note'), { opacity: 0 })
-  return gsap.timeline({ delay, onComplete: () => clear(card) })
-    .to($('.dr-guide'), { strokeDashoffset: 0, duration: .45, stagger: .05, ease: 'power2.inOut' }, 0)
-    .to($('.dr-size'), { strokeDashoffset: 0, duration: .25, ease: 'power2.out' }, .4)
-    .to($('.dr-note'), { opacity: 1, duration: .2 }, .5)
-    .to($('.dr-line'), { strokeDashoffset: 0, duration: .6, ease: 'power2.inOut' }, .45)
-    .fromTo(card, { backgroundColor: fill.replace('rgb(', 'rgba(').replace(')', ', 0)') }, { backgroundColor: fill, immediateRender: false, duration: .3, ease: 'none' }, .95)
-    .fromTo(parts(card), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .4, stagger: .05, ease: 'power3.out' }, 1)
-    .call(done, null, 1)
-    .to($('.dr-guide, .dr-size, .dr-note'), { opacity: 0, duration: .4 }, 1.55)
-    .to($('.dr-line'), { opacity: 0, duration: .4 }, 1.6)
+  const ease = 'cubic-bezier(.45, 0, .55, 1)', off = { strokeDashoffset: 1 }, on = { strokeDashoffset: 0 }, gone = { opacity: 0 }
+  svg.querySelectorAll('[pathLength]').forEach((n) => { n.style.strokeDasharray = 1 })
+  play($('.dr-guide'), off, { to: on, delay, gap: 50, duration: 450, ease })
+  play($('.dr-size'), off, { to: on, delay: delay + 400, duration: 250, ease })
+  play($('.dr-note'), gone, { delay: delay + 500, duration: 200 })
+  play($('.dr-line'), off, { to: on, delay: delay + 450, duration: 600, ease })
+  svg.animate([{ opacity: 1 }, gone], { delay: delay + 1550, duration: 450, fill: 'forwards' })
+  setTimeout(() => {
+    if (!card.isConnected) return
+    card.style.backgroundColor = ''
+    parts(card).forEach((n) => hide(n, ''))
+    play([card], { backgroundColor: 'transparent' }, { duration: 300, ease: 'linear' })
+    play(parts(card), { opacity: 0, translate: '0 8px' }, { duration: 400, gap: 50 })
+    done()
+  }, delay + 950)
+  setTimeout(() => { if (card.isConnected) clear(card) }, delay + 2010)
 }

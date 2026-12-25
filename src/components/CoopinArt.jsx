@@ -1,8 +1,9 @@
-import { Fragment, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { useSettings } from '../lib/settings'
 import { reduced } from '../motion/scroll'
 import { Icon } from './ui'
+import { Wires } from './Wires'
 
 /* Drawings for the CoopIn case study. */
 const useSay = () => { const { lang } = useSettings(); return (v) => (typeof v === 'string' ? v : v[lang]) }
@@ -26,29 +27,42 @@ export function Silo({ items }) {
 /* the money grows at the middleman, not at the producer */
 export function Chain({ from, middle, to, notes }) {
   const say = useSay()
+  const { lang } = useSettings()
   const [ref, wait] = useWait()
-  const coins = (n) => <span className="ci-coins" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} style={{ '--i': i }}>Rp</i>)}</span>
+  const plan = (at, { bend }) => {
+    const m = at('mid'), k = at('end'), down = k.t > m.b
+    const lines = from.map((_, i) => { const p = at(`p${i}`); return { d: bend([p.x, p.y], [m.x, m.y], down), run: { text: 'Rp', time: 4.8, late: i * 1.6, rest: i === 1 ? 50 : -50 } } })
+    if (!down) from.forEach((_, i) => { const p = at(`p${i}`); lines[i].d = `M${p.x} ${p.y}L${p.r} ${p.y}` + bend([p.r, p.y], [m.l, m.y]).replace(/^M\S+ \S+?C/, 'C') + `L${m.x} ${m.y}` })
+    lines[0].tip = down ? [m.x, m.t - 2, 90] : [m.l - 2, m.y, 0]
+    return [...lines, { d: `M${m.x} ${m.y}L${k.x} ${k.y}`, tip: down ? [k.x, k.t - 2, 90] : [k.l - 2, k.y, 0], run: { text: 'Rp', n: 5, time: 4.8, gap: down ? .3 : .22, rest: down ? 64 : 60, step: down ? 7 : 5 } }]
+  }
   return (
     <div className="ci-chain" ref={ref} data-wait={wait}>
-      <div className="ci-stop"><ul>{from.map((f, i) => <li key={i}>{say(f)}</li>)}</ul><p>{say(notes[0])}</p></div>
-      {coins(1)}
-      <div className="ci-stop"><b className="ci-round">{say(middle)}</b><p>{say(notes[1])}</p></div>
-      {coins(5)}
-      <div className="ci-stop"><b className="ci-round">{say(to)}</b><p>{say(notes[2])}</p></div>
+      <Wires plan={plan} dep={lang} />
+      <div className="ci-stop ci-from"><ul>{from.map((f, i) => <li data-node={`p${i}`} key={i}>{say(f)}</li>)}</ul><p>{say(notes[0])}</p></div>
+      <div className="ci-stop"><b className="ci-round" data-node="mid">{say(middle)}</b><p>{say(notes[1])}</p></div>
+      <div className="ci-stop"><b className="ci-round" data-node="end">{say(to)}</b><p>{say(notes[2])}</p></div>
     </div>
   )
 }
 
-/* value goes down the middle and forward, the profit comes back up */
+/* one closed loop: goods go forward, the profit comes back to the start */
 export function Loop({ steps, back, forward }) {
   const say = useSay()
+  const { lang } = useSettings()
   const [ref, wait] = useWait()
-  const side = ([title, text], cls) => <div className={`ci-side ${cls}`}><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={cls === 'back' ? 'M100 92C30 92 30 70 30 50S30 8 100 8' : 'M0 8C70 8 70 30 70 50S70 92 0 92'} /></svg><div><b>{say(title)}</b><p>{say(text)}</p></div></div>
+  const plan = (at, { road }) => {
+    const n = steps.map((_, i) => at(`s${i}`)), a = n[0], z = n[n.length - 1], q = at('back'), down = z.t > a.b
+    const go = n.slice(1).map((c, i) => ({ d: `M${n[i].x} ${n[i].y}L${c.x} ${c.y}`, tip: down ? [c.x, c.t - 2, 90] : [c.l - 2, c.y, 0], run: { time: 3, late: -i, rest: 50 } }))
+    const home = down ? [[z.x, z.y], [z.x, q.y], [12, q.y], [12, a.y], [a.x, a.y]] : [[z.x, z.y], [z.x, q.y], [a.x, q.y], [a.x, a.y]]
+    return [...go, { d: road(home, 28), tip: down ? [a.l - 2, a.y, 0] : [a.x, a.b + 2, -90], run: { text: 'Rp', n: 3, time: 9, gap: 3, rest: 82, step: 32 } }]
+  }
   return (
     <div className="ci-loop" ref={ref} data-wait={wait}>
-      {side(back, 'back')}
-      <ol>{steps.map(([icon, title, text], i) => <li key={i} style={{ '--i': i }}><span className="ci-node"><Icon name={icon} size={26} /></span><div><b>{say(title)}</b><p>{say(text)}</p></div></li>)}</ol>
-      {side(forward, 'forward')}
+      <Wires plan={plan} dep={lang} />
+      <ol>{steps.map(([icon, title, text], i) => <li key={i}><div><b>{say(title)}</b><p>{say(text)}</p></div><span className="ci-node" data-node={`s${i}`}><Icon name={icon} size={26} /></span></li>)}</ol>
+      <div className="ci-forward"><b>{say(forward[0])}</b><p>{say(forward[1])}</p></div>
+      <div className="ci-back" data-node="back"><b>{say(back[0])}</b><p>{say(back[1])}</p></div>
     </div>
   )
 }
@@ -112,15 +126,28 @@ export function Stages({ label, items }) {
 /* sign up: the straight road, then the check that can send a member back */
 export function Approval({ steps, checks, admin, yes, no, end }) {
   const say = useSay()
+  const { lang } = useSettings()
   const [ref, wait] = useWait()
+  const plan = (at, { road, bend, w }) => {
+    const r = steps.map((_, i) => at(`r${i}`)), up = at('c0'), id = at('c1'), ad = at('admin'), y = at('yes'), x = at('no'), app = at('app')
+    const down = r[1].t > r[0].b, last = r[r.length - 1], first = [[last.x, last.y], [last.x, (last.b + up.t) / 2], [up.x, (last.b + up.t) / 2], [up.x, up.y]]
+    const line = (a, b) => ({ d: `M${a.x} ${a.y}L${b.x} ${b.y}`, tip: down || b.t > a.b ? [b.x, b.t - 2, 90] : [b.l - 2, b.y, 0] })
+    const side = (a, b) => ({ d: bend([a.r, a.y], [b.l, b.y]), tip: [b.l - 2, b.y, 0] })
+    return [
+      ...r.slice(1).map((b, i) => line(r[i], b)), { d: road(first), tip: [up.x, up.t - 2, 90] }, line(up, id),
+      ...(down ? [line(id, ad), line(ad, y), { d: road([[y.x, y.y], [w - 10, y.y], [w - 10, app.y], [app.x, app.y]]), tip: [app.r + 2, app.y, 180], run: { time: 4, rest: 50 } }, { d: road([[x.x, x.y], [10, x.y], [10, up.y], [up.x, up.y]]), tip: [up.l - 2, up.y, 0], run: { time: 6, rest: 50 } }]
+        : [side(id, ad), side(ad, y), side(ad, x), { ...line(y, app), run: { time: 3, rest: 60 } }, { d: road([[x.x, x.y], [x.x, x.b + 26], [10, x.b + 26], [10, up.y], [up.x, up.y]]), tip: [up.l - 2, up.y, 0], run: { time: 7, rest: 50 } }]),
+    ]
+  }
   return (
     <div className="ci-flow" ref={ref} data-wait={wait}>
-      <ol className="ci-road">{steps.map((s, i) => <li key={i} style={{ '--i': i }}>{say(s)}</li>)}</ol>
+      <Wires plan={plan} dep={lang} />
+      <ol className="ci-road">{steps.map((s, i) => <li key={i} data-node={`r${i}`}>{say(s)}</li>)}</ol>
       <div className="ci-check">
-        <ul>{checks.map((c, i) => <li key={i}>{say(c)}</li>)}</ul>
-        <b>{say(admin)}</b>
-        <div className="ci-fork">{[[yes, 'yes', 2], [no, 'no', 3]].map(([v, c, m]) => <Fragment key={c}><div className={c}><MarkIcon v={m} /><div><b>{say(v[0])}</b><p>{say(v[1])}</p></div></div></Fragment>)}</div>
-        <b className="on">{say(end)}</b>
+        <ul>{checks.map((c, i) => <li key={i} data-node={`c${i}`}>{say(c)}</li>)}</ul>
+        <b data-node="admin">{say(admin)}</b>
+        <div className="ci-fork">{[[yes, 'yes', 2], [no, 'no', 3]].map(([v, c, m]) => <div className={c} data-node={c} key={c}><MarkIcon v={m} /><div><b>{say(v[0])}</b><p>{say(v[1])}</p></div></div>)}</div>
+        <b className="on" data-node="app">{say(end)}</b>
       </div>
     </div>
   )
