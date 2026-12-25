@@ -33,8 +33,8 @@ export default function Opening({ gone }) {
   useEffect(() => {
     if (now < 0) return
     const line = root.current.querySelectorAll('.op-phrase')[now], bar = size.current
-    const x = line.getBoundingClientRect().left
-    const w = Math.round(Math.max(...[...line.children].map((n) => n.getBoundingClientRect().right)) - x)
+    const words = [...line.querySelectorAll('i')].map((n) => n.getBoundingClientRect())
+    const w = Math.round(Math.max(...words.map((r) => r.right)) - words[0].left)
     const from = bar.offsetWidth, text = bar.querySelector('b'), start = performance.now()
     let id
     const tick = (time) => {
