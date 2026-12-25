@@ -51,15 +51,12 @@ export const achievements = [
   ['BDI Surabaya', '2023', '5th Place', 'Kompetisi Desain Inovasi Produk Solutif', 'Mobile Lithium Backup Power'],
 ]
 
-// number, what changed, how, product, page. The first one is the wide card.
+// number, what it counts, product, page
 export const impact = [
-  ['3', 'cooperatives share a platform that started as an app for one client', 'I wrote the requirements and designed the savings, loans and membership modules with 12 developers.', 'CoopIn', 'coopin-ecosystem'],
-  ['20%', 'more active users in 3 months', 'From interviews with 50 employees', 'MyKisel', 'mykisel-redesign'],
-  ['7,000+', 'employees ask for IT help in one place', 'Across 6 companies', 'Dira', 'dira-helpdesk'],
-  ['4', 'HR apps run on one module', 'Reused by 4 companies', 'Rakit', 'rakit-ecosystem'],
-  ['1 month', 'from zero to a released cashier app', 'After 20 to 30 field visits', 'BayarAja POS', 'bayaraja-pos'],
-  ['9 to 14', 'digital products in the outlet catalog', '4 screens for every purchase', 'BayarAja', 'bayaraja'],
-  ['17', 'stages from sketch to a working trike', 'Backup power for cell towers', 'PEDATI', 'mobile-lithium-backup-power'],
+  ['20%', 'more active users in an employee app', 'MyKisel', 'mykisel-redesign'],
+  ['3', 'cooperatives on one platform', 'CoopIn', 'coopin-ecosystem'],
+  ['7,000+', 'employees with one IT help desk', 'Dira', 'dira-helpdesk'],
+  ['1 month', 'to release a new cashier app', 'BayarAja POS', 'bayaraja-pos'],
 ]
 
 export const workflow = [

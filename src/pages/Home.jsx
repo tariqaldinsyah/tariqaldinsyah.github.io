@@ -59,12 +59,12 @@ export default function Home() {
       </div></section>
 
       <section id="impact" className="band"><div className="wrap">
-        <header className="intro"><h2><Words>{t('The impact of my work')}</Words></h2><p>{t('7 results I can put a number on, from savings and HR to electric vehicles.')}</p></header>
+        <header className="intro"><h2><Words>{t('The impact of my work')}</Words></h2></header>
         <ul className="impact">
-          {c.impact.map(([n, a, b, name, id]) => (
+          {c.impact.map(([n, a, name, id]) => (
             <li className="card" key={id}><Link to={`/projects/${id}`}>
               <span className="num"><Count>{t(n)}</Count></span>
-              <span className="impact-text"><strong>{t(a)}</strong><span>{t(b)}</span></span>
+              <strong>{t(a)}</strong>
               <span className="impact-name">{name}<Icon name="chev16" size={16} /></span>
             </Link></li>
           ))}
