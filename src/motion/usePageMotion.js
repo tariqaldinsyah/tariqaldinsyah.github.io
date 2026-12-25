@@ -8,7 +8,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
 const RISE = [
   '.about p', '.timeline', '.intro p', '.approach-head p', '.workflow', '.bar-link',
-  '.work-head', '.charts-head p', '.chart', '.presence li', '.cta',
+  '.works-list li', '.charts-head p', '.chart', '.presence li', '.cta',
   '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.role', '.roles-cube', '.eco-stack',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
@@ -100,12 +100,6 @@ export function usePageMotion(root, pathname) {
       }, { rootMargin: '0px 0px -7% 0px' })
       const watch = () => { if (!gone) pending.forEach((n) => io.observe(n)) }
       if (trip?.wait) trip.wait.then(watch); else watch()
-
-      // Selected Work: each card pins, and steps back as the next one slides over it.
-      gsap.matchMedia().add('(min-width: 1000px) and (min-height: 700px)', () => {
-        const cards = gsap.utils.toArray(el.querySelectorAll('.work-card'))
-        cards.slice(0, -1).forEach((c, i) => gsap.to(c, { scale: .94, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 120px', scrub: true } }))
-      })
     }, el)
 
     let t

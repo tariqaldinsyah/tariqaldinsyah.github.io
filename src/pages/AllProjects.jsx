@@ -3,6 +3,7 @@ import Sheet from '../components/Sheet'
 import { catalog } from '../content/catalog'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
+import { list } from '../motion/trip'
 import { Words } from '../motion/text'
 
 export default function AllProjects() {
@@ -16,7 +17,7 @@ export default function AllProjects() {
           <header><h2><Words>{t(s.title)}</Words></h2></header>
           <div className="lists">{s.columns.map((col, i) => (
             <ol key={i} start={i * s.columns[0].length + 1}>{col.map(([name, text, id], j) => (
-              <li key={name}><span>{i * s.columns[0].length + j + 1}</span>{id ? <Link to={`/projects/${id}`}>{name}</Link> : <b>{name}</b>}<p>{t(text)}</p></li>
+              <li key={name}><span>{i * s.columns[0].length + j + 1}</span>{id ? <Link to={`/projects/${id}`} onClick={() => { list.y = scrollY }}>{name}</Link> : <b>{name}</b>}<p>{t(text)}</p></li>
             ))}</ol>
           ))}</div>
         </section>

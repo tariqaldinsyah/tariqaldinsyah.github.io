@@ -80,19 +80,20 @@ export const highlights = [
   ['65', 'flag', 'Product Designs'], ['37', 'laptop', 'Websites'], ['24', 'mobile', 'Mobile Apps'], ['4', 'star', 'Other Projects'],
 ]
 
+// name in the list, short result, sentence under the picture
 export const selected = [
-  { id: 'coopin-ecosystem', name: 'CoopIn', text: 'Brought 3 cooperatives and 7,000+ members onto one platform by writing the requirements and designing web and mobile.',
-    images: [[366, 'coopin-screens', 'CoopIn member app: meetings, e-learning, marketplace and home screens'], [284, 'coopin-phone', 'CoopIn member app home with balance and savings'], [467, 'coopin-monitor', 'CoopIn admin dashboard with members and savings']] },
-  { id: 'bayaraja', name: 'BayarAja', text: 'Expanded the catalog from 9 to 14 digital products by redesigning the B2B app outlets across Indonesia use to resell pulsa, PLN and more.',
-    images: [[366, 'bayaraja-sf', 'BayarAja Sales Force app held in a hand', { left: '9.02%', top: '8%', width: '81.97%' }], [284, 'bayaraja-app', 'BayarAja outlet app home', 'cover'], [467, 'bayaraja-screens', 'Several BayarAja app screens side by side', 'cover']] },
-  { id: 'mykisel-redesign', name: 'MyKisel', text: 'Grew active users 20% in 3 months by interviewing 50 employees and redesigning the whole app in 2 months.',
-    images: [[366, 'mykisel-app', 'MyKisel app home', { left: '24.59%', top: '6.85%', width: '50.98%' }], [467, 'mykisel-compare-s', 'Old MyKisel home next to the new one', 'cover'], [284, 'mykisel-icon', 'MyKisel app icon on a phone', 'cover']] },
-  { id: 'rakit-ecosystem', name: 'Rakit Ecosystem', text: 'Built reusable modules for HR, payments and cooperatives, so one HR module now runs in 4 apps. 1st place, Kisel Innovation Award 2024.',
-    images: [[284, 'rakit-cover', 'Rakit logo mark on yellow', 'cover'], [467, 'rakit-apps', 'Four Rakit apps drawn as wireframes', 'cover'], [366, 'rakit-raft', 'Six loose blocks joined into one structure', 'cover']] },
-  { id: 'mobile-lithium-backup-power', name: 'Mobile Lithium Backup Power', text: 'Designed an electric cargo trike that brings backup power to cell towers in narrow alleys, from 5 technician interviews to a working vehicle in 17 stages.',
-    images: [[366, 'mlbp-open', 'Trike from behind with the battery doors open', 'cover'], [284, 'mlbp-exploded', 'Trike taken apart into box, battery rack and frame', 'cover'], [467, 'mlbp-hero', 'Red and white electric cargo trike', 'cover']] },
-  { id: 'e-tricycle', name: 'E-Tricycle', text: 'Designed a cargo tricycle that carries 200 kg of waste through streets 1.5 m wide. 3rd place, BDI Surabaya 2023.',
-    images: [[467, 'trike-hero', 'Cargo tricycle with a black and orange box holding waste bags', 'cover'], [284, 'trike-tilt', 'Tricycle with the cargo box tipped forward', 'cover'], [366, 'trike-rider', 'Side view with a rider figure', 'cover']] },
+  { id: 'coopin-ecosystem', name: 'CoopIn', short: '3 cooperatives on one platform', image: 'coopin-hero',
+    text: 'Brought 3 cooperatives and 7,000+ members onto one platform by writing the requirements and designing web and mobile.' },
+  { id: 'bayaraja', name: 'BayarAja', short: '9 to 14 digital products', image: 'bayaraja-hero',
+    text: 'Expanded the catalog from 9 to 14 digital products by redesigning the B2B app outlets across Indonesia use to resell pulsa, PLN and more.' },
+  { id: 'mykisel-redesign', name: 'MyKisel', short: '20% more active users', image: 'mykisel-hero',
+    text: 'Grew active users 20% in 3 months by interviewing 50 employees and redesigning the whole app in 2 months.' },
+  { id: 'rakit-ecosystem', name: 'Rakit Ecosystem', short: '1 HR module, 4 apps', image: 'rakit-cover',
+    text: 'Built reusable modules for HR, payments and cooperatives, so one HR module now runs in 4 apps. 1st place, Kisel Innovation Award 2024.' },
+  { id: 'mobile-lithium-backup-power', name: 'Mobile Lithium Backup Power', short: 'A working vehicle in 17 stages', image: 'mlbp-wide',
+    text: 'Designed an electric cargo trike that brings backup power to cell towers in narrow alleys, from 5 technician interviews to a working vehicle in 17 stages.' },
+  { id: 'e-tricycle', name: 'E-Tricycle', short: '200 kg of waste per trip', image: 'trike-wide',
+    text: 'Designed a cargo tricycle that carries 200 kg of waste through streets 1.5 m wide. 3rd place, BDI Surabaya 2023.' },
 ]
 
 export const axes = ['Product', 'UX Research', 'UI and systems', 'Delivery', 'Domains']

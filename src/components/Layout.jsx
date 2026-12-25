@@ -177,7 +177,7 @@ function Crumbs() {
   if (pathname === '/') return <p className="crumbs"><b>{t('Home')}</b></p>
   const id = pathname.split('/').filter(Boolean)[1]
   const here = !id && pathname.startsWith('/projects') ? t('All Projects') : cases[id]?.crumb ?? t('Page not found')
-  return <nav className="crumbs" aria-label="Breadcrumb"><Link to="/" onClick={(e) => { if (id && state?.card && cameFrom(id) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); navigate(-1) } }}>{t('Home')}</Link><span aria-hidden="true">&gt;</span><b aria-current="page">{here}</b></nav>
+  return <nav className="crumbs" aria-label="Breadcrumb"><Link to="/" onClick={(e) => { if (id && state?.card && cameFrom(id) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); navigate(-1) } }}>{t('Home')}</Link><span aria-hidden="true">&gt;</span>{id && cases[id] && <><Link to="/projects">{t('All Projects')}</Link><span aria-hidden="true">&gt;</span></>}<b aria-current="page">{here}</b></nav>
 }
 
 function Footer() {
@@ -240,6 +240,7 @@ export default function Layout() {
           <div className="topbar-tools"><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
           <button type="button" className="icon-button only-small" aria-label={t('Open menu')} onClick={() => { drawer.current.showModal(); lockScroll(true) }}><Icon name="menu" /></button>
         </header>
+        {!home && <div className="crumbs-row"><Crumbs /></div>}
         <main id="main" tabIndex={-1} ref={main}><Outlet /></main>
         <Footer />
       </div>

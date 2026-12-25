@@ -31,10 +31,10 @@ const isOpen = (e) => e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey 
 
 export function preload(src) { const i = new Image(); i.src = src }
 
-export function openCard(e, { id, src, go }) {
+export function openCard(e, { id, src, go, card = e.currentTarget }) {
   if (reduced() || live || !isOpen(e) || e.defaultPrevented) return
   e.preventDefault()
-  const card = e.currentTarget, s = surface(), r = rect(card), strong = card.querySelector('.work-head strong'), row = pictures(card)
+  const s = surface(), r = rect(card), strong = card.querySelector('.work-head strong'), row = pictures(card)
   const layer = make('trip', document.body)
   const back = make('trip-back', layer), sheet = make('trip-sheet', layer)
   place(back, s); place(sheet, s)
@@ -45,7 +45,7 @@ export function openCard(e, { id, src, go }) {
   copy.style.setProperty('--R', getComputedStyle(card).getPropertyValue('--R'))
   const clone = card.cloneNode(true)
   clone.removeAttribute('href'); clone.setAttribute('aria-hidden', 'true')
-  Object.assign(clone.style, { position: 'absolute', margin: 0, left: `${r.x - s.x}px`, top: `${r.y - s.y}px`, width: `${card.offsetWidth}px`, transformOrigin: '0 0', transform: `scale(${r.w / card.offsetWidth})` })
+  Object.assign(clone.style, { position: 'absolute', margin: 0, left: `${r.x - s.x}px`, top: `${r.y - s.y}px`, width: `${card.offsetWidth}px`, height: `${card.offsetHeight}px`, transformOrigin: '0 0', transform: `scale(${r.w / card.offsetWidth})` })
   copy.append(clone)
   const pic = document.createElement('img'); pic.className = 'trip-pic'; pic.src = src; pic.alt = ''; layer.append(pic)
   const ss = getComputedStyle(strong), sr = rect(strong)
@@ -94,6 +94,8 @@ export function closing(id, node) {
   left = { id, at: performance.now(), head: headBox(h1), img: img && rect(img), src: img?.src, radius: img && getComputedStyle(img).borderRadius }
 }
 export function returnTo(pathname, pop) { popped = pathname === '/' && pop && !!origin && origin.id === left?.id; return popped ? origin.y : null }
+// where the list of all projects was left, so going back from a project lands on the same row
+export const list = { y: null }
 export const cameFrom = (id) => origin?.id === id
 
 function comeBack(root) {

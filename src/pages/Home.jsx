@@ -1,23 +1,19 @@
 import { Fragment } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { BarLink, Icon, ImageRow, Img, Metrics, Tags } from '../components/ui'
+import { Link } from 'react-router-dom'
+import { BarLink, Icon, Img, Metrics, Tags } from '../components/ui'
 import Radar from '../components/Radar'
+import SelectedWork from '../components/SelectedWork'
 import SketchToUI from '../components/SketchToUI'
 import Paper from '../components/Paper'
 import { TitleBlock } from '../components/Sheet'
 import Pill from '../motion/Pill'
 import { Count, Words } from '../motion/text'
 import { useSettings } from '../lib/settings'
-import { cases } from '../content/cases'
-import { openCard, preload } from '../motion/trip'
 import { useMeta } from '../lib/useMeta'
 import * as c from '../content/site'
 
-const cover = (id) => `/assets/${cases[id].hero[0]}.webp`
-
 export default function Home() {
   const { t } = useSettings()
-  const navigate = useNavigate()
   useMeta()
   return (
     <>
@@ -104,12 +100,7 @@ export default function Home() {
 
       <section id="work" className="band"><div className="wrap work">
         <h2><Words>{t('Selected Work')}</Words></h2>
-        {c.selected.map((p) => (
-          <Link className="work-card" to={`/projects/${p.id}`} key={p.id} data-card={p.id} onPointerEnter={() => preload(cover(p.id))} onClick={(e) => openCard(e, { id: p.id, src: cover(p.id), go: () => navigate(`/projects/${p.id}`, { state: { card: true } }) })}>
-            <span className="work-head"><span><strong>{p.name}</strong><span>{t(p.text)}</span></span><Icon name="chev24" /></span>
-            <ImageRow images={p.images} />
-          </Link>
-        ))}
+        <SelectedWork />
       </div></section>
 
       <section className="band"><div className="wrap">
