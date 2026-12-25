@@ -187,4 +187,5 @@ export function Apps({ items }) {
   return <ul className="rk-grid rk-4 rk-apps">{items.map(([name, title, text], i) => <li key={name}><svg className="rk-line" viewBox="0 0 160 300" aria-hidden="true"><rect x="2" y="2" width="156" height="296" rx="24" className="body" /><rect x="58" y="12" width="44" height="9" rx="4.5" className="f" />{line(14, 32, 48)}<circle cx="138" cy="33" r="6" className="f" />{screens[i]}<path d="M62 286h36" className="home" /></svg><b>{name}</b><p className="rk-role">{say(title)}</p><p>{say(text)}</p></li>)}</ul>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const rakitKinds = { services: Services, join: Join, hub: Hub, lanes: Lanes, logos: LogoSet, safe: SafeZone, lockups: Lockups, placement: Placement, backgrounds: Backgrounds, misuse: Misuse, faces: Faces, graphic: GraphicStyle, apps: Apps }
