@@ -7,11 +7,11 @@ import { Count } from '../motion/text'
 import { Icon, Img } from './ui'
 
 /* The three kinds of projects, each shown with real screens or photos.
-   Photos in the third card have no background, the Rakit mark takes the text color. */
+   The products in the third card have no background and stand together as one group. */
 const groups = [
   { id: 'websites', n: 38, name: 'Websites', of: ['CoopIn', 'Dira', 'iFMC'], pics: ['w-dira', 'w-ifmc', 'w-coopin'] },
   { id: 'mobile', n: 24, name: 'Mobile Apps', of: ['MyKisel', 'BayarAja', 'CoopIn'], pics: ['p-mykisel', 'p-coopin', 'p-bayaraja'] },
-  { id: 'other', n: 4, name: 'Other Projects', of: ['Rakit', 'PEDATI', 'E-Tricycle', 'Ring Light'], pics: ['k-rakit', 'k-pedati', 'k-tricycle', 'k-ringlight'] },
+  { id: 'other', n: 4, name: 'Other Projects', of: ['Rakit', 'PEDATI', 'E-Tricycle', 'Ring Light'], pics: ['k-ringlight', 'k-tricycle', 'k-pedati'] },
 ]
 const total = groups.reduce((a, g) => a + g.n, 0)
 
@@ -25,7 +25,7 @@ export default function ProjectWall() {
         const rest = g.n - g.of.length
         return (
           <Link className={`card kind kind-${g.id}`} to={`/projects#${g.id}`} key={g.id}>
-            <span className="kind-pics" aria-hidden="true">{g.pics.map((p, i) => (p === 'k-rakit' ? <i key={p} style={{ '--i': i }} /> : <Img key={p} name={p} alt="" style={{ '--i': i }} />))}</span>
+            <span className="kind-pics" aria-hidden="true"><span className="kind-set">{g.pics.map((p, i) => <Img key={p} name={p} alt="" style={{ '--i': i }} />)}</span></span>
             <span className="kind-text"><strong className="num"><Count>{String(g.n)}</Count></strong><span><b>{t(g.name)}</b>{g.of.join(', ')}{rest > 0 && ` ${t('and')} ${rest} ${t('more')}`}</span><Icon name="chev16" size={16} /></span>
           </Link>
         )
