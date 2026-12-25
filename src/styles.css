@@ -33,7 +33,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: rgb(var(--a)); color: rgb(var(--t)); font: 400 14px/20px var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { margin: 0; overflow-wrap: break-word; background: rgb(var(--a)); color: rgb(var(--t)); font: 400 14px/20px var(--font); font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3, h4, b, strong, dt { font-weight: 600; }
@@ -1296,3 +1296,14 @@ button, .pill, .cv-button, .work-go, .kinds-go, .bar-link { white-space: nowrap;
 
 /* Numbers that are read as code (coordinates, sizes, hex colors) carry a slash through the zero */
 .pp-tag, .op-size, .pp svg text, .ah-colors span, .swatches span, .inspect-box > span, .spec dd { font-family: var(--code); font-variant-numeric: slashed-zero tabular-nums; }
+
+/* A long link goes to the next line, so the page never wiggles on a phone. Normal words stay whole. */
+:where(main, footer) :where(section, article, header, div, ul, ol, dl, li, p, dd, figure) { min-width: 0; }
+:is(p, li, dd, td, b, h2, h3, h4, blockquote) > a:not(.pill, .card, .work-card) { overflow-wrap: anywhere; }
+.kop dd, .kop dd a, .presence a { overflow-wrap: anywhere; }
+.num, .word, .tags li, .year, button, .pill { overflow-wrap: normal; }
+.brief-picks b, .did b, .eco-stack *, .brief-picks > a { min-width: 0; max-width: 100%; }
+/* Room for the longest word in narrow columns */
+@container page (min-width: 641px) and (max-width: 1060px) { .rk-lane ol { gap: 28px; } .rk-lane li { padding-inline: 3px; font-size: var(--small); } }
+@container page (max-width: 430px) { .ci-versus { width: calc(100% + 16px); margin-inline: -8px; } .ci-versus th:first-child { width: 31%; font-size: var(--small); } .ci-versus :is(th, td) { padding-inline: 0; } .ci-versus thead th { font-size: 12px; font-weight: 600; letter-spacing: -.02em; } .mod-app p, .rk-hub li p, .ci-stop p { font-size: var(--small); letter-spacing: -.01em; } .rk-hub li { padding-inline: 3px; } .rk-hub li p { letter-spacing: -.025em; } }
+@container page (max-width: 380px) { .pick .rk-grid, .rk-grid.rk-2 { grid-template-columns: minmax(0, 1fr); } }
