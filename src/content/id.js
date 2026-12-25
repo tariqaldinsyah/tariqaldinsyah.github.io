@@ -76,6 +76,8 @@ export const id = {
   "Sizes and spacing for the developers.": "Ukuran dan jarak yang siap dipakai developer.",
   "Sketch and wireframe are redrawn from the final screen.": "Sketsa dan wireframe ini digambar ulang dari desain final.",
   "Design mode": "Mode desain",
+  "Pause animations": "Hentikan animasi",
+  "Play animations": "Jalankan animasi",
   "Element": "Elemen",
   "Point at anything": "Arahkan ke elemen apa pun",
   "Exit": "Keluar",

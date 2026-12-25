@@ -12,8 +12,11 @@ export function SettingsProvider({ children }) {
   const [lang, setLang] = useState(() => read('lang', ['en', 'id'], 'en'))
   useEffect(() => { document.documentElement.dataset.theme = theme; write('theme-v2', theme); document.querySelector('meta[name=theme-color]')?.setAttribute('content', `rgb(${getComputedStyle(document.documentElement).getPropertyValue('--b').trim().replace(/ /g, ', ')})`) }, [theme])
   useEffect(() => { document.documentElement.lang = lang; write('lang', lang) }, [lang])
+  // every looping animation can be stopped with one button
+  const [still, setStill] = useState(() => read('still', ['1', ''], '') === '1')
+  useEffect(() => { document.documentElement.toggleAttribute('data-still', still); write('still', still ? '1' : '') }, [still])
   const t = useCallback((s) => (lang === 'id' && id[s]) || s, [lang])
-  const value = useMemo(() => ({ theme, setTheme, lang, setLang, t }), [theme, lang, t])
+  const value = useMemo(() => ({ theme, setTheme, lang, setLang, still, setStill, t }), [theme, lang, still, t])
   return <Settings.Provider value={value}>{children}</Settings.Provider>
 }
 

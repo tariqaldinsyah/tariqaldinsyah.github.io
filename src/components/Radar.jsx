@@ -78,7 +78,7 @@ export default function SkillBoard() {
         const [area, k] = boxes[i]
         return (
           <article className={`card bento-box${k >= 0 && axis === k ? ' lit' : ''}`} style={{ gridArea: area }} key={title} onPointerEnter={() => setAxis(k < 0 ? null : k)} onPointerLeave={() => setAxis(null)}>
-            <header><h3>{t(title)}</h3>{k >= 0 && <span className="bento-count" aria-label={`${p.used[k]} ${t('of')} ${axisTotals[k]}`}>{Array.from({ length: axisTotals[k] }, (_, j) => <i key={j} className={j < p.used[k] ? 'on' : undefined} />)}</span>}</header>
+            <header><h3>{t(title)}</h3>{k >= 0 && <span className="bento-count" role="img" aria-label={`${p.used[k]} ${t('of')} ${axisTotals[k]}`}>{Array.from({ length: axisTotals[k] }, (_, j) => <i key={j} className={j < p.used[k] ? 'on' : undefined} />)}</span>}</header>
             <Tags big list={list} />
           </article>
         )

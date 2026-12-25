@@ -95,7 +95,7 @@ export function CollectionRound() {
         </svg>
         <dl className="rd-stats">
           <div><dt>{say(x('Homes', 'Rumah'))}</dt><dd><span className="rd-n" /> <small>/ 125</small></dd></div>
-          <div><dt>{say(x('Load', 'Muatan'))}</dt><dd><span className="rd-kg" /> <small>kg</small></dd><span className="rd-load"><i /></span></div>
+          <div><dt>{say(x('Load', 'Muatan'))}</dt><dd><span className="rd-kg" /> <small>kg</small><span className="rd-load"><i /></span></dd></div>
           <div><dt>{say(x('Distance', 'Jarak'))}</dt><dd><span className="rd-km" /> <small>km</small></dd></div>
         </dl>
       </div>

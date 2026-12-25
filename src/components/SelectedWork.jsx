@@ -11,11 +11,13 @@ const src = (p) => `/assets/${p.image}.webp`
 
 /* Six projects on one screen. The list moves on by itself every 5 seconds and waits while it is pointed at, focused or paused. */
 export default function SelectedWork() {
-  const { t } = useSettings()
+  const { t, still } = useSettings()
   const navigate = useNavigate()
   const box = useRef(null), stage = useRef(null)
   const [[on, was], setOn] = useState(() => [Math.max(0, selected.findIndex((p) => cameFrom(p.id))), -1])
-  const [auto, setAuto] = useState(() => !reduced())
+  const [auto, setAuto] = useState(() => !reduced() && !still)
+  const [before, setBefore] = useState(still)
+  if (before !== still) { setBefore(still); setAuto(!still && !reduced()) }
   const [hold, setHold] = useState(false)
   const seen = useInView(box, { amount: .4 })
   const show = (i) => setOn(([n, w]) => (i === n ? [n, w] : [i, n]))

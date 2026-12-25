@@ -91,9 +91,9 @@ function Module({ m, style }) {
   const { t } = useSettings()
   return <div className="eco-module" style={style}><Icon name={m[0]} /><div><b>{t(m[1])}</b><span>{t(m[2])}</span></div></div>
 }
-function User({ u, style }) {
+function User({ u, style, as: H = 'h3' }) {
   const { t } = useSettings()
-  return <div className="eco-user" style={style}><h4><Icon name={u[0]} size={20} />{t(u[1])}</h4><p>{t(u[2])}</p><small>{t(u[3])}</small></div>
+  return <div className="eco-user" style={style}><H><Icon name={u[0]} size={20} />{t(u[1])}</H><p>{t(u[2])}</p><small>{t(u[3])}</small></div>
 }
 
 export function EcosystemMap() {
@@ -135,9 +135,9 @@ export function EcosystemMap() {
         <div className="eco-hub"><Img name="coopin-logo" alt="CoopIn" /></div>
         <div className="eco-stack-modules">{modules.map((m) => <Module key={m[1]} m={m} />)}</div>
         <h3>{t('Inside the cooperative')}</h3>
-        <div className="eco-stack-users">{users.slice(0, 2).map((u) => <User key={u[1]} u={u} />)}</div>
+        <div className="eco-stack-users">{users.slice(0, 2).map((u) => <User key={u[1]} u={u} as="h4" />)}</div>
         <h3>{t('In the market')}</h3>
-        <div className="eco-stack-users">{users.slice(2).map((u) => <User key={u[1]} u={u} />)}</div>
+        <div className="eco-stack-users">{users.slice(2).map((u) => <User key={u[1]} u={u} as="h4" />)}</div>
       </div>
     )
   }

@@ -21,6 +21,8 @@ function ScrollManager() {
     const y = last.current === pathname ? null : toList ? list.y : returnTo(pathname, pop)
     if (y !== null) scrollToY(y)
     else scrollToTarget(el, last.current !== pathname)
+    // a new page starts at its content, also for the keyboard and screen readers
+    if (last.current !== pathname && !pop && !el) document.getElementById('main')?.focus({ preventScroll: true })
     last.current = pathname
   }, [pathname, hash, key, pop])
   return null

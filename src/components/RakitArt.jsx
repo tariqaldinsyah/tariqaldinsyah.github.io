@@ -18,7 +18,7 @@ const Word = ({ each, ...p }) => <g fillRule="evenodd" {...p}>{letters.map((d, i
 function Logo({ kind = 'full', a = 'currentColor', b = 'currentColor', label = 'Rakit' }) {
   const box = { full: '0 -34 560 132', stack: '0 -64 200 161', mark: '0 -2 200 100' }[kind]
   return (
-    <svg className={`rk-logo rk-logo-${kind}`} viewBox={box} role="img" aria-label={label}>
+    <svg className={`rk-logo rk-logo-${kind}`} viewBox={box} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
       <Mark fill={a} />
       {kind === 'full' && <Word fill={b} />}
       {kind === 'stack' && <Word fill={b} transform="translate(-29.3 -48.6) scale(.41)" />}

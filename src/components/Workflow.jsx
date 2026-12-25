@@ -54,7 +54,7 @@ const Tip = ({ k }) => {
 }
 
 export default function Workflow() {
-  const { t } = useSettings()
+  const { t, still } = useSettings()
   const box = useRef(null), runs = useRef([])
   const near = useInView(box, { margin: '0px 0px -15% 0px' })
   const [plain] = useState(reduced)
@@ -76,8 +76,8 @@ export default function Workflow() {
         ...[...all('.dt-hot')].map((h, k) => h.animate(glow(k), loop)),
       ]
     }
-    runs.current.forEach((r) => (near ? r.play() : r.pause()))
-  }, [plain, near])
+    runs.current.forEach((r) => (near && !still ? r.play() : r.pause()))
+  }, [plain, near, still])
   useEffect(() => () => { runs.current.forEach((r) => r.cancel()); runs.current = [] }, [])
   const ball = <g className="dt-ball"><circle r="9" /></g>
   return (

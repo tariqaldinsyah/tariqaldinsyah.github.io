@@ -17,7 +17,7 @@ import { begins } from '../motion/opening'
 
 function Brand({ className = '' }) {
   return (
-    <Link to="/" className={`brand ${className}`}>
+    <Link to="/" className={`brand ${className}`} aria-label="Tariq Aldinsyah">
       <span className="avatar"><Img name="portrait" alt="" loading="eager" /></span>
       <span>Tariq <b>Aldinsyah</b></span>
     </Link>
@@ -37,6 +37,13 @@ function InspectButton({ on, set, label }) {
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 18H5M5 15V7M8 5h8M18 8v2M4 4h2v2H4zM17 4h2v2h-2zM4 17h2v2H4zM11.5 11.5l8.5 3-3.7 1.8L14.500 20z" /></svg>{label && t('Design mode')}
     </button>
   )
+}
+
+/* Stops everything that keeps moving by itself. */
+function StillButton({ label }) {
+  const { t, still, setStill } = useSettings()
+  const name = t(still ? 'Play animations' : 'Pause animations')
+  return <button type="button" className="inspect-button still-button" aria-label={name} title={name} onClick={() => setStill(!still)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={still ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'} /></svg>{label && name}</button>
 }
 
 function Switches() {
@@ -59,7 +66,7 @@ function Switches() {
       </div>
       <div className="switch-lang" role="group" aria-label={t('Language')}>
         {['en', 'id'].map((k) => (
-          <button key={k} type="button" aria-pressed={lang === k} aria-label={k === 'en' ? 'English' : 'Bahasa Indonesia'} onClick={() => setLang(k)}>{k.toUpperCase()}</button>
+          <button key={k} type="button" aria-pressed={lang === k} aria-label={k === 'en' ? 'EN, English' : 'ID, Bahasa Indonesia'} onClick={() => setLang(k)}>{k.toUpperCase()}</button>
         ))}
       </div>
     </div>
@@ -184,7 +191,7 @@ export default function Layout() {
             </button>
             <Crumbs />
           </div>
-          <div className="topbar-tools"><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
+          <div className="topbar-tools"><StillButton /><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
           <button type="button" className="icon-button only-small" aria-label={t('Open menu')} onClick={() => { drawer.current.showModal(); lockScroll(true) }}><Icon name="menu" /></button>
         </header>
         {!home && <div className="crumbs-row"><Crumbs /></div>}
@@ -198,6 +205,7 @@ export default function Layout() {
           <div className="drawer-head"><Brand /><button type="button" className="icon-button" aria-label={t('Close menu')} onClick={() => drawer.current.close()}><Icon name="close" /></button></div>
           <Switches />
           <InspectButton label on={inspect} set={(v) => { setInspect(v); drawer.current.close() }} />
+          <StillButton label />
           <FullNav />
           <CvLink className="cv-button" />
         </div>
