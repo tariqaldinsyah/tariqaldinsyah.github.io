@@ -10,12 +10,16 @@ import Chapters from '../components/Chapters'
 import ScrollFlow from '../components/ScrollFlow'
 import { cases, moreIds } from '../content/cases'
 import { campus } from '../content/campus'
+import { rakit } from '../content/rakit'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
 import { Count, Words } from '../motion/text'
+import RoleMap from '../components/RoleMap'
 import RakitModule from '../components/RakitModule'
 import { closing } from '../motion/trip'
 import NotFound from './NotFound'
+
+const chapters = { ...campus, 'rakit-ecosystem': rakit }
 
 function Panel({ title, text, children }) {
   return <section className="panel"><header><h2><Words>{title}</Words></h2>{text && <p>{text}</p>}</header>{children}</section>
@@ -60,6 +64,8 @@ export default function CaseStudy() {
         <ul className="did">{p.did.map(([n, a, b]) => <li key={a}><span className="num"><Count>{t(n)}</Count></span><p><b>{t(a)}</b> {t(b)}</p></li>)}</ul>
       </Panel>}
 
+      {id === 'bayaraja' && <Panel title={t('User management')} text={t('One app, 6 roles. Each role only sees the menus it needs.')}><RoleMap /></Panel>}
+
       {p.flow && <div className="sf-track"><Panel title={t(p.flow.title)} text={t(p.flow.text)}>
         <ScrollFlow steps={p.flow.steps} />
       </Panel></div>}
@@ -74,7 +80,7 @@ export default function CaseStudy() {
         <div className="gallery">{p.gallery.map((g) => <Img key={g} name={`g-${g}`} alt="" />)}</div>
       </Panel>}
 
-      {campus[id] && <Chapters list={campus[id]} />}
+      {chapters[id] && <Chapters list={chapters[id]} />}
 
       <BarLink dark to={`/projects/${next[0]}`} title={`${t('Next:')} ${next[1]}`} note={t(next[2])} />
     </div></div>

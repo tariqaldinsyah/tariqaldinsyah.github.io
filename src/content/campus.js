@@ -1,11 +1,11 @@
-// The two campus projects, told in the order of the original presentations.
+// The campus projects, told in the order of the original presentations.
 // Every text is a pair: x(English, Indonesian). A plain string is the same in both languages.
-const x = (en, id) => ({ en, id })
+export const x = (en, id) => ({ en, id })
 
-const table = (head, rows) => ({ kind: 'table', head, rows })
-const list = (rows) => ({ kind: 'list', rows })
-const figs = (n, items) => ({ kind: 'figs', n, items })
-const picture = (name, alt) => ({ kind: 'picture', name, alt })
+export const table = (head, rows) => ({ kind: 'table', head, rows })
+export const list = (rows) => ({ kind: 'list', rows })
+export const figs = (n, items) => ({ kind: 'figs', n, items })
+export const picture = (name, alt) => ({ kind: 'picture', name, alt })
 
 const step = x('Step', 'Langkah'), point = x('Touchpoint', 'Alat yang dipakai'), trouble = x('What gets in the way', 'Kendala'), idea = x('Design idea', 'Ide desain')
 const aspect = x('Aspect', 'Aspek'), pros = x('Strength', 'Kelebihan'), cons = x('Weakness', 'Kekurangan'), type = x('Type', 'Jenis')
@@ -315,6 +315,64 @@ export const campus = {
           [x('Motor', 'Motor'), x('Hub, 36 V 350 W', 'Hub, 36 V 350 W')], [x('Battery', 'Baterai'), 'Lithium ion, 36 V 10 Ah'], [x('Range needed', 'Jarak tempuh yang dibutuhkan'), x('5 to 20 km', '5 sampai 20 km')],
         ])] },
         { title: x('Conclusion', 'Kesimpulan'), text: x('One route in Keputih produces 187.5 kg of waste a day over 4.2 km. The concept covers that load in one trip, with less lifting and no pushing. This project covers the concept and the 3D model.', 'Satu rute di Keputih menghasilkan 187,5 kg sampah per hari dengan jarak 4,2 km. Konsep ini dirancang untuk membawanya sekali jalan, tanpa mendorong dan dengan lebih sedikit mengangkat. Proyek ini sampai tahap konsep dan model 3D.') },
+      ],
+    },
+  ],
+  'ring-light': [
+    {
+      title: x('Background', 'Latar belakang'), text: x('Ring lights moved from the studio into the home.', 'Ring light yang dulunya alat studio sekarang dipakai di rumah.'),
+      blocks: [
+        { title: x('What a ring light is', 'Apa itu ring light'), text: x('A circular light placed right in front of the camera lens. Photographers and videographers use it to get soft, even light on a person or an object.', 'Lampu berbentuk lingkaran yang ditaruh tepat di depan lensa kamera. Fotografer dan videografer memakainya supaya cahaya di objek lembut dan merata.') },
+        { title: x('Trend', 'Tren'), text: x('Three things push the demand for ring lights in Indonesia.', 'Tiga hal yang mendorong permintaan ring light di Indonesia.'), body: [list([
+          [x('Social media and video', 'Media sosial dan video'), x('More people use these platforms and record their own content.', 'Makin banyak orang memakainya dan merekam konten sendiri.')],
+          [x('Content quality', 'Kualitas konten'), x('People see that good lighting makes content better.', 'Orang makin sadar pentingnya konten yang berkualitas.')],
+          [x('Technology', 'Teknologi'), x('Ring lights keep getting more advanced.', 'Teknologi ring light makin canggih.')],
+        ])] },
+        { title: x('Problem', 'Masalah'), text: x('The design of a ring light does not follow the atmosphere of the room. A tripod, cables and a black plastic ring stand out in a bedroom or a kitchen, so the room feels disturbed.', 'Desain ring light tidak mengikuti suasana ruangan. Tripod, kabel, dan ring plastik hitam terlihat mencolok di kamar atau dapur, jadi suasananya terganggu.') },
+      ],
+    },
+    {
+      title: x('Concept', 'Konsep'), text: x('Minimalist and natural.', 'Minimalis dan alami.'),
+      blocks: [
+        { title: x('Idea', 'Ide'), text: x('A ring light that changes the mood of a room to feel more minimalist and natural. The circle becomes an oval, and the tripod becomes a wooden stand for the table.', 'Ring light yang membuat suasana ruangan terasa lebih minimalis dan alami. Lingkarannya dibuat oval, dan tripodnya diganti dudukan kayu untuk di meja.') },
+        { side: true, title: 'Material', text: x('The materials chosen for the design.', 'Material yang dipilih untuk desainnya.'), body: [
+          table([x('Part', 'Bagian'), 'Material'], [[x('Stand', 'Dudukan'), x('Mahogany', 'Kayu mahoni')], [x('Frame for the LED', 'Rangka LED'), x('Iron', 'Besi')]]),
+          picture('ring-base', x('Close view of the wooden stand', 'Dudukan kayu dari dekat'))] },
+        { title: x('Color', 'Warna'), text: x('Three calm colors taken from the frame, the light and the wood.', 'Tiga warna tenang dari rangka, cahaya, dan kayunya.'), body: [{ kind: 'swatches', items: [['#2C2B29', x('Black', 'Hitam')], ['#EEEFEF', x('White', 'Putih')], ['#4F3E2A', x('Brown', 'Cokelat')]] }] },
+      ],
+    },
+    {
+      title: x('Design', 'Desain'), text: x('One oval frame, 6 parts, 2 phone positions.', 'Satu rangka oval, 6 komponen, 2 posisi ponsel.'),
+      blocks: [
+        { title: x('Phone position', 'Posisi ponsel'), text: x('The phone sits in the middle of the light and can be turned for vertical or horizontal video. The phone holder in the render is a ready-made 3D model.', 'Ponsel ada di tengah cahaya dan bisa diputar untuk video tegak atau mendatar. Dudukan ponsel di render memakai model 3D siap pakai.'),
+          body: [figs(3, [['s-ring-front', x('Front', 'Depan')], ['s-ring-land', x('Horizontal', 'Mendatar')], ['s-ring-port', x('Vertical', 'Tegak')]])] },
+        { title: x('Technical drawing', 'Gambar teknik'), text: x('300 mm wide and about 423 mm high, including the stand.', 'Lebar 300 mm dan tinggi sekitar 423 mm, termasuk dudukannya.'),
+          body: [figs(2, [['s-ring-d1', x('Front view', 'Tampak depan')], ['s-ring-d2', x('Isometric view', 'Tampak isometrik')]])] },
+        { side: true, title: x('The 6 parts', '6 komponen'), text: x('Sizes in millimeters. The LED groove is 12 mm wide and 7.5 mm deep, and runs through parts 1 to 3.', 'Ukuran dalam milimeter. Alur LED lebarnya 12 mm dan dalamnya 7,5 mm, ada di komponen 1 sampai 3.'), body: [
+          table([x('Part', 'Komponen'), x('Size', 'Ukuran')], [
+            [x('1. Upper frame', '1. Rangka atas'), x('Half circle, 300 wide, 15 thick, 24 deep', 'Setengah lingkaran, lebar 300, tebal 15, kedalaman 24')],
+            [x('2. Left frame', '2. Rangka kiri'), x('Straight, 100 long', 'Lurus, panjang 100')],
+            [x('3. Right frame', '3. Rangka kanan'), x('Straight, 100 long, with a 10 mm hole', 'Lurus, panjang 100, dengan lubang 10 mm')],
+            [x('4. Lower frame', '4. Rangka bawah'), x('Half circle, 300 wide, no groove', 'Setengah lingkaran, lebar 300, tanpa alur')],
+            [x('5. Holder block', '5. Balok penahan'), '60 × 36 × 51'],
+            [x('6. Round base', '6. Alas bundar'), x('150 in diameter, 15 thick', 'Diameter 150, tebal 15')],
+          ]), picture('s-ring-parts', x('Ring light with its 6 parts numbered', 'Ring light dengan 6 komponen yang diberi nomor'))] },
+      ],
+    },
+    {
+      title: x('Prototype', 'Purwarupa'), text: x('Made by hand in a workshop, December 2023.', 'Dibuat dengan tangan di bengkel, Desember 2023.'),
+      blocks: [
+        { title: x('How it was made', 'Proses pembuatan'), body: [figs(3, [
+          ['s-ring-w1', x('1. Cut the board', '1. Memotong papan')], ['s-ring-w2', x('2. Shape the curve with a trimmer', '2. Membentuk lengkungan dengan trimmer')], ['s-ring-w3', x('3. Bend the strip with a heat gun', '3. Membengkokkan strip dengan heat gun')],
+          ['s-ring-w4', x('4. Join the frame and its LED groove', '4. Menyambung rangka dan alur LED')], ['s-ring-w5', x('5. Check the frame against a ruler', '5. Mengecek rangka dengan penggaris siku')], ['s-ring-w6', x('6. Measure the LED strip', '6. Mengukur strip LED')],
+        ])] },
+        { side: true, title: x('Result', 'Hasil'), text: x('The LED lights up along the inner side of the frame, and the lamp stands on its own.', 'LED-nya menyala di sisi dalam rangka, dan lampunya bisa berdiri sendiri.'), body: [
+          table([x('Aspect', 'Aspek'), x('Design', 'Desain'), x('Prototype', 'Purwarupa')], [
+            [x('Frame', 'Rangka'), x('Iron, black', 'Besi, hitam'), x('Wood board, painted black', 'Papan kayu olahan, dicat hitam')],
+            [x('Stand', 'Dudukan'), x('Mahogany', 'Kayu mahoni'), x('Reddish brown finish', 'Finishing cokelat kemerahan')],
+            [x('Light', 'Cahaya'), x('LED in the frame', 'LED di dalam rangka'), x('LED strip, working', 'Strip LED, menyala')],
+            [x('Phone holder', 'Dudukan ponsel'), x('Turns to 2 positions', 'Bisa diputar ke 2 posisi'), x('Not built yet', 'Belum dibuat')],
+          ]), picture('s-ring-floor', x('The finished prototype with its LED on', 'Purwarupa yang sudah jadi dengan LED menyala'))] },
       ],
     },
   ],

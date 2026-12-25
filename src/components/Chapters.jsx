@@ -3,6 +3,7 @@ import { useInView } from 'motion/react'
 import { useSettings } from '../lib/settings'
 import { reduced, scrollToTarget } from '../motion/scroll'
 import { Words } from '../motion/text'
+import { rakitKinds } from './RakitArt'
 import { Img } from './ui'
 
 /* A longer case study: chapters in the order of the original presentation, built from tables, charts and pictures. */
@@ -23,9 +24,9 @@ function List({ rows }) {
   return <ol className="rows">{rows.map(([a, b], i) => <li key={i}><b>{say(a)}</b><span>{say(b)}</span></li>)}</ol>
 }
 
-function Figs({ n, items }) {
+function Figs({ n, items, tall }) {
   const say = useSay()
-  return <ul className="figs" style={{ '--n': n }}>{items.map(([name, text]) => <li key={name}><Img name={name} alt="" /><p>{say(text)}</p></li>)}</ul>
+  return <ul className={`figs${tall ? ' figs-tall' : ''}`} style={{ '--n': n }}>{items.map(([name, text]) => <li key={name}><Img name={name} alt="" /><p>{say(text)}</p></li>)}</ul>
 }
 
 const Picture = ({ name, alt }) => <Img name={name} alt={useSay()(alt)} className="block-pic" />
@@ -76,7 +77,7 @@ function Swatches({ items }) {
   return <ul className="swatches">{items.map(([hex, name]) => <li key={hex}><i style={{ background: hex }} /><b>{say(name)}</b><span>{hex}</span></li>)}</ul>
 }
 
-const kinds = { table: Table, list: List, figs: Figs, picture: Picture, bars: Bars, journey: Journey, matrix: Matrix, swatches: Swatches }
+const kinds = { table: Table, list: List, figs: Figs, picture: Picture, bars: Bars, journey: Journey, matrix: Matrix, swatches: Swatches, ...rakitKinds }
 
 export default function Chapters({ list }) {
   const { t } = useSettings()

@@ -10,7 +10,7 @@ export default function AllProjects() {
   useMeta('All Projects')
   return (
     <div className="case"><div className="wrap">
-      <Sheet title={t('62 product designs in 28 months')} lead="Designed 37 websites, 24 mobile apps and 1 modular system between 14 August 2024 and 22 December 2026. Three of them have a full case study: CoopIn, BayarAja and MyKisel. At the end are 2 industrial design projects from campus." facts={[['Websites', '37'], ['Mobile apps', '24'], ['From', 'August 2024'], ['To', 'December 2026']]} last={['Sheet', 'Index', true]} />
+      <Sheet title={t('62 product designs in 28 months')} lead="Designed 37 websites, 24 mobile apps and 1 modular system between 14 August 2024 and 22 December 2026. Three of them have a full case study: CoopIn, BayarAja and MyKisel. At the end are 3 industrial design projects from campus." facts={[['Websites', '37'], ['Mobile apps', '24'], ['From', 'August 2024'], ['To', 'December 2026']]} last={['Sheet', 'Index', true]} />
       {catalog.map((s) => (
         <section className="panel" key={s.title}>
           <header><h2><Words>{t(s.title)}</Words></h2></header>
