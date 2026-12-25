@@ -1233,7 +1233,7 @@ svg.rk-sample { width: min(100%, 330px); height: 72px; fill: rgb(var(--t)); }
 .side-full { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12 * var(--s, 1px)); padding: calc(8 * var(--s, 1px)) 14px 14px; } .side-full .nav-item { height: calc(36 * var(--s, 1px)); margin-bottom: calc(2 * var(--s, 1px)); } .side-full .side-works { margin-top: calc(4 * var(--s, 1px)); } .side-full .nav-glide { border-radius: 12px; }
 .side-full .side-reach { display: flex; justify-content: space-between; } .side-full .side-reach a { width: 32px; height: 32px; border-radius: 10px; background: rgb(var(--b) / .55); }
 @media (max-height: 560px) { .rail { gap: 2px; } .rail-item, .rail .side-reach a { height: 38px; } }
-@media (max-width: 767px) { .sidebar { display: none !important; } }
+@media (max-width: 767px) { .sidebar, .topbar-start { display: none !important; } }
 
 /* quotes: a stack of signed sheets */
 .qt { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: center; } .qt-who ol { display: grid; gap: 6px; }
