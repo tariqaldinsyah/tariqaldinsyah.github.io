@@ -7,11 +7,11 @@ import { Count } from '../motion/text'
 import { Icon, Img } from './ui'
 
 /* The three kinds of projects, each shown with real screens or photos.
-   The products in the third card have no background and stand together as one group. */
+   The two vehicles in the third card have no background and stand side by side. */
 const groups = [
   { id: 'websites', n: 38, name: 'Websites', of: ['CoopIn', 'Dira', 'iFMC'], pics: ['w-dira', 'w-ifmc', 'w-coopin'] },
   { id: 'mobile', n: 24, name: 'Mobile Apps', of: ['MyKisel', 'BayarAja', 'CoopIn'], pics: ['p-mykisel', 'p-coopin', 'p-bayaraja'] },
-  { id: 'other', n: 4, name: 'Other Projects', of: ['Rakit', 'PEDATI', 'E-Tricycle', 'Ring Light'], pics: ['k-ringlight', 'k-tricycle', 'k-pedati'] },
+  { id: 'other', n: 4, name: 'Other Projects', of: ['Rakit', 'PEDATI', 'E-Tricycle', 'Ring Light'], pics: ['k-tricycle', 'k-pedati'] },
 ]
 const total = groups.reduce((a, g) => a + g.n, 0)
 
