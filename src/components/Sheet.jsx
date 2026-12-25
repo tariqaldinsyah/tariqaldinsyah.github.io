@@ -1,10 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import { Img, Tags } from './ui'
-import { catalog } from '../content/catalog'
+import { catalog, other } from '../content/catalog'
 import { useSettings } from '../lib/settings'
 import { Words } from '../motion/text'
 
-const sheets = catalog.flatMap((s) => s.columns.flat())
+const sheets = [...catalog.flatMap((s) => s.columns.flat()), other[0]] // the 62 designs at Kisel
 const subscribe = (f) => { addEventListener('resize', f); return () => removeEventListener('resize', f) }
 
 /* Title block, as on a technical drawing. */

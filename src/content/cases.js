@@ -152,5 +152,57 @@ const more = {
   },
 }
 
-export const cases = { ...selected, ...more }
+// Industrial design work from campus (ITS). Numbers come from the thesis, the course report and the competition entries.
+const campus = {
+  'mobile-lithium-backup-power': {
+    crumb: 'Mobile Lithium Backup Power', title: 'Mobile Lithium Backup Power',
+    lead: 'Designed an electric cargo trike, named PEDATI, that brings lithium backup power to cell towers in alleys a car cannot enter. It went from sketch to a working vehicle in 17 production stages.',
+    tags: ['Industrial Design', 'User Interviews', 'Field Observation', 'Sketching', '3D Modeling', 'Ergonomics'],
+    hero: ['mlbp-hero', 'Red and white electric cargo trike with a closed battery box', 360, 276],
+    facts: [['Role', 'Industrial Designer'], ['Year', '2023 to 2024'], ['Product', 'Electric cargo trike'], ['Award', '5th place, BDI Surabaya 2023']],
+    sheet: 'Final project, ITS',
+    challenge: 'When the power fails, a cell tower battery lasts about 1 hour. In Jakarta, 14 mobile units carry generators to the towers by car. Many towers stand in alleys or on top of houses, so technicians park far away and run long cables, and residents complain about the noise.',
+    solution: 'An electric three-wheeler that carries lithium batteries instead of a generator. The closed box holds the battery rack, cables and tools, and each side opens with its own doors. It runs quietly and fits where only motorcycles can go.',
+    metrics: [['3 to 4', 'hours of backup from a 48 V, 300 Ah battery'], ['5', 'backup power technicians interviewed'], ['17', 'production stages, from April to September 2023'], ['46', 'pages of idea and detail sketches']],
+    images: [[366, 'mlbp-rider', 'Trike with a seated rider figure to check the riding position'], [366, 'mlbp-open', 'Trike from behind with the battery and storage doors open'], [366, 'mlbp-exploded', 'Trike taken apart: box, battery rack, body and frame']],
+    stages: { title: 'From sketch to a working vehicle', text: 'The same trike in four stages.', items: [
+      ['mlbp-stage-1', 'Sketch', 'Setting the shape of the box, body and doors.'],
+      ['mlbp-stage-2', 'Technical drawing', '6 sheets with sizes and parts for the workshop.'],
+      ['mlbp-stage-3', '3D render', 'Checking storage, color and logo.'],
+      ['mlbp-stage-4', 'Finished unit', 'Built in 2023, presented in January 2024.'],
+    ] },
+    did: [
+      ['5', 'Set the requirements from 5 technician interviews', 'by asking how they reach a tower, what they carry and what residents complain about.'],
+      ['3 km', 'Found a route 3 km shorter and 7 minutes faster', 'by comparing a car (14.8 km, 33 minutes) with a motorcycle (11.8 km, 26 minutes) between the same two towers in Jakarta, without traffic.'],
+      ['3', 'Checked the frame under 3 loads before cutting steel', 'by running a static stress simulation at 3,300 N, 1,000 N and 300 N.'],
+      ['17', 'Took the design to a working vehicle in 17 stages', 'by going from research and simulation to welding, wiring, assembly and painting.'],
+    ],
+    galleryTitle: 'Drawings, renders and photos',
+    gallery: ['mlbp-1', 'mlbp-3', 'mlbp-5', 'mlbp-2', 'mlbp-4', 'mlbp-6'],
+    next: ['e-tricycle', 'E-Tricycle', 'Cargo tricycle for collecting 200 kg of waste in narrow streets'],
+  },
+  'e-tricycle': {
+    crumb: 'E-Tricycle', title: 'E-Tricycle',
+    lead: 'Designed a pedal-assist cargo tricycle to replace the handcarts that waste collectors push through narrow streets in Surabaya. The concept won 3rd place at BDI Surabaya 2023.',
+    tags: ['Industrial Design', 'User Interviews', 'Field Observation', '3D Modeling', 'Ergonomics', 'Product Benchmarking'],
+    hero: ['trike-hero', 'Cargo tricycle with a black and orange box holding waste bags', 360, 276],
+    facts: [['Role', 'Industrial Designer'], ['Year', '2023'], ['Product', 'Pedal-assist cargo tricycle, concept'], ['Award', '3rd place, BDI Surabaya 2023']],
+    sheet: 'Course project, ITS',
+    challenge: 'Surabaya collects household waste door to door with around 2,500 handcarts, pushed on foot. The collectors I interviewed often had body aches after work, and their streets are narrow, uneven and full of speed bumps.',
+    solution: 'A tricycle with two wheels in front, a cargo box that tips forward to unload, and a 350 W hub motor that helps when pedaling. It is designed for streets at least 1.5 m wide.',
+    metrics: [['200 kg', 'target load per trip'], ['187.5 kg', 'of waste a day from 125 homes'], ['4.2 km', 'one collection route in Keputih, Surabaya'], ['1.5 m', 'minimum street width']],
+    images: [[430, 'trike-rider', 'Side view with a rider figure in a leaning position'], [300, 'trike-tilt', 'Tricycle with the cargo box tipped forward'], [300, 'trike-frame', 'Tricycle without panels, showing the box frame']],
+    did: [
+      ['125', 'Sized the load for 125 homes', 'by calculating 187.5 kg of waste a day from city survey data, then setting a 200 kg target.'],
+      ['4.2 km', 'Mapped one full collection route of 4.2 km', 'by following the path from the neighborhood hall, through 4 streets, to the waste station and back.'],
+      ['2', 'Compared 2 tricycle layouts and put the two wheels in front', 'because that layout turns more easily and is simpler to park and get on.'],
+      ['6', 'Fitted 6 dimensions to the rider, from saddle to handlebar', 'by using average body measurements and a riding position suited to longer trips.'],
+    ],
+    galleryTitle: 'Dimensions and renders',
+    gallery: ['trike-1', 'trike-2', 'trike-4', 'trike-3'],
+    next: ['rakit-ecosystem', 'Rakit', 'Modular system, 1st place award 2024'],
+  },
+}
+
+export const cases = { ...selected, ...more, ...campus }
 export const moreIds = Object.keys(more)

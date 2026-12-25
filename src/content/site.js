@@ -31,7 +31,7 @@ export const heroMetrics = [
 ]
 
 export const about = [
-  'I’m a Product Designer with 28 months at Kisel Group, the business group of the Telkomsel cooperative. In that time I delivered 62 product designs, 38 websites and 24 mobile apps, across fintech, cooperatives, HR and field operations.',
+  'I’m a Product Designer with 28 months at Kisel Group, the business group of the Telkomsel cooperative. In that time I delivered 62 product designs, with 37 websites, 24 mobile apps and 1 modular system, across fintech, cooperatives, HR and field operations.',
   'My work starts before the screens. I interviewed 50 Telkomsel employees before redesigning MyKisel, observed 20 to 30 cooperatives and MSMEs before designing BayarAja POS, and wrote the CoopIn requirements myself as its system analyst.',
   'I’m finishing a Master of Management at Telkom University, expected in early 2027. My thesis studies CoopIn and how a digital ecosystem can give fair value to every party in it.',
 ]
@@ -75,7 +75,7 @@ export const approach = [
 ]
 
 export const highlights = [
-  ['62', 'flag', 'Product Designs'], ['38', 'laptop', 'Websites'], ['24', 'mobile', 'Mobile Apps'], ['28', 'star', 'Months at Kisel'],
+  ['62', 'flag', 'Product Designs'], ['37', 'laptop', 'Websites'], ['24', 'mobile', 'Mobile Apps'], ['28', 'star', 'Months at Kisel'],
 ]
 
 export const selected = [

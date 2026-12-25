@@ -1,6 +1,6 @@
-// All 62 product designs. Third value: id of the detail page, when there is one.
+// The 62 product designs at Kisel, then campus work. Third value: id of the detail page, when there is one.
 export const catalog = [
-  { title: 'Websites (38)', columns: [
+  { title: 'Websites (37)', columns: [
     [
       ["KUT Schedule", "Project control for the KUT IT team"],
       ["Fujifilm Service Center", "Service and warehouse system for 5 roles"],
@@ -41,7 +41,6 @@ export const catalog = [
       ["E-Proc Landing Page", "Landing page for E-Proc"],
       ["Buku Bantu", "Loan management for the cooperative"],
       ["Respati", "Business travel for employees"],
-      ["Rakit", "Modular system, 1st place award 2024", "rakit-ecosystem"],
     ],
   ] },
   { title: 'Mobile apps (24)', columns: [
@@ -74,4 +73,11 @@ export const catalog = [
       ["Society Management App", "Community management"],
     ],
   ] },
+]
+
+// Not a website or an app: shown as cards. The first belongs to the 62 designs at Kisel, the other two are from campus.
+export const other = [
+  ['Rakit Ecosystem', 'Modular system, 1st place award 2024', 'rakit-ecosystem', 'other-rakit', 'Kisel Group, 2024'],
+  ['Mobile Lithium Backup Power', 'Electric cargo trike that powers cell towers for 3 to 4 hours', 'mobile-lithium-backup-power', 'other-mlbp', 'Final project, 2024'],
+  ['E-Tricycle', 'Cargo tricycle for collecting 200 kg of waste in narrow streets', 'e-tricycle', 'other-trike', 'Course project, 2023'],
 ]

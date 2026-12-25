@@ -9,7 +9,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 const RISE = [
   '.about p', '.timeline', '.intro p', '.built li', '.approach-head p', '.workflow', '.bar-link',
   '.work-head', '.charts-head p', '.chart', '.presence li', '.cta',
-  '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.eco-stack',
+  '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.others li', '.stages li', '.eco-stack',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img' // pictures: wiped open
 const HEADS = 'main .words'

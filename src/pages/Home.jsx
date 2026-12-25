@@ -95,7 +95,7 @@ export default function Home() {
         <ul className="highlights">
           {c.highlights.map(([n, icon, s]) => <li className="card" key={s}><strong><Count>{n}</Count></strong><span><Icon name={icon} />{t(s)}</span></li>)}
         </ul>
-        <BarLink to="/projects" title={t('See all 62 product designs')} note={t('38 websites, 24 mobile apps')} />
+        <BarLink to="/projects" title={t('See all 62 product designs')} note={t('37 websites, 24 mobile apps, 1 modular system')} />
       </div></section>
 
       <section id="work" className="band"><div className="wrap work">
