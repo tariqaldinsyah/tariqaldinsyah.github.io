@@ -3,6 +3,7 @@ import { useInView } from 'motion/react'
 import { useSettings } from '../lib/settings'
 import { reduced, scrollToTarget } from '../motion/scroll'
 import { Words } from '../motion/text'
+import { Approval, Chain, Loop, Numbers, Silo, Stages, Tiles, Triangles, Versus } from './CoopinArt'
 import { rakitKinds } from './RakitArt'
 import { Img } from './ui'
 
@@ -74,10 +75,10 @@ function Matrix({ points }) {
 
 function Swatches({ items }) {
   const say = useSay()
-  return <ul className="swatches">{items.map(([hex, name]) => <li key={hex}><i style={{ background: hex }} /><b>{say(name)}</b><span>{hex}</span></li>)}</ul>
+  return <ul className="swatches" style={{ '--n': Math.max(3, items.length) }}>{items.map(([hex, name]) => <li key={hex}><i style={{ background: hex }} /><b>{say(name)}</b><span>{hex}</span></li>)}</ul>
 }
 
-const kinds = { table: Table, list: List, figs: Figs, picture: Picture, bars: Bars, journey: Journey, matrix: Matrix, swatches: Swatches, ...rakitKinds }
+const kinds = { table: Table, list: List, figs: Figs, picture: Picture, bars: Bars, journey: Journey, matrix: Matrix, swatches: Swatches, ...rakitKinds, numbers: Numbers, tiles: Tiles, silo: Silo, chain: Chain, loop: Loop, triangles: Triangles, versus: Versus, stages: Stages, approval: Approval }
 
 export default function Chapters({ list }) {
   const { t } = useSettings()

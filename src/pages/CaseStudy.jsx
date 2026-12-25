@@ -10,6 +10,7 @@ import Chapters from '../components/Chapters'
 import ScrollFlow from '../components/ScrollFlow'
 import { cases, moreIds } from '../content/cases'
 import { campus } from '../content/campus'
+import { coopin } from '../content/coopin'
 import { rakit } from '../content/rakit'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
@@ -20,7 +21,7 @@ import RakitModule from '../components/RakitModule'
 import { closing } from '../motion/trip'
 import NotFound from './NotFound'
 
-const chapters = { ...campus, 'rakit-ecosystem': rakit }
+const chapters = { ...campus, 'rakit-ecosystem': rakit, 'coopin-ecosystem': coopin }
 
 function Panel({ title, text, children }) {
   return <section className="panel"><header><h2><Words>{title}</Words></h2>{text && <p>{text}</p>}</header>{children}</section>

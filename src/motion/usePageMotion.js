@@ -9,7 +9,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 const RISE = [
   '.about p', '.timeline', '.intro p', '.approach-head p', '.workflow', '.bar-link',
   '.works-list li', '.charts-head p', '.chart', '.presence li', '.cta',
-  '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.role', '.roles-cube', '.eco-stack',
+  '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
 const HEADS = 'main .words'
@@ -17,7 +17,7 @@ const HEADS = 'main .words'
 // The blocks of a chapter are filled in the way a sheet is drawn: rows one by one, lines traced, parts put in place.
 function chapter(el) {
   const list = (q) => [...el.querySelectorAll(q)]
-  const rows = el.matches('.table') ? list('tbody tr') : el.matches('.rows') ? list('li') : []
+  const rows = el.matches('.table, .ci-versus') ? list('tbody tr') : el.matches('.rows') ? list('li') : []
   if (rows.length) animate(rows, { opacity: [0, 1], translateX: [-16, 0], delay: stagger(Math.min(70, 600 / rows.length)), duration: 480, ease: 'out(3)' })
   if (el.matches('.swatches')) animate(list('i'), { clipPath: ['inset(0% 100% 0% 0% round 8px)', 'inset(0% 0% 0% 0% round 8px)'], delay: stagger(120), duration: 700, ease: 'inOut(3)' })
   if (el.matches('.matrix')) animate(list('b'), { scale: [0, 1], opacity: [0, 1], delay: stagger(110, { start: 200 }), duration: 520, ease: 'outBack(1.8)' })
