@@ -8,7 +8,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
 const RISE = [
-  '.about p', '.timeline', '.intro p', '.approach-head p', '.wf', '.kinds > *', '.bar-link',
+  '.about p', '.timeline', '.intro p', '.approach-head p', '.dt', '.kinds > *', '.bar-link',
   '.works-list li', '.chart', '.bento-box', '.presence li', '.cta',
   '.brief-picks', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
 ].join()

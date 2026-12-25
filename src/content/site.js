@@ -63,13 +63,7 @@ export const impact = [
   ['17', 'stages from sketch to a working trike', 'Backup power for cell towers', 'PEDATI', 'mobile-lithium-backup-power'],
 ]
 
-export const workflow = [
-  ['goals', 'Goals & Objectives'],
-  ['research', 'Research'],
-  ['wireframe', 'Wireframe'],
-  ['prototyping', 'Prototyping'],
-  ['finalize', 'Finalize Design'],
-]
+export const workflow = ['Empathize', 'Define', 'Ideate', 'Prototype', 'Test']
 
 export const approach = [
   { art: ['lamp', 91], title: 'Understand Business & User Problems', text: 'Interviewed 50 Telkomsel employees before the MyKisel redesign, and observed 20 to 30 cooperatives and MSMEs before scoping BayarAja POS.', tags: ['Stakeholder Alignment', 'Problem Discovery', 'Business Goals', 'User Needs'] },

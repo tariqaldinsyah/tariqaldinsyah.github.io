@@ -129,10 +129,8 @@ export const id = {
   "Move the lens over the screen to see the layout, spacing and sizes under it.": "Gerakkan lensa di atas layar untuk melihat susunan, jarak, dan ukurannya.",
   "New MyKisel home": "Beranda MyKisel baru",
   "Workflow Highlights": "Alur Kerja",
-  "Goals & Objectives": "Tujuan",
   "Research": "Riset",
   "Prototyping": "Prototyping",
-  "Finalize Design": "Desain Final",
   "Understand Business & User Problems": "Memahami Masalah Bisnis & User",
   "Research & Define Experience": "Riset & Merumuskan Pengalaman",
   "Design Scalable Solution": "Mendesain Solusi yang Bisa Berkembang",
@@ -665,6 +663,4 @@ export const id = {
   "See all projects": "Lihat semua proyek",
   "and": "dan",
   "more": "lainnya",
-  "New findings": "Ada temuan",
-  "Round": "Putaran",
 }

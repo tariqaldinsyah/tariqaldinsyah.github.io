@@ -2,80 +2,108 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { workflow } from '../content/site'
 import { useSettings } from '../lib/settings'
-import { useWidth } from '../lib/useWidth'
+import { EASE, play } from '../motion/play'
 import { reduced } from '../motion/scroll'
 
-/* Design is not a straight line. A prototype gives new findings, and those lead back to the goals.
-   The track is a loop with one way out: after the last round the work goes on to the final design. */
-const marks = [
-  <><circle cx="24" cy="24" r="17" /><circle cx="24" cy="24" r="9" /><circle className="dot" cx="24" cy="24" r="2.5" /></>,
-  <path d="M10 10h28a3 3 0 013 3v17a3 3 0 01-3 3H24l-8 7v-7h-6a3 3 0 01-3-3V13a3 3 0 013-3zM15 18h18M15 25h11" />,
-  <path d="M9 9h30v30H9zM9 18h30M20 18v21" />,
-  <path d="M8 10h14v18H8zM28 20h12v18H28zM22 19h5a5 5 0 015 5" />,
-  <path d="M41 24a17 17 0 11-9-15M16 23l7 7 17-18" />,
+/* Design thinking as one endless loop: what comes out of a test goes straight back to the people it is for.
+   Two rings joined by crossing lanes. Test is the lane on top, Define turns into Ideate underneath it. */
+const R = 120, T = 36, c = R * Math.SQRT2, q = R * Math.SQRT1_2
+const at = (cx, deg) => [cx + R * Math.cos(deg * Math.PI / 180), -R * Math.sin(deg * Math.PI / 180)]
+const f = (n) => n.toFixed(2)
+const lanes = [
+  { d: `M${f(-q)} ${f(-q)}A${R} ${R} 0 0 0 ${f(-c - R)} 0`, tip: [-c - R, 0, 90] },
+  { d: `M${f(-c - R)} 0A${R} ${R} 0 0 0 ${f(-q)} ${f(q)}L0 0` },
+  { d: `M0 0L${f(q)} ${f(-q)}A${R} ${R} 0 0 1 ${f(c + R)} 0`, tip: [c + R, 0, 90] },
+  { d: `M${f(c + R)} 0A${R} ${R} 0 0 1 ${f(q)} ${f(q)}`, tip: [q, q, -135] },
+  { d: `M${f(q)} ${f(q)}L${f(-q)} ${f(-q)}`, tip: [-q, -q, -135] },
 ]
-const back = <path d="M40 34V22a8 8 0 00-8-8H10M18 6l-8 8 8 8" />
-const Mark = ({ children }) => <svg className="wf-mark" viewBox="0 0 48 48" aria-hidden="true">{children}</svg>
+const marks = [
+  <path d="M24 40S7 30 7 18.5a9 9 0 0117-4 9 9 0 0117 4C41 30 24 40 24 40z" />,
+  <><circle cx="21" cy="21" r="13" /><path d="M31 31l10 10" /></>,
+  <path d="M18 34c0-4-6-7-6-15a12 12 0 0124 0c0 8-6 11-6 15zM19 41h10M24 34V23" />,
+  <path d="M30 9l9 9-21 21-11 2 2-11zM25 14l9 9" />,
+  <path d="M10 8h28v32H10zM16 18l3 3 5-6M29 19h4M16 30l3 3 5-6M29 31h4" />,
+]
+const Mark = ({ k }) => <svg viewBox="0 0 48 48" aria-hidden="true">{marks[k]}</svg>
 
-// two rounds, then out. Each stop: which step, how far along the track, how long the way there takes
-const walk = [[0, 0], [1, 0], [2, 0], [3, 0], ['back', 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1]]
-const travel = { 0: 1000, 1: 650, 2: 650, 3: 650, back: 1100, 4: 800 }
-const stay = { 0: 550, 1: 550, 2: 550, 3: 700, back: 900, 4: 3200 }
-
-function track(w, tall) {
-  if (tall) {
-    // the main lane runs down, findings go back up on the left
-    const x0 = 26, x1 = w / 2 + 28, y0 = 26, r = 36, s = [0, 1, 2, 3].map((i) => 92 + i * 76), y1 = s[3] + 66, H = y1 + 108
-    const W = x1 - x0, h = y1 - y0, L = 2 * (W + h) - 8 * r + 2 * Math.PI * r
-    const loop = `M${x1} ${s[0]}V${y1 - r}A${r} ${r} 0 0 1 ${x1 - r} ${y1}H${x0 + r}A${r} ${r} 0 0 1 ${x0} ${y1 - r}V${y0 + r}A${r} ${r} 0 0 1 ${x0 + r} ${y0}H${x1 - r}A${r} ${r} 0 0 1 ${x1} ${y0 + r}V${s[0]}`
-    const down = y1 - s[0] - r + Math.PI * r / 2 + (W - 2 * r) + Math.PI * r / 2
-    return { H, lane: 40, loop, exit: `M${x1} ${s[3]}V${H - 34}`, L, at: s.map((y) => [x1, y]), back: [x0, (y0 + y1) / 2], end: [w / 2, H - 34], mid: [(x0 + x1) / 2 - 34, (y0 + y1) / 2], far: { 0: 0, 1: s[1] - s[0], 2: s[2] - s[0], 3: s[3] - s[0], back: down + (y1 - r - (y0 + y1) / 2), 4: H - 34 - s[0] } }
+// the ball rests on every stage and then runs on to the next one, as one endless round
+const LAP = 13000, REST = .11
+const { frames, glow } = (() => {
+  const arc = 3 * Math.PI / 8 * R, half = 3 * Math.PI / 4 * R // half a stage and a whole stage on a ring
+  const L = 4 * half + 4 * R, stops = [0, half, 2 * half + 2 * R, 3 * half + 2 * R, 3 * half + 2 * R + arc + R, L]
+  const spot = (s) => {
+    s = (s + arc) % L
+    if (s < 2 * half) return at(-c, 45 + s / R * 180 / Math.PI)
+    s -= 2 * half
+    if (s < 2 * R) return [-q + s * Math.SQRT1_2, q - s * Math.SQRT1_2]
+    s -= 2 * R
+    if (s < 2 * half) return at(c, 135 - s / R * 180 / Math.PI)
+    s -= 2 * half
+    return [q - s * Math.SQRT1_2, q - s * Math.SQRT1_2]
   }
-  const end = Math.min(220, w * .19), Lw = w - end - 44, x0 = 30, x1 = Lw - 30, y0 = 30, y1 = 186, r = 78, H = 216
-  const a = x0 + r + 34, b = x1 - r - 10, s = [0, 1, 2, 3].map((i) => a + (b - a) * i / 3)
-  const L = 2 * (x1 - x0 + y1 - y0) - 8 * r + 2 * Math.PI * r, m = (x0 + x1) / 2
-  const loop = `M${s[0]} ${y0}H${x1 - r}A${r} ${r} 0 0 1 ${x1 - r} ${y1}H${x0 + r}A${r} ${r} 0 0 1 ${x0 + r} ${y0}H${s[0]}`
-  return { H, lane: 60, loop, exit: `M${s[3]} ${y0}H${w - end + 10}`, L, at: s.map((x) => [x, y0]), back: [m, y1], end: [w - end / 2, H / 2], endW: end, mid: [m, H / 2], far: { 0: 0, 1: s[1] - s[0], 2: s[2] - s[0], 3: s[3] - s[0], back: x1 - r - s[0] + Math.PI * r + (x1 - r - m), 4: w - end / 2 - s[0] } }
+  const list = []
+  for (let k = 0; k < 5; k++) for (let j = 0; j <= 24; j++) {
+    const p = j / 24, e = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2, [x, y] = spot(stops[k] + (stops[k + 1] - stops[k]) * e)
+    list.push({ transform: `translate(${f(x)}px, ${f(y)}px)`, offset: k / 5 + REST + (.2 - REST) * p })
+  }
+  const [x, y] = spot(0)
+  // each mark is lit while the ball is on its stage
+  const lit = (k) => {
+    const on = (o) => ({ opacity: 1, offset: o }), off = (o) => ({ opacity: 0, offset: o }), a = k / 5
+    return k ? [off(0), off(a - .03), on(a), on(a + REST), off(a + REST + .04), off(1)] : [on(0), on(REST), off(REST + .04), off(.97), on(1)]
+  }
+  return { frames: [{ transform: `translate(${f(x)}px, ${f(y)}px)`, offset: 0 }, ...list], glow: lit }
+})()
+
+const Lane = ({ k }) => <path className={`dt-lane dt-${k}`} d={lanes[k].d} pathLength="1" />
+const Tip = ({ k }) => {
+  const [x, y, r] = lanes[k].tip, h = T / 2
+  return <g transform={`translate(${f(x)} ${f(y)}) rotate(${r})`}><g className={`dt-tip dt-${k}`}><path className="dt-gap" d={`M0 ${-h - 4}L${h * .8} 0 0 ${h + 4}`} /><path className="dt-head" d={`M-7 ${-h}H0L${h * .8} 0 0 ${h}H-7z`} /></g></g>
 }
 
 export default function Workflow() {
   const { t } = useSettings()
-  const [box, full] = useWidth()
+  const box = useRef(null), runs = useRef([])
   const near = useInView(box, { margin: '0px 0px -15% 0px' })
   const [plain] = useState(reduced)
-  const [n, setN] = useState(0)
-  const last = useRef(-1)
-  const i = n % walk.length
-  const [step, lap] = walk[i]
   useEffect(() => {
-    if (plain || !near) return
-    const id = setTimeout(() => setN(n + 1), (last.current === n ? 0 : travel[step]) + stay[step])
-    last.current = n
-    return () => clearTimeout(id)
-  }, [plain, near, n, step])
-  const tall = full < 860, w = tall ? Math.min(full, 420) : full
-  const g = w ? track(w, tall) : null
-  const on = (k) => (plain ? '' : step === k ? ' on' : '')
-  // a stop lights up when the ball gets there, not before
-  const spot = ([x, y], k) => ({ left: x, top: y, transitionDelay: k === step && n > 0 ? `${travel[k] - 200}ms` : undefined })
+    if (plain) return
+    if (near && !runs.current.length) {
+      const el = box.current, all = (s) => el.querySelectorAll(s)
+      lanes.forEach((_, k) => {
+        play(all(`.dt-lane.dt-${k}`), { strokeDasharray: '1 1', strokeDashoffset: 1 }, { duration: 420, delay: k * 300, ease: EASE.soft, to: { strokeDasharray: '1 1', strokeDashoffset: 0 } })
+        play(all(`.dt-tip.dt-${k}`), { opacity: 0 }, { duration: 200, delay: k * 300 + 380 })
+        play(all(`.dt-stage.dt-${k}`), { opacity: 0, transform: 'translateY(10px)' }, { duration: 450, delay: k * 300 + 100 })
+      })
+      const loop = { duration: LAP, iterations: Infinity, delay: 1900 }
+      play(all('.dt-ball circle'), { opacity: 0 }, { duration: 300, delay: 1800 })
+      runs.current = [
+        ...[...all('.dt-ball')].map((b) => b.animate(frames, { ...loop, fill: 'backwards' })),
+        // the copy above the Test lane only shows while the ball is on that lane
+        el.querySelector('.dt-over').animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: .71 }, { opacity: 1, offset: .711 }, { opacity: 1, offset: .999 }, { opacity: 0, offset: 1 }], { ...loop, fill: 'backwards' }),
+        ...[...all('.dt-hot')].map((h, k) => h.animate(glow(k), loop)),
+      ]
+    }
+    runs.current.forEach((r) => (near ? r.play() : r.pause()))
+  }, [plain, near])
+  useEffect(() => () => { runs.current.forEach((r) => r.cancel()); runs.current = [] }, [])
+  const ball = <g className="dt-ball"><circle r="9" /></g>
   return (
-    <div className={`card wf${tall ? ' wf-tall' : ''}`}>
+    <div className="card dt">
       <h3>{t('Workflow Highlights')}</h3>
-      <div ref={box}><div className="wf-box" style={{ width: w, height: g?.H }}>
-        {g && <>
-          <svg className="wf-track" width={w} height={g.H} aria-hidden="true">
-            <path className="wf-lane" d={g.exit} strokeWidth={g.lane} /><path className="wf-lane" d={g.loop} strokeWidth={g.lane} />
-            <path className="wf-line" d={g.exit} /><path className="wf-line" d={g.loop} />
-          </svg>
-          {!plain && <i className="wf-ball" key={Math.floor(n / walk.length)} style={{ offsetPath: `path('${g.loop}${g.loop.replace(/^M[\d.]+ [\d.]+/, '')}')`, offsetDistance: `${lap * g.L + (step === 4 ? g.far[3] : g.far[step])}px`, transitionDuration: `${i === 0 ? 0 : travel[step]}ms`, opacity: step === 4 ? 0 : 1 }} />}
-          <ol>
-            {workflow.slice(0, 4).map(([, title], k) => <li key={title} className={`wf-stop${on(k)}`} style={spot(g.at[k], k)}><Mark>{marks[k]}</Mark>{t(title)}</li>)}
-            <li className={`wf-stop wf-back${on('back')}`} style={spot(g.back, 'back')}><Mark>{back}</Mark>{t('New findings')}</li>
-            <li className={`wf-end${on(4)}`} style={{ ...spot(g.end, 4), width: tall ? '100%' : g.endW }}><Mark>{marks[4]}</Mark>{t(workflow[4][1])}</li>
-          </ol>
-          {!plain && !tall && <p className="wf-lap" style={spot(g.mid)} aria-hidden="true">{t('Round')} <span key={lap}>{lap + 1}</span></p>}
-        </>}
-      </div></div>
+      <div className="dt-box" ref={box}>
+        <svg className="dt-loop" viewBox="-310 -140 620 280" aria-hidden="true">
+          <Lane k={0} /><Lane k={2} /><Lane k={1} /><Lane k={3} />
+          <Tip k={0} /><Tip k={2} />
+          {!plain && ball}
+          <path className="dt-gap dt-bridge" d="M44 44L-44 -44" />
+          <Lane k={4} /><Tip k={4} /><Tip k={3} />
+          {!plain && <g className="dt-over">{ball}</g>}
+        </svg>
+        <ol>
+          {workflow.map((name, k) => <li key={name} className={`dt-stage dt-${k}`}><span className="dt-mark"><Mark k={k} />{!plain && <b className="dt-hot"><Mark k={k} /></b>}</span>{t(name)}</li>)}
+        </ol>
+      </div>
     </div>
   )
 }
