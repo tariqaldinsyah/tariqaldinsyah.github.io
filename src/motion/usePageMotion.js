@@ -10,7 +10,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 const RISE = [
   '.about p', '.timeline', '.intro p', '.approach-head p', '.wf', '.bar-link',
   '.works-list li', '.chart', '.bento-box', '.presence li', '.cta',
-  '.brief-picks', '.pick-why', '.try', '.quotes li', '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
+  '.brief-picks', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
 const HEADS = 'main .words'

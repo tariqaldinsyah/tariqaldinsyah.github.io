@@ -1,19 +1,17 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { AnimatePresence, domAnimation, LazyMotion, useReducedMotion } from 'motion/react'
-import * as m from 'motion/react-m'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { domAnimation, LazyMotion } from 'motion/react'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon, Img } from './ui'
 import Inspector from './Inspector'
+import { FullNav, Rail } from './SideNav'
 import { useSettings } from '../lib/settings'
-import { CV, contacts, footerText } from '../content/site'
+import { CV, footerText } from '../content/site'
 import { cases } from '../content/cases'
 import { lockScroll, reduced, startLenis } from '../motion/scroll'
 import { countEvent } from '../lib/stats'
 import { cameFrom } from '../motion/trip'
 import { usePageMotion } from '../motion/usePageMotion'
-
-const works = [['MyKisel', '/projects/mykisel-redesign'], ['CoopIn', '/projects/coopin-ecosystem'], ['BayarAja', '/projects/bayaraja'], ['Rakit', '/projects/rakit-ecosystem'], ['Lithium Backup Power', '/projects/mobile-lithium-backup-power'], ['E-Tricycle', '/projects/e-tricycle'], ['All Projects', '/projects']]
 
 function Brand({ className = '' }) {
   return (
@@ -66,93 +64,30 @@ function Switches() {
   )
 }
 
-/* Open and close with a measured height, the list slides with it. */
-function NavGroup({ icon, label, spy, children }) {
-  const { t } = useSettings()
-  const [open, setOpen] = useState(true)
-  const still = useReducedMotion()
-  const id = useId()
-  return (
-    <>
-      <button type="button" className="nav-item" data-spy={spy} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <Icon name={icon} />{t(label)}<Icon name="chevron-down" size={16} className="nav-caret" />
-      </button>
-      <div id={id}>
-        <AnimatePresence initial={false}>
-          {open && (
-            <m.div className="nav-fold" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={still ? { duration: 0 } : { type: 'spring', duration: .4, bounce: 0 }}>
-              <ul className="nav-sub">{children}</ul>
-            </m.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </>
-  )
-}
-
-/* One highlight for the whole menu. It rests on the section being read and follows the pointer. */
-function useGlide(nav, section, pathname) {
-  const [box, setBox] = useState(null)
-  const hovered = useRef(null)
-  const place = useRef(() => {})
-  useLayoutEffect(() => {
-    const root = nav.current
-    const put = () => {
-      const held = hovered.current
-      const el = held && held.isConnected ? held
-        : root.querySelector('.nav-sub a[aria-current="page"]') ?? (section && root.querySelector(`[data-spy="${section}"]`))
-      if (!el || !root.offsetHeight) return setBox(null)
-      const a = root.getBoundingClientRect(), b = el.getBoundingClientRect()
-      setBox({ x: b.left - a.left, y: b.top - a.top, width: b.width, height: b.height })
-    }
-    place.current = put
-    put()
-    const ro = new ResizeObserver(put)
-    ro.observe(root)
-    return () => ro.disconnect()
-  }, [nav, section, pathname])
-  const over = (e) => {
-    const el = e.pointerType === 'mouse' ? e.target.closest('a, button') : null
-    if (el === hovered.current) return
-    hovered.current = el
-    place.current()
+/* The menu beside the page is a slim rail that opens into the full menu. The choice is remembered. */
+const saved = () => { try { return localStorage.getItem('side') === 'full' } catch { return false } }
+function useSide(page, bar) {
+  const [full, setFull] = useState(saved)
+  const from = useRef(null)
+  const toggle = () => {
+    // remember what is being read, the page gets a new width
+    const mark = document.elementFromPoint(page.current.getBoundingClientRect().left + 120, innerHeight * .35)
+    from.current = { width: bar.current.offsetWidth, mark, top: mark?.getBoundingClientRect().top }
+    setFull(!full)
+    try { localStorage.setItem('side', full ? 'rail' : 'full') } catch { /* storage unavailable */ }
   }
-  return [box, over, () => { hovered.current = null; place.current() }]
-}
-
-function Nav({ section }) {
-  const { t } = useSettings()
-  const { pathname } = useLocation()
-  const still = useReducedMotion()
-  const ref = useRef(null)
-  const [box, over, leave] = useGlide(ref, section, pathname)
-  const item = (to, icon, label) => <Link className="nav-item" to={to} data-spy={to.slice(2)} aria-current={section === to.slice(2) ? 'location' : undefined}><Icon name={icon} />{t(label)}</Link>
-  return (
-    <nav className="nav" aria-label="Main" ref={ref} onPointerOver={over} onPointerLeave={leave}>
-      <AnimatePresence>
-        {box && <m.span className="nav-glide" aria-hidden="true" initial={{ ...box, opacity: 0 }} animate={{ ...box, opacity: 1 }} exit={{ opacity: 0 }} transition={still ? { duration: 0 } : { type: 'spring', duration: .35, bounce: .15 }} />}
-      </AnimatePresence>
-      <div>
-        <p className="nav-label">{t('PROFILE')}</p>
-        {item('/#about', 'user', 'About Me')}
-        {item('/#education', 'book', 'Education Journey')}
-        {item('/#achievement', 'certificate', 'Achievement & Certificate')}
-      </div>
-      <div>
-        <p className="nav-label">{t('WORK')}</p>
-        {item('/#approach', 'palette', 'Design Approach')}
-        <NavGroup icon="briefcase" label="Selected Work" spy="work">
-          {works.map(([s, to]) => <li key={s}><NavLink end to={to}>{t(s)}</NavLink></li>)}
-        </NavGroup>
-      </div>
-      <div>
-        <p className="nav-label">{t('OTHER')}</p>
-        <NavGroup icon="phone" label="Online Presence" spy="contact">
-          {contacts.map(([s, href]) => <li key={s}><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{t(s)}</a></li>)}
-        </NavGroup>
-      </div>
-    </nav>
-  )
+  useLayoutEffect(() => {
+    const f = from.current
+    if (!f) return
+    from.current = null
+    if (f.mark?.isConnected && scrollY > 80) scrollBy({ top: f.mark.getBoundingClientRect().top - f.top, behavior: 'instant' })
+    if (reduced()) return
+    // the page is laid out once and then slides into place
+    const d = bar.current.offsetWidth - f.width, o = { duration: 320, easing: 'cubic-bezier(.2, .8, .2, 1)' }
+    page.current.animate([{ transform: `translateX(${-d}px)` }, { transform: 'none' }], o)
+    bar.current.animate(d > 0 ? [{ clipPath: `inset(0 ${d}px 0 0)` }, { clipPath: 'inset(0)' }] : [{ clipPath: `inset(0 ${d}px 0 0)` }, { clipPath: 'inset(0)' }], o)
+  }, [full, page, bar])
+  return [full, toggle]
 }
 
 /* Which menu entry matches the section being read on the home page. */
@@ -222,6 +157,8 @@ export default function Layout() {
   const [inspect, setInspect] = useState(false)
   const stopInspect = useCallback(() => setInspect(false), [])
   const section = useSection(loc.pathname)
+  const page = useRef(null), bar = useRef(null)
+  const [full, toggle] = useSide(page, bar)
 
   useEffect(() => { drawer.current?.close() }, [loc])
   useEffect(startLenis, [])
@@ -230,14 +167,19 @@ export default function Layout() {
   return (
     <LazyMotion features={domAnimation} strict><div className="shell">
       <a className="skip" href="#main">{t('Skip to content')}</a>
-      <aside className="sidebar">
+      <aside className="sidebar" data-full={full || undefined} ref={bar} id="side">
         <div className="sidebar-head"><Brand /></div>
-        <Nav section={section} />
+        {full ? <FullNav section={section} /> : <Rail section={section} />}
       </aside>
-      <div className="page">
+      <div className="page" ref={page}>
         <header className={`topbar${home ? ' topbar-home' : ''}`}>
           <Brand className="only-small" />
-          <Crumbs />
+          <div className="topbar-start">
+            <button type="button" className="side-toggle" aria-expanded={full} aria-controls="side" aria-label={t(full ? 'Collapse menu' : 'Expand menu')} title={t(full ? 'Collapse menu' : 'Expand menu')} onClick={toggle}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" /><path d="M9.5 4.5v15" /><path className="side-arrow" d="M13.5 9.5L16 12l-2.5 2.5" /></svg>
+            </button>
+            <Crumbs />
+          </div>
           <div className="topbar-tools"><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
           <button type="button" className="icon-button only-small" aria-label={t('Open menu')} onClick={() => { drawer.current.showModal(); lockScroll(true) }}><Icon name="menu" /></button>
         </header>
@@ -251,7 +193,7 @@ export default function Layout() {
           <div className="drawer-head"><Brand /><button type="button" className="icon-button" aria-label={t('Close menu')} onClick={() => drawer.current.close()}><Icon name="close" /></button></div>
           <Switches />
           <InspectButton label on={inspect} set={(v) => { setInspect(v); drawer.current.close() }} />
-          <Nav />
+          <FullNav />
           <CvLink className="cv-button" />
         </div>
       </dialog>

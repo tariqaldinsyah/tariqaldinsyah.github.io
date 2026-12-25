@@ -64,11 +64,11 @@ export const impact = [
 ]
 
 export const workflow = [
-  ['goals', 'Goals & Objectives', 'Agree on the problem and what counts as a good result.'],
-  ['research', 'Research', 'Interview people and watch how they work.'],
-  ['wireframe', 'Wireframe', 'Settle the order and the flow, still without color.'],
-  ['prototyping', 'Prototyping', 'Link the screens so people can try them.'],
-  ['finalize', 'Finalize Design', 'Final screens and components, ready for developers.'],
+  ['goals', 'Goals & Objectives'],
+  ['research', 'Research'],
+  ['wireframe', 'Wireframe'],
+  ['prototyping', 'Prototyping'],
+  ['finalize', 'Finalize Design'],
 ]
 
 export const approach = [
