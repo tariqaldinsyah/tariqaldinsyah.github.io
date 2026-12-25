@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { gsap, reduced } from '../motion/scroll'
+import { opening } from '../motion/opening'
 
 /* Drafting paper behind the cover: rulers in page pixels and a crosshair that reads the pointer. */
 export default function Paper() {
@@ -30,7 +31,9 @@ export default function Paper() {
     rule(); put()
     const ro = new ResizeObserver(rule); ro.observe(host)
     host.addEventListener('pointermove', move)
-    const t = setTimeout(() => go(host.clientWidth * .74, (() => { const q = host.querySelector('.hero-actions').getBoundingClientRect(), n = host.querySelector('.metrics').getBoundingClientRect(); return (q.bottom + n.top) / 2 - host.getBoundingClientRect().top })(), 1.6), reduced() ? 0 : 900)
+    let t
+    const settle = () => { t = setTimeout(() => go(host.clientWidth * .74, (() => { const q = host.querySelector('.hero-actions').getBoundingClientRect(), n = host.querySelector('.metrics').getBoundingClientRect(); return (q.bottom + n.top) / 2 - host.getBoundingClientRect().top })(), 1.6), reduced() ? 0 : 900) }
+    if (opening) opening.then(() => { if (el.isConnected) settle() }); else settle()
     return () => { clearTimeout(t); ro.disconnect(); host.removeEventListener('pointermove', move); gsap.killTweensOf(p) }
   }, [])
   return (

@@ -1,11 +1,6 @@
 // Indonesian copy, keyed by the English text. Anything missing falls back to English.
 // Written as Indonesian, not translated word for word: short active sentences, and industry terms kept in English.
 export const id = {
-  "I design": "Saya mendesain",
-  "savings apps for cooperatives": "aplikasi simpan pinjam koperasi",
-  "cashier apps for small shops": "aplikasi kasir UMKM",
-  "a trike that powers cell towers": "motor roda tiga pemasok daya BTS",
-  "Skip": "Lewati",
   "About Me": "Tentang Saya",
   "Education Journey": "Riwayat Pendidikan",
   "Achievement & Certificate": "Penghargaan & Sertifikat",

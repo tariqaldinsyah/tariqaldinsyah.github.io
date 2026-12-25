@@ -1,9 +1,9 @@
-// The opening sheet is shown once per visit, and only to someone who arrives on the home page itself.
+// The opening is shown once per visit, and only to someone who arrives on the home page itself.
 import { reduced } from './scroll'
 
 const KEY = 'opened'
 let open
-/* Settles when the page behind the sheet may start its own entrance. Null when there is no sheet. */
+/* Settles when the page inside the frame may start its own entrance. Null when there is no opening. */
 export let opening = null
 export const letIn = () => { open?.(); opening = null }
 
