@@ -21,9 +21,10 @@ export default function SelectedWork() {
   const show = (i) => setOn(([n, w]) => (i === n ? [n, w] : [i, n]))
   useEffect(() => { if (seen) selected.forEach((p) => preload(src(p))) }, [seen])
   const open = (e, p, i) => openCard(e, { id: p.id, src: src(p), card: stage.current.children[i], go: () => navigate(`/projects/${p.id}`, { state: { card: true } }) })
+  const step = (d) => show((on + d + selected.length) % selected.length)
   const wait = hold || !seen
   const drag = useRef(null)
-  const swipe = (e) => { const d = e.clientX - (drag.current ?? e.clientX); drag.current = null; if (Math.abs(d) > 44) { show((on + (d < 0 ? 1 : -1) + selected.length) % selected.length); return true } }
+  const swipe = (e) => { const d = e.clientX - (drag.current ?? e.clientX); drag.current = null; if (Math.abs(d) > 44) { step(d < 0 ? 1 : -1); return true } }
   const swiped = useRef(false)
   return (
     <div className={`works${auto ? ' works-auto' : ''}${wait ? ' works-hold' : ''}${was >= 0 ? ' works-moved' : ''}`} ref={box}
@@ -42,8 +43,10 @@ export default function SelectedWork() {
           <span className="image-row"><span className="shot" style={{ display: 'block' }}><Img name={p.image} alt="" className="fill" /></span></span>
         </Link>
       ))}</div>
-      <div className="works-dots" role="group" aria-label={t('Selected Work')}>{selected.map((p, i) => <button key={p.id} type="button" className="num" aria-label={p.name} aria-pressed={i === on} onClick={() => { setAuto(false); show(i) }}>{i + 1}</button>)}</div>
-      {!reduced() && <button type="button" className="works-pause" aria-label={t(auto ? 'Pause the slideshow' : 'Play the slideshow')} onClick={() => setAuto(!auto)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={auto ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'} /></svg></button>}
+      <div className="works-nav">
+        <div className="works-dots" role="group" aria-label={t('Selected Work')}>{selected.map((p, i) => <button key={p.id} type="button" aria-label={p.name} aria-pressed={i === on} onClick={() => show(i)}><span><i onAnimationEnd={() => step(1)} /></span></button>)}</div>
+        {!reduced() && <button type="button" className="works-pause" aria-label={t(auto ? 'Pause the slideshow' : 'Play the slideshow')} onClick={() => setAuto(!auto)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={auto ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z'} /></svg></button>}
+      </div>
     </div>
   )
 }

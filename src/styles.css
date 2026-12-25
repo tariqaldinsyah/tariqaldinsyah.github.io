@@ -1070,18 +1070,22 @@ svg.rk-sample { width: min(100%, 330px); height: 72px; fill: rgb(var(--t)); }
 .work-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 92px; padding: 12px 20px; border-radius: var(--r) var(--r) 26px var(--r); background: rgb(var(--b)); }
 .work-head strong { display: block; margin-bottom: 4px; font-size: 18px; line-height: 24px; font-weight: 600; }
 .work-go { flex: none; padding: 9px 18px; border-radius: 20px; background: rgb(var(--t)); color: rgb(var(--b)) !important; font-weight: 500 !important; white-space: nowrap; }
-.works-dots { display: none; } .works-dots button { min-height: 44px; border: 1px solid rgb(var(--t) / .2); border-radius: var(--r); font-size: 16px; text-align: center; transition: background-color .2s, color .2s; } .works-dots button:first-child { border-bottom-left-radius: 26px; } .works-dots button:last-child { border-bottom-right-radius: 26px; } .works-dots [aria-pressed='true'] { border-color: rgb(var(--chart)); background: rgb(var(--chart)); color: rgb(var(--on)); }
+.works-nav { display: contents; } .works-dots { display: none; }
 .works-pause { position: absolute; right: 28px; top: 28px; z-index: 4; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(var(--b)); }
 .works-pause svg { width: 16px; height: 16px; fill: currentColor; }
 .trip-copy .work-card, .trip-copy .work-card.on { position: absolute; right: auto; bottom: auto; animation: none; visibility: visible; }
 @container page (max-width: 900px) {
   .works { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
   .works-list { display: none; }
-  .works-stage { aspect-ratio: 1.25; touch-action: pan-y; }
-  .works-dots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .works-stage { aspect-ratio: 1.25; touch-action: pan-y; } [data-card='coopin-ecosystem'] .fill { object-position: 22% 50%; }
+  .works-nav { display: flex; align-items: center; gap: 4px; margin: -6px 0 -4px; padding-left: 5px; }
+  .works-nav .works-pause { position: static; flex: none; width: 44px; height: 44px; background: none; }
+  .works-dots { display: flex; flex: 1; min-width: 0; } .works-dots button { flex: 1; min-width: 24px; height: 44px; padding: 0 3px; transition: flex-grow .45s cubic-bezier(.2, .8, .2, 1); } .works-dots [aria-pressed='true'] { flex-grow: 3; }
+  .works-dots span { display: block; height: 4px; border-radius: 2px; background: rgb(var(--t) / .28); overflow: hidden; } .works-dots i { display: block; height: 100%; border-radius: 2px; background: rgb(var(--chart)); transform: scaleX(0); transform-origin: 0 50%; }
+  .works-dots [aria-pressed='true'] i { transform: none; } .works-auto .works-dots [aria-pressed='true'] i { animation: works-time 5s linear forwards; } .works-hold .works-dots i { animation-play-state: paused !important; }
 }
 @container page (max-width: 640px) {
-  .works-stage { aspect-ratio: .84; } .work-card .shot { border-radius: var(--r) 18px var(--r) var(--r); } .works-pause { right: 22px; top: 22px; }
+  .works-stage { aspect-ratio: .84; } .work-card .shot { border-radius: var(--r) 18px var(--r) var(--r); }
   .work-head { flex-direction: column; align-items: flex-start; gap: 12px; min-height: 0; padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .works-moved .work-card.on { animation: none; } }
