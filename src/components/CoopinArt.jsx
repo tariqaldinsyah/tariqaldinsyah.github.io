@@ -15,13 +15,13 @@ function useWait() {
 
 export const Numbers = ({ items }) => { const say = useSay(); return <ul className={`rk-grid rk-${items.length} ci-numbers`}>{items.map(([n, text, note], i) => <li className="rk-tile" key={i}><span className="num">{say(n)}</span><b>{say(text)}</b>{note && <p>{say(note)}</p>}</li>)}</ul> }
 
-export const Tiles = ({ n, items }) => { const say = useSay(); return <ul className={`rk-grid rk-${n} ci-tiles`}>{items.map(([icon, title, text], i) => <li className="rk-tile" key={i}>{icon && <span className="icon-box"><Icon name={icon} size={28} /></span>}<div><b>{say(title)}</b><p>{say(text)}</p></div></li>)}</ul> }
+export const Tiles = ({ n, items }) => { const say = useSay(); return <ul className={`rk-grid rk-${n} ci-tiles`}>{items.map(([icon, title, text], i) => <li className="rk-tile" key={i}>{icon && <span className="icon-box"><Icon name={icon} size={24} /></span>}<div><b>{say(title)}</b><p>{say(text)}</p></div></li>)}</ul> }
 
 /* five people who should work together, with every link broken */
 export function Silo({ items }) {
   const say = useSay()
   const [ref, wait] = useWait()
-  return <ol className="ci-silo" ref={ref} data-wait={wait} style={{ '--n': items.length }}>{items.map(([icon, name, text], i) => <li key={i} style={{ '--i': i }}><span className="ci-node"><Icon name={icon} size={26} /></span><b>{say(name)}</b><p>{say(text)}</p></li>)}</ol>
+  return <ol className="ci-silo" ref={ref} data-wait={wait} style={{ '--n': items.length }}>{items.map(([icon, name, text], i) => <li key={i} style={{ '--i': i }}><span className="ci-node"><Icon name={icon} size={24} /></span><b>{say(name)}</b><p>{say(text)}</p></li>)}</ol>
 }
 
 /* the money grows at the middleman, not at the producer */
@@ -60,7 +60,7 @@ export function Loop({ steps, back, forward }) {
   return (
     <div className="ci-loop" ref={ref} data-wait={wait}>
       <Wires plan={plan} dep={lang} />
-      <ol>{steps.map(([icon, title, text], i) => <li key={i}><div><b>{say(title)}</b><p>{say(text)}</p></div><span className="ci-node" data-node={`s${i}`}><Icon name={icon} size={26} /></span></li>)}</ol>
+      <ol>{steps.map(([icon, title, text], i) => <li key={i}><div><b>{say(title)}</b><p>{say(text)}</p></div><span className="ci-node" data-node={`s${i}`}><Icon name={icon} size={24} /></span></li>)}</ol>
       <div className="ci-forward"><b>{say(forward[0])}</b><p>{say(forward[1])}</p></div>
       <div className="ci-back" data-node="back"><b>{say(back[0])}</b><p>{say(back[1])}</p></div>
     </div>

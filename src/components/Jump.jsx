@@ -45,9 +45,9 @@ export default function Jump({ root, id }) {
       <nav className="jump-box" ref={box} aria-label={t('Parts of this page')}>
         {open && <ol className="jump-list" id="jump-list">{parts.map((p, i) => <li key={i}><button type="button" aria-current={i === now ? 'location' : undefined} onClick={() => go(i)}>{p}</button></li>)}</ol>}
         <div className="jump-bar">
-          <button type="button" className="jump-step" aria-label={t('Previous part')} disabled={now < 1} onClick={() => go(now - 1)}><Icon name="chev16" size={16} /></button>
-          <button type="button" className="jump-now" aria-expanded={open} aria-controls="jump-list" onClick={() => setOpen(!open)}><span className="num">{Math.max(now, 0) + 1}/{parts.length}</span><b>{parts[Math.max(now, 0)]}</b><Icon name="chevron-down" size={16} /></button>
-          <button type="button" className="jump-step" aria-label={t('Next part')} disabled={now >= parts.length - 1} onClick={() => go(now + 1)}><Icon name="chev16" size={16} /></button>
+          <button type="button" className="jump-step" aria-label={t('Previous part')} disabled={now < 1} onClick={() => go(now - 1)}><Icon name="chev16" /></button>
+          <button type="button" className="jump-now" aria-expanded={open} aria-controls="jump-list" onClick={() => setOpen(!open)}><span className="num">{Math.max(now, 0) + 1}/{parts.length}</span><b>{parts[Math.max(now, 0)]}</b><Icon name="chevron-down" /></button>
+          <button type="button" className="jump-step" aria-label={t('Next part')} disabled={now >= parts.length - 1} onClick={() => go(now + 1)}><Icon name="chev16" /></button>
           <i style={{ scale: `${(Math.max(now, 0) + 1) / parts.length} 1` }} />
         </div>
       </nav>

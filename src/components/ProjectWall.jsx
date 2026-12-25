@@ -26,14 +26,14 @@ export default function ProjectWall() {
         return (
           <Link className={`card kind kind-${g.id}`} to={`/projects#${g.id}`} key={g.id}>
             <span className="kind-pics" aria-hidden="true"><span className="kind-set">{g.pics.map((p, i) => <Img key={p} name={p} alt="" style={{ '--i': i }} />)}</span></span>
-            <span className="kind-text"><strong className="num"><Count>{String(g.n)}</Count></strong><span><b>{t(g.name)}</b>{g.of.join(', ')}{rest > 0 && ` ${t('and')} ${rest} ${t('more')}`}</span><Icon name="chev16" size={16} /></span>
+            <span className="kind-text"><strong className="num"><Count>{String(g.n)}</Count></strong><span><b>{t(g.name)}</b>{g.of.join(', ')}{rest > 0 && ` ${t('and')} ${rest} ${t('more')}`}</span><Icon name="chev16" /></span>
           </Link>
         )
       })}
       <Link className="card kinds-all" to="/projects">
         <span className="kinds-sum"><strong className="num">{total}</strong>{t('Product Designs')}</span>
         <span className="kinds-bar" aria-hidden="true">{groups.map((g) => <i key={g.id} style={{ flexGrow: g.n }} />)}</span>
-        <span className="kinds-go">{t('See all projects')}<Icon name="chev16" size={16} /></span>
+        <span className="kinds-go">{t('See all projects')}<Icon name="chev16" /></span>
       </Link>
     </div>
   )

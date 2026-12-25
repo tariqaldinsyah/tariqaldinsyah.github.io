@@ -93,7 +93,7 @@ function Module({ m, style }) {
 }
 function User({ u, style, as: H = 'h3' }) {
   const { t } = useSettings()
-  return <div className="eco-user" style={style}><H><Icon name={u[0]} size={20} />{t(u[1])}</H><p>{t(u[2])}</p><small>{t(u[3])}</small></div>
+  return <div className="eco-user" style={style}><H><Icon name={u[0]} />{t(u[1])}</H><p>{t(u[2])}</p><small>{t(u[3])}</small></div>
 }
 
 export function EcosystemMap() {

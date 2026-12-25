@@ -8,7 +8,7 @@ import { useSettings } from '../lib/settings'
 import { contacts, selected } from '../content/site'
 
 const about = [['/#about', 'user', 'About Me'], ['/#education', 'book', 'Education Journey'], ['/#achievement', 'certificate', 'Achievement & Certificate'], ['/#approach', 'palette', 'Design Approach']]
-const reach = { Mail: ['mail', 38], Phone: ['phone', 20], TikTok: ['tiktok', 38], Behance: ['behance', 20], LinkedIn: ['in', 18], Threads: ['threads', 38], Instagram: ['ig', 18] }
+const reach = { Mail: 'mail', Phone: 'phone', TikTok: 'tiktok', Behance: 'behance', LinkedIn: 'in', Threads: 'threads', Instagram: 'ig' }
 const out = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
 const spy = (to) => to.slice(2)
 
@@ -50,8 +50,8 @@ function Works() {
   const { t } = useSettings()
   return <ul className="side-works">{selected.map((w) => <li key={w.id}><NavLink to={`/projects/${w.id}`}><Img name={`t-${w.id}-w`} alt="" /><span><b>{w.name}</b>{t(w.short)}</span></NavLink></li>)}</ul>
 }
-const All = () => { const { t } = useSettings(); return <NavLink end to="/projects" className="side-all">{t('All 66 Projects')}<Icon name="chev16" size={16} /></NavLink> }
-const Reach = ({ names, label }) => { const { t } = useSettings(); return <ul className={label ? 'side-list' : 'side-reach'}>{contacts.filter(([n]) => !names || names.includes(n)).map(([n, href]) => <li key={n}><a href={href} aria-label={label ? undefined : t(n)} title={label ? undefined : t(n)} {...out(href)}><span className="side-ic"><Icon name={reach[n][0]} size={reach[n][1]} /></span>{label && t(n)}</a></li>)}</ul> }
+const All = () => { const { t } = useSettings(); return <NavLink end to="/projects" className="side-all">{t('All 66 Projects')}<Icon name="chev16" /></NavLink> }
+const Reach = ({ names, label }) => { const { t } = useSettings(); return <ul className={label ? 'side-list' : 'side-reach'}>{contacts.filter(([n]) => !names || names.includes(n)).map(([n, href]) => <li key={n}><a href={href} aria-label={label ? undefined : t(n)} title={label ? undefined : t(n)} {...out(href)}><span className="side-ic"><Icon name={reach[n]} /></span>{label && t(n)}</a></li>)}</ul> }
 
 /* The full menu: names, project pictures and every way to get in touch. Also used in the drawer on phones. */
 export function FullNav({ section }) {

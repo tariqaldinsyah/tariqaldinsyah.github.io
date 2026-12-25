@@ -65,7 +65,7 @@ export default function Home() {
             <li className="card" key={id}><Link to={`/projects/${id}`}>
               <span className="num"><Count>{t(n)}</Count></span>
               <strong>{t(a)}</strong>
-              <span className="impact-name">{name}<Icon name="chev16" size={16} /></span>
+              <span className="impact-name">{name}<Icon name="chev16" /></span>
             </Link></li>
           ))}
         </ul>
@@ -110,7 +110,7 @@ export default function Home() {
         <ul className="card presence">
           {c.presence.map(([icon, net, s, href]) => (
             <li key={net}><a href={href} aria-label={`${net}: ${s}`} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
-              <span className="icon-box"><Icon name={icon} size={/^(ig|in|behance)$/.test(icon) ? 20 : 40} /></span>{s}<Icon name="chev16" size={16} />
+              <span className="icon-box"><Icon name={icon} /></span>{s}<Icon name="chev16" />
             </a></li>
           ))}
         </ul>

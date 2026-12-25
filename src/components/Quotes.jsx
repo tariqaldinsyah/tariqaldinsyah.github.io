@@ -41,7 +41,7 @@ export default function Quotes() {
           <ol>{list.map((q, i) => (
             <li key={i}><button type="button" aria-pressed={i === on} onClick={() => setOn(i)}><i>{initials(q.name)}</i><span><b>{say(q.name)}</b>{say(q.role)}</span></button></li>
           ))}</ol>
-          {n > 1 && <div className="qt-go"><button type="button" aria-label={t('Previous quote')} onClick={() => go(-1)}><Icon name="chev16" size={16} /></button><span className="num">{on + 1}/{n}</span><button type="button" aria-label={t('Next quote')} onClick={() => go(1)}><Icon name="chev16" size={16} /></button></div>}
+          {n > 1 && <div className="qt-go"><button type="button" aria-label={t('Previous quote')} onClick={() => go(-1)}><Icon name="chev16" /></button><span className="num">{on + 1}/{n}</span><button type="button" aria-label={t('Next quote')} onClick={() => go(1)}><Icon name="chev16" /></button></div>}
         </div>
         <div className="qt-deck" ref={deck} onPointerDown={(e) => { drag.current = e.clientX }} onPointerUp={end} onPointerCancel={() => { drag.current = null }}>
           {list.map((q, i) => {
