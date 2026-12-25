@@ -34,7 +34,7 @@ export const id = {
   "1st place": "Juara 1",
   "at the Kisel Innovation Award 2024": "Kisel Innovation Award 2024",
   "My work starts before the screens. I interviewed 50 Telkomsel employees before redesigning MyKisel, observed 20 to 30 cooperatives and MSMEs before designing BayarAja POS, and wrote the CoopIn requirements myself as its system analyst.": "Saya selalu mulai dari orangnya, bukan dari layarnya. Sebelum mendesain ulang MyKisel, saya mewawancarai 50 karyawan Telkomsel. Sebelum mendesain BayarAja POS, saya mengamati langsung 20 sampai 30 koperasi dan UMKM. Di CoopIn, saya juga berperan sebagai system analyst dan menulis sendiri seluruh requirement-nya.",
-  "I’m finishing a Master of Management at Telkom University, expected in early 2027. My thesis studies CoopIn and how a digital ecosystem can give fair value to every party in it.": "Saat ini saya menyelesaikan S2 Manajemen di Telkom University dan menargetkan lulus awal 2027. Tesis saya membahas CoopIn, tepatnya bagaimana ekosistem digital bisa menguntungkan semua pihak secara adil.",
+  "I’m finishing a Master of Management at Telkom University, expected in early 2027. My thesis studies CoopIn and how value is distributed among the parties in a digital cooperative ecosystem.": "Saat ini saya menyelesaikan S2 Manajemen di Telkom University dan menargetkan lulus awal 2027. Tesis saya meneliti CoopIn dan bagaimana nilai terbagi di antara para pihak dalam ekosistem digital koperasi.",
   "Primary School": "SD",
   "Secondary School": "SMP",
   "High School": "SMA",
