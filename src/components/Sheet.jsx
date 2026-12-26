@@ -22,17 +22,19 @@ export function TitleBlock({ rows, className = '' }) {
 export default function Sheet({ id, title, lead, tags, facts = [], hero, last }) {
   const { t } = useSettings()
   const n = sheets.findIndex((s) => s[2] === id) + 1
-  const rows = [['Project', title, true], ['Drawn by', 'Tariq Aldinsyah', true], ...facts, ['Scale', '', true], last ?? ['Sheet', n ? (tr) => `${n} ${tr('of')} ${sheets.length}` : 'Case study', true]]
+  const rows = [['Project', title], ...facts, ['Drawn by', 'Tariq Aldinsyah'], ['Scale', ''], last ?? ['Sheet', n ? (tr) => `${n} ${tr('of')} ${sheets.length}` : 'Case study']] // 8 cells, 2 rows of 4
   return (
     <header className="case-head sheet">
       <div className="sheet-top" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((k) => <span key={k}>{k}</span>)}</div>
       <div className="sheet-left" aria-hidden="true">{['A', 'B', 'C', 'D'].map((k) => <span key={k}>{k}</span>)}</div>
       <div className="sheet-in">
-        <div className="sheet-lead">
-          <div><h1><Words>{title}</Words></h1><p>{t(lead)}</p></div>
-          {hero && <div className="case-cover" style={{ width: hero[2] }}><Img name={hero[0]} alt={t(hero[1])} loading="eager" style={{ aspectRatio: `${hero[2] - 26} / ${hero[3] - 26}` }} /></div>}
+        <div className={`sheet-lead${hero ? '' : ' sheet-plain'}`}>
+          <h1><Words>{title}</Words></h1>
+          <p>{t(lead)}</p>
+          {tags && <Tags big list={tags} />}
+          {hero && <div className="case-cover"><Img name={hero[0]} alt={t(hero[1])} loading="eager" /></div>}
         </div>
-        <div className="sheet-foot">{tags ? <Tags big list={tags} /> : <span />}<TitleBlock rows={rows} /></div>
+        <TitleBlock rows={rows} />
       </div>
     </header>
   )

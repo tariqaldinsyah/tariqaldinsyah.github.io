@@ -11,7 +11,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 const RISE = [
   '.about p', '.timeline', '.intro p', '.approach-head p', '.dt', '.kinds > *', '.bar-link',
   '.works-list li', '.chart', '.bento-box', '.presence li', '.cta',
-  '.brief-picks', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-foot .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.rows', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
+  '.bf-box', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-lead .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.cells', '.v-track', '.v-options', '.v-notes', '.v-whole', '.v-pins', '.v-story', '.v-lines', '.v-legs', '.v-call', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
 const HEADS = 'main .words'
@@ -19,7 +19,7 @@ const HEADS = 'main .words'
 // The blocks of a chapter are filled in the way a sheet is drawn: rows one by one, lines traced, parts put in place.
 function chapter(el) {
   const list = (q) => [...el.querySelectorAll(q)]
-  const rows = el.matches('.table, .ci-versus') ? list('tbody tr') : el.matches('.rows') ? list('li') : []
+  const rows = el.matches('.table, .ci-versus') ? list('tbody tr') : el.matches('.cells, .v-track, .v-notes, .v-lines, .v-legs') ? list(':scope > li') : []
   if (rows.length) play(rows, { opacity: 0, translate: '-16px 0' }, { gap: Math.min(70, 600 / rows.length), duration: 480 })
   if (el.matches('.swatches')) play(list('i'), { clipPath: 'inset(0% 100% 0% 0% round 8px)' }, { to: { clipPath: 'inset(0% 0% 0% 0% round 8px)' }, gap: 120, duration: 700, ease: EASE.soft })
   if (el.matches('.matrix')) play(list('b'), { scale: 0, opacity: 0 }, { delay: 200, gap: 110, duration: 520, ease: EASE.back })

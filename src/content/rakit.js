@@ -16,8 +16,8 @@ export const rakit = [
         [x('Build by assembling', 'Membangun dengan merakit'), x('Combine technology parts through collaboration.', 'Menyatukan bagian teknologi lewat kolaborasi.')],
         [x('Drive digitalization', 'Menggerakkan digitalisasi'), x('Practical solutions that make work easier for clients.', 'Solusi praktis yang mempermudah pekerjaan klien.')],
         [x('Secure and automated', 'Aman dan otomatis'), x('Security in every solution, automation for better performance.', 'Keamanan di setiap solusi, otomatisasi untuk kinerja yang lebih baik.')],
-      ])] },
-      { title: x('Values', 'Nilai'), text: x('6 values, shortened to BeFIRST.', '6 nilai yang disingkat BeFIRST.'), body: [table([x('Value', 'Nilai'), x('Meaning', 'Artinya')], [
+      ], { photo: ['f-hoodie', x('Hoodie with the Rakit logo', 'Hoodie dengan logo Rakit'), '50% 100%'] })] },
+      { title: x('Values', 'Nilai'), body: [table([x('Value', 'Nilai'), x('Meaning', 'Artinya')], [
         ['Beyond', x('Look far ahead, creative and digital', 'Berpandangan jauh ke depan, kreatif, dan digital')], ['Focus', x('Put full attention on the target', 'Memusatkan perhatian penuh ke target')], ['Integrity', x('Honest, responsible, follows the code of ethics', 'Jujur, bertanggung jawab, dan mengikuti kode etik')],
         ['Respect', x('Show empathy and value every party', 'Berempati dan menghargai semua pihak')], ['Synergy', x('Combine internal and external strengths', 'Menyatukan kekuatan internal dan eksternal')], ['Totality', x('Give the best with full commitment', 'Memberikan yang terbaik dengan komitmen penuh')],
       ])] },
@@ -28,7 +28,7 @@ export const rakit = [
     blocks: [
       { title: x('Competitors', 'Kompetitor'), text: x('3 companies compared when the brand was positioned.', '3 perusahaan yang jadi pembanding saat menentukan posisi merek.'), body: [table([x('Brand', 'Merek'), x('Company', 'Perusahaan')], [
         ['Mekari', 'PT Mid Solusi Nusantara'], ['Salt', 'PT Ako Media Asia'], ['Suitmedia', 'PT Kreasi Online Indonesia'], ['Rakit', 'PT Kinarya Utama Teknik'],
-      ])] },
+      ], { big: true, on: 'Rakit' })] },
       { title: x('Product map', 'Peta produk'), text: x('6 products on one ecosystem. Each one covers a different business need.', '6 produk dalam satu ekosistem. Masing-masing menjawab kebutuhan bisnis yang berbeda.'), body: [{ kind: 'hub', hub: 'Rakit Ecosystem', items: [
         ['KRU', x('HR system', 'Sistem HR online')], ['Rakit', x('Custom apps', 'Aplikasi custom')], ['ECRA', x('E-commerce', 'E-commerce')],
         ['CoopIn', x('Cooperative management', 'Manajemen koperasi')], ['Rakitix', x('Ticketing', 'Manajemen tiket')], ['Trast', x('Transport management', 'Manajemen transportasi')],

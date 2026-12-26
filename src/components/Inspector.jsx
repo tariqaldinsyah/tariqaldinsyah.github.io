@@ -6,7 +6,7 @@ import { reduced } from '../motion/scroll'
 const KINDS = [
   ['.pill, .cv-button', 'Button'], ['.tags li, .year', 'Tag'], ['.nav-item, .rail-item, .side-works a', 'Menu item'], ['h1, h2, h3, h4', 'Heading'], ['.metric dt, .num', 'Number'],
   ['p, dd, .facts dt, figcaption', 'Text'], ['.shot, .case-cover, .portrait, .versus-in, .sf-phone, .st-phone', 'Image'], ['.kop > div, .dt-stage, .eco-module, .eco-user, .flow-step', 'Block'],
-  ['.card, .pair article, .work-head, .bar-link, .facts, .presence a', 'Card'], ['.work-card, .panel', 'Panel'],
+  ['.card, .bf-box, .cells > li, .pair article, .work-head, .bar-link, .facts, .presence a', 'Card'], ['.work-card, .panel', 'Panel'],
 ]
 const ALL = KINDS.map(([s]) => s).join()
 const hex = (c) => { const m = c.match(/[\d.]+/g); return m && m[3] !== '0' ? `#${m.slice(0, 3).map((n) => Math.round(n).toString(16).padStart(2, '0')).join('')}`.toUpperCase() : null }

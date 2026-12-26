@@ -163,7 +163,7 @@ const glyphs = [
   'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5', 'M6 10a6 6 0 0112 0v5l2 3H4l2-3zM10 21h4', 'M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 11.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z', 'M4 6h16v12H4zM4 10h16M7 15h4',
 ]
 export const Icons = () => <ul className="rk-icons" aria-hidden="true">{glyphs.map((d) => <li key={d}><svg viewBox="0 0 24 24"><path d={d} /></svg></li>)}</ul>
-export const Pattern = () => <div className="rk-pattern" aria-hidden="true">{Array.from({ length: 40 }, (_, i) => <i key={i} className={`q${(i * 7 + (i >> 3) * 3) % 5}`} />)}</div>
+export const Pattern = () => <div className="rk-pattern" aria-hidden="true">{Array.from({ length: 48 }, (_, i) => <i key={i} className={`q${(i * 7 + (i >> 3) * 3) % 5}`} />)}</div>
 export function GraphicStyle({ texts }) {
   const say = useSay()
   return <div className="rk-grid rk-2"><div className="rk-tile"><b>{say(texts[0])}</b><p>{say(texts[1])}</p><Icons /></div><div className="rk-tile"><b>{say(texts[2])}</b><p>{say(texts[3])}</p><Pattern /></div></div>

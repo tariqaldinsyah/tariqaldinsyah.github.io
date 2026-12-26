@@ -1,3 +1,4 @@
+import { Story } from '../components/Visuals'
 import { useLayoutEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import { BarLink, Gallery, ImageRow, Metrics } from '../components/ui'
@@ -32,6 +33,9 @@ function Panel({ title, text, children, ...rest }) {
   return <section className="panel" {...rest}><header><h2><Words>{title}</Words></h2>{text && <p>{text}</p>}</header>{children}</section>
 }
 
+// the real screen shown beside the main features
+const screens = { 'rakit-ecosystem': 'map', 'marissa-hris': 'marissa', ifmc: 'ifmc', 'dira-helpdesk': 'dira', 'bayaraja-pos': 'pos', 'bayaraja-canvasser': 'canvasser', 'nexus-care': 'nexus', 'selynar-oms': 'selynar' }
+
 export default function CaseStudy() {
   const { id } = useParams()
   const p = Object.hasOwn(cases, id) ? cases[id] : null
@@ -46,7 +50,7 @@ export default function CaseStudy() {
   const next = p.next ?? [nextId, cases[nextId].crumb, t(cases[nextId].facts[2][1])]
   return (
     <div className="case" ref={root}><div className="wrap">
-      <Sheet id={id} title={p.title} lead={p.lead} tags={p.tags} facts={p.facts} hero={p.hero} last={p.sheet && ['Sheet', p.sheet, true]} />
+      <Sheet id={id} title={p.title} lead={p.lead} tags={p.tags} facts={p.facts} hero={p.hero} last={p.sheet && ['Sheet', p.sheet]} />
 
       <section className="panel panel-main">
         {b ? <><header><h2><Words>{t('The project in 30 seconds')}</Words></h2></header><Brief p={p} b={b} /></> : <>
@@ -96,7 +100,7 @@ export default function CaseStudy() {
       </>}
 
       {p.features && <Panel title={t('Main features')}>
-        <div className="pair pair-wrap">{p.features.map(([a, b]) => <article key={a}><h3>{t(a)}</h3><p>{t(b)}</p></article>)}</div>
+        <div className="features"><Story photo={[`f-${screens[id]}`, t('Close view of the product'), id === 'rakit-ecosystem' ? 'whole' : '0 0']} rows={p.features.map(([a, b]) => [t(a), t(b)])} /></div>
       </Panel>}
 
       {p.gallery && <Panel title={t('Screens')}>
