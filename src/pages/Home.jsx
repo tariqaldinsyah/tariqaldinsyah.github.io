@@ -24,7 +24,7 @@ export default function Home() {
         <Paper />
         <div className="wrap">
           <div className="hero-copy">
-            <h1><Words>{t('Building Scalable')}</Words> <em>{t('digital ecosystem').replace(' ', '\u00a0 ')}</em> <br /><Words>{t('and User Centered Products')}</Words></h1>
+            <h1><Words>{t('Building Scalable')}</Words> <em>{t('digital ecosystem')}</em> <br /><Words>{t('and User Centered Products')}</Words></h1>
             <p>{t('Product Designer at PT Kinarya Utama Teknik, Kisel Group, since August 2024. South Jakarta, Indonesia.')}</p>
             <div className="hero-actions">
               <Pill solid href={c.CV} target="_blank" rel="noopener" onClick={() => countEvent('cv')}>{t('Download CV')}</Pill>

@@ -25,11 +25,13 @@ export default function SelectedWork() {
   const open = (e, p, i) => openCard(e, { id: p.id, src: src(p), card: stage.current.children[i], go: () => navigate(`/projects/${p.id}`, { state: { card: true } }) })
   const step = (d) => show((on + d + selected.length) % selected.length)
   const wait = hold || !seen
+  // the shorter way round, so 6 to 1 still moves forward
+  const way = was < 0 || (on - was + selected.length) % selected.length <= selected.length / 2 ? 1 : -1
   const drag = useRef(null)
   const swipe = (e) => { const d = e.clientX - (drag.current ?? e.clientX); drag.current = null; if (Math.abs(d) > 44) { step(d < 0 ? 1 : -1); return true } }
   const swiped = useRef(false)
   return (
-    <div className={`works${auto ? ' works-auto' : ''}${wait ? ' works-hold' : ''}${was >= 0 ? ' works-moved' : ''}`} ref={box}
+    <div className={`works${auto ? ' works-auto' : ''}${wait ? ' works-hold' : ''}${was >= 0 ? ' works-moved' : ''}`} ref={box} style={{ '--way': way }}
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)} onPointerLeave={() => setHold(false)}
       onFocus={(e) => e.target.matches(':focus-visible') && setHold(true)} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false) }}>
       <ol className="works-list">{selected.map((p, i) => (

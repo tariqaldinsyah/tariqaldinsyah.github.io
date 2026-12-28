@@ -75,11 +75,11 @@ export const approach = [
 
 // name in the list, short result, sentence under the picture
 export const selected = [
-  { id: 'coopin-ecosystem', name: 'CoopIn', short: '3 cooperatives on one platform', image: 'coopin-hero',
+  { id: 'coopin-ecosystem', name: 'CoopIn', short: '3 cooperatives on one platform', image: 'coopin-cover',
     text: 'Brought 3 cooperatives and 7,000+ members onto one platform by writing the requirements and designing web and mobile.' },
-  { id: 'bayaraja', name: 'BayarAja', short: '9 to 14 digital products', image: 'bayaraja-hero',
+  { id: 'bayaraja', name: 'BayarAja', short: '9 to 14 digital products', image: 'bayaraja-cover',
     text: 'Expanded the catalog from 9 to 14 digital products by redesigning the B2B app outlets across Indonesia use to resell pulsa, PLN and more.' },
-  { id: 'mykisel-redesign', name: 'MyKisel', short: '20% more active users', image: 'mykisel-hero',
+  { id: 'mykisel-redesign', name: 'MyKisel', short: '20% more active users', image: 'mykisel-cover',
     text: 'Grew active users 20% in 3 months by interviewing 50 employees and redesigning the whole app in 2 months.' },
   { id: 'rakit-ecosystem', name: 'Rakit Ecosystem', short: '1 HR module, 4 apps', image: 'rakit-cover',
     text: 'Built reusable modules for HR, payments and cooperatives, so one HR module now runs in 4 apps. 1st place, Kisel Innovation Award 2024.' },

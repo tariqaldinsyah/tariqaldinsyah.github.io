@@ -723,4 +723,8 @@ export const id = {
   "Login with a wrong password": "Masuk dengan password salah",
   "Every state is drawn": "Semua kondisi layar digambar",
   "Not only the normal screen, also what people see when something goes wrong.": "Bukan cuma layar normal, tapi juga yang muncul saat ada yang salah.",
+  "The product uses Plus Jakarta Sans.": "Di produknya memakai Plus Jakarta Sans.",
+  "CoopIn admin dashboard and the member app": "Dashboard admin CoopIn dan aplikasi anggota",
+  "BayarAja home, all products and the pulsa screen": "Beranda BayarAja, semua produk, dan layar pulsa",
+  "MyKisel home, the list of services and E-Cafeteria": "Beranda MyKisel, daftar layanan, dan E-Cafeteria",
 }

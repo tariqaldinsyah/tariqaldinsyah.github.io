@@ -63,7 +63,7 @@ export function DesignKit() {
   return (
     <div className="ah-kit">
       <article className="card"><h3>{t('11 colors')}</h3><ul className="ah-colors">{colors.map(([hex, name]) => <li key={hex}><i style={{ background: hex }} /><b>{t(name)}</b><span>{hex}</span></li>)}</ul></article>
-      <article className="card"><h3>{t('8 text styles')}</h3><p>Plus Jakarta Sans</p><ul className="ah-type">{type.map(([s, w]) => <li key={`${s}${w}`}><span style={{ fontSize: s, fontWeight: w }}>Aa</span><small>{s}</small></li>)}</ul></article>
+      <article className="card"><h3>{t('8 text styles')}</h3><p>{t('The product uses Plus Jakarta Sans.')}</p><ul className="ah-type">{type.map(([s, w]) => <li key={`${s}${w}`}><span style={{ fontSize: s, fontWeight: w }}>Aa</span><small>{s}</small></li>)}</ul></article>
       <article className="card"><h3>{t('5 button states')}</h3><ul className="ah-states ah-buttons">{[['Default', ''], ['Hover', 'hover'], ['Focus', 'focus'], ['Loading', 'load'], ['Disabled', 'none']].map(([s, k]) => <li key={s}><i className={k}>{k === 'load' ? 'Memproses...' : 'Masuk'}</i><small>{t(s)}</small></li>)}</ul></article>
       <article className="card"><h3>{t('5 field states')}</h3><ul className="ah-states ah-fields">{[['Empty', 'ph'], ['Filled', ''], ['Focus', 'focus'], ['Error', 'error'], ['Disabled', 'none']].map(([s, k]) => <li key={s}><i className={k}>{/ph|none/.test(k) ? 'nama@email.com' : 'adimas@email.com'}</i><small>{t(s)}</small></li>)}</ul></article>
     </div>
