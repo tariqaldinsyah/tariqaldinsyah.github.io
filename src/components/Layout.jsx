@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { domAnimation, LazyMotion } from 'motion/react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -7,7 +7,7 @@ import Inspector from './Inspector'
 import Opening from './Opening'
 import { FullNav, Rail } from './SideNav'
 import { useSettings } from '../lib/settings'
-import { CV, footerText } from '../content/site'
+import { CV, footerText, selected } from '../content/site'
 import { cases } from '../content/cases'
 import { lockScroll, reduced, startLenis } from '../motion/scroll'
 import { countEvent } from '../lib/stats'
@@ -100,7 +100,7 @@ function useSide(page, bar) {
 }
 
 /* Which menu entry matches the section being read on the home page. */
-const SPIED = ['about', 'education', 'achievement', 'approach', 'work', 'contact']
+const SPIED = ['about', 'education', 'achievement', 'approach', 'skills', 'quotes', 'work', 'contact']
 function useSection(pathname) {
   const [now, setNow] = useState(null)
   useEffect(() => {
@@ -115,14 +115,43 @@ function useSection(pathname) {
   return now
 }
 
+/* The name of the project being read. Pressing it lists the selected projects, to go straight to another one. */
+function Switcher({ id }) {
+  const { t } = useSettings()
+  const [open, setOpen] = useState(false)
+  const box = useRef(null), list = useId()
+  const thumb = selected.some((w) => w.id === id)
+  useEffect(() => {
+    if (!open) return
+    const away = (e) => { if (!box.current.contains(e.target)) setOpen(false) }
+    const key = (e) => { if (e.key === 'Escape') { setOpen(false); box.current.querySelector('button').focus() } }
+    addEventListener('pointerdown', away); addEventListener('keydown', key); addEventListener('focusin', away)
+    return () => { removeEventListener('pointerdown', away); removeEventListener('keydown', key); removeEventListener('focusin', away) }
+  }, [open])
+  return (
+    <div className="hop" ref={box}>
+      <button type="button" className="hop-now" aria-expanded={open} aria-controls={list} aria-label={`${cases[id].crumb}, ${t('choose another project')}`} onClick={() => setOpen(!open)}>
+        {thumb && <Img name={`t-${id}-w`} alt="" loading="eager" />}<b>{cases[id].crumb}</b><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 6l3-3 3 3M5 10l3 3 3-3" /></svg>
+      </button>
+      <ul className="hop-list" id={list} hidden={!open}>{selected.map((w) => <li key={w.id}><Link to={`/projects/${w.id}`} aria-current={w.id === id ? 'page' : undefined} onClick={() => setOpen(false)}><Img name={`t-${w.id}-w`} alt="" />{w.name}</Link></li>)}</ul>
+    </div>
+  )
+}
+
 function Crumbs() {
   const { t } = useSettings()
   const navigate = useNavigate()
   const { pathname, state } = useLocation()
   if (pathname === '/') return <p className="crumbs"><b>{t('Home')}</b></p>
   const id = pathname.split('/').filter(Boolean)[1]
-  const here = !id && pathname.startsWith('/projects') ? t('All Projects') : cases[id]?.crumb ?? t('Page not found')
-  return <nav className="crumbs" aria-label="Breadcrumb"><Link to="/" onClick={(e) => { if (id && state?.card && cameFrom(id) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); navigate(-1) } }}>{t('Home')}</Link><span aria-hidden="true">&gt;</span>{id && cases[id] && <><Link to="/projects">{t('All Projects')}</Link><span aria-hidden="true">&gt;</span></>}<b aria-current="page">{here}</b></nav>
+  const back = (e) => { if (id && state?.card && cameFrom(id) && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); navigate(-1) } }
+  return (
+    <nav className="crumbs" aria-label="Breadcrumb">
+      <Link to="/" onClick={back}>{t('Home')}</Link><span aria-hidden="true">/</span>
+      {cases[id] ? <><Link to="/projects">{t('All Projects')}</Link><span aria-hidden="true">/</span><Switcher key={id} id={id} /></>
+        : <b aria-current="page">{t(!id && pathname.startsWith('/projects') ? 'All Projects' : 'Page not found')}</b>}
+    </nav>
+  )
 }
 
 function Footer() {
@@ -138,7 +167,7 @@ function Footer() {
               <li><Link to="/projects/mykisel-redesign">MyKisel</Link></li>
               <li><Link to="/projects/bayaraja">BayarAja</Link></li>
               <li><Link to="/projects/coopin-ecosystem">CoopIn</Link></li>
-              <li><Link to="/projects">{t('All 66 Projects')}</Link></li>
+              <li><Link to="/projects">{t('All Projects')}</Link></li>
             </ul>
           </div>
           <div>
@@ -191,6 +220,7 @@ export default function Layout() {
             </button>
             <Crumbs />
           </div>
+          <div className="topbar-part" id="topbar-part" />
           <div className="topbar-tools"><StillButton /><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
           <button type="button" className="icon-button only-small" aria-label={t('Open menu')} onClick={() => { drawer.current.showModal(); lockScroll(true) }}><Icon name="menu" /></button>
         </header>

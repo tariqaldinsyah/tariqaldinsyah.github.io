@@ -47,7 +47,7 @@ export default function Explode() {
     draw()
     const ro = new ResizeObserver(draw); ro.observe(el)
     const track = el.closest('.ex-track'), panel = track.firstElementChild
-    const tw = reduced() ? null : gsap.to(st, { t: 1.12, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: track, start: 'top 88px', end: () => `+=${track.offsetHeight - panel.offsetHeight}`, scrub: .4, invalidateOnRefresh: true } })
+    const tw = reduced() ? null : gsap.to(st, { t: 1.12, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: track, start: 'top 72px', end: () => `+=${track.offsetHeight - panel.offsetHeight}`, scrub: .4, invalidateOnRefresh: true } })
     return () => { ro.disconnect(); tw?.scrollTrigger?.kill(); tw?.kill() }
   }, [])
   return (

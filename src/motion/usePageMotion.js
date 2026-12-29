@@ -1,5 +1,5 @@
 import { useLayoutEffect } from 'react'
-import { animate, stagger, svg } from 'animejs'
+import { animate, stagger } from 'animejs'
 import { EASE, play } from './play'
 import { gsap, reduced, ScrollTrigger } from './scroll'
 import { arrive } from './trip'
@@ -9,7 +9,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
 const RISE = [
-  '.about p', '.timeline', '.intro p', '.approach-head p', '.dt', '.kinds > *', '.bar-link',
+  '.about p', '.timeline', '.intro p', '.approach-head p', '.flow-strip', '.kinds > *', '.bar-link',
   '.works-list li', '.chart', '.bento-box', '.presence li', '.cta',
   '.bf-box', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-lead .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.cells', '.v-track', '.v-options', '.v-notes', '.v-whole', '.v-pins', '.v-story', '.v-lines', '.v-legs', '.v-call', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
 ].join()
@@ -20,6 +20,8 @@ const HEADS = 'main .words'
 function chapter(el) {
   const list = (q) => [...el.querySelectorAll(q)]
   const rows = el.matches('.table, .ci-versus') ? list('tbody tr') : el.matches('.cells, .v-track, .v-notes, .v-lines, .v-legs') ? list(':scope > li') : []
+  const plan = list('.plan-row')
+  if (plan.length) play(plan, { opacity: 0, translate: '0 8px' }, { delay: 150, gap: 140, duration: 420 })
   if (rows.length) play(rows, { opacity: 0, translate: '-16px 0' }, { gap: Math.min(70, 600 / rows.length), duration: 480 })
   if (el.matches('.swatches')) play(list('i'), { clipPath: 'inset(0% 100% 0% 0% round 8px)' }, { to: { clipPath: 'inset(0% 0% 0% 0% round 8px)' }, gap: 120, duration: 700, ease: EASE.soft })
   if (el.matches('.matrix')) play(list('b'), { scale: 0, opacity: 0 }, { delay: 200, gap: 110, duration: 520, ease: EASE.back })
@@ -28,8 +30,9 @@ function chapter(el) {
   const lines = list('.rk-line :is(path, rect, circle):not(.on, .f, .f-on, .dash, .dim, .txt, .ink, .ghost, .rk-part *, .body)')
   if (el.matches('.rk-grid > *') && lines.length) {
     const fills = list('.rk-line :is(.on, .f, .f-on, .txt, .ink)')
-    const run = animate(svg.createDrawable(lines), { draw: ['0 0', '0 1'], delay: stagger(Math.min(40, 700 / lines.length)), duration: 700, ease: 'inOut(3)' })
-    run.then(() => run.revert())
+    // the browser runs this and hands the line back, so no line can stay hidden
+    lines.forEach((n) => n.setAttribute('pathLength', 1))
+    play(lines, { strokeDasharray: '1 1', strokeDashoffset: 1 }, { to: { strokeDasharray: '1 1', strokeDashoffset: 0 }, gap: Math.min(40, 700 / lines.length), duration: 700, ease: EASE.soft })
     if (fills.length) animate(fills, { opacity: [0, 1], delay: stagger(20, { start: 500 }), duration: 350, ease: 'out(2)' })
   }
   // the mark of Rakit is assembled from its five shapes

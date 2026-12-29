@@ -7,7 +7,7 @@ import { Icon, Img } from './ui'
 import { useSettings } from '../lib/settings'
 import { contacts, selected } from '../content/site'
 
-const about = [['/#about', 'user', 'About Me'], ['/#education', 'book', 'Education Journey'], ['/#achievement', 'certificate', 'Achievement & Certificate'], ['/#approach', 'palette', 'Design Approach']]
+const about = [['/#about', 'user', 'About Me'], ['/#education', 'book', 'Education Journey'], ['/#achievement', 'certificate', 'Achievement & Certificate'], ['/#approach', 'palette', 'Design Approach'], ['/#skills', 'star', 'Skills'], ['/#quotes', 'quote', 'Testimonials']]
 const reach = { Mail: 'mail', Phone: 'phone', TikTok: 'tiktok', Behance: 'behance', LinkedIn: 'in', Threads: 'threads', Instagram: 'ig' }
 const out = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
 const spy = (to) => to.slice(2)
@@ -50,22 +50,36 @@ function Works() {
   const { t } = useSettings()
   return <ul className="side-works">{selected.map((w) => <li key={w.id}><NavLink to={`/projects/${w.id}`}><Img name={`t-${w.id}-w`} alt="" /><span><b>{w.name}</b>{t(w.short)}</span></NavLink></li>)}</ul>
 }
-const All = () => { const { t } = useSettings(); return <NavLink end to="/projects" className="side-all">{t('All 66 Projects')}<Icon name="chev16" /></NavLink> }
+const All = () => { const { t } = useSettings(); return <NavLink end to="/projects" className="side-all">{t('All Projects')}<Icon name="chev16" /></NavLink> }
 const Reach = ({ names, label }) => { const { t } = useSettings(); return <ul className={label ? 'side-list' : 'side-reach'}>{contacts.filter(([n]) => !names || names.includes(n)).map(([n, href]) => <li key={n}><a href={href} aria-label={label ? undefined : t(n)} title={label ? undefined : t(n)} {...out(href)}><span className="side-ic"><Icon name={reach[n]} /></span>{label && t(n)}</a></li>)}</ul> }
 
-/* The full menu: names, project pictures and every way to get in touch. Also used in the drawer on phones. */
+const isOpen = () => { try { return localStorage.getItem('side-work') !== 'shut' } catch { return true } }
+
+/* The full menu in one list: every row starts on the same line and the projects branch off Selected Work. Also used in the drawer on phones. */
 export function FullNav({ section }) {
   const { t } = useSettings()
   const { pathname } = useLocation()
+  const [open, setOpen] = useState(isOpen)
   const ref = useRef(null)
-  const [box, over, leave] = useGlide(ref, `${section}${pathname}`)
-  const item = ([to, icon, label]) => <Link className="nav-item" key={to} to={to} aria-current={section === spy(to) ? 'location' : undefined}><Icon name={icon} />{t(label)}</Link>
+  const id = useId()
+  const [box, over, leave] = useGlide(ref, `${section}${pathname}${open}`)
+  const toggle = () => { setOpen(!open); try { localStorage.setItem('side-work', open ? 'shut' : 'open') } catch { /* storage unavailable */ } }
+  const inWork = selected.some((w) => pathname === `/projects/${w.id}`)
+  const atHome = pathname === '/' && (!section || section === 'contact')
   return (
     <nav className="side-full" aria-label="Main" ref={ref} onPointerOver={over} onPointerLeave={leave}>
       <Glide box={box} />
-      <div><p className="nav-label">{t('Profile')}</p>{about.map(item)}</div>
-      <div><p className="nav-label">{t('Selected Work')}</p><Works /><All /></div>
-      <div className="side-end"><p className="nav-label">{t('Online Presence')}</p><Reach /></div>
+      <div className="side-rows">
+        <Link className="nav-item" to="/" aria-current={atHome ? 'page' : undefined}><Icon name="home" size={20} />{t('Home')}</Link>
+        <button type="button" className="nav-item" aria-expanded={open} aria-controls={id} data-here={section === 'work' || (inWork && !open) || undefined} onClick={toggle}><Icon name="briefcase" size={20} />{t('Selected Work')}<Icon name="chevron-down" size={24} className="side-chev" /></button>
+        <ul className="side-tree" id={id} hidden={!open}>{selected.map((w) => <li key={w.id}><NavLink className="nav-item" to={`/projects/${w.id}`}><Img name={`t-${w.id}-w`} alt="" /><span>{w.name}</span></NavLink></li>)}</ul>
+        <NavLink end className="nav-item" to="/projects"><Icon name="grid" size={20} />{t('All Projects')}<span className="side-count">66</span></NavLink>
+      </div>
+      <div className="side-rows">
+        <p className="nav-label">{t('Profile')}</p>
+        {about.map(([to, icon, label]) => <Link className="nav-item" key={to} to={to} aria-current={section === spy(to) ? 'location' : undefined}><Icon name={icon} size={20} />{t(label)}</Link>)}
+      </div>
+      <div className="side-end"><Reach names={['Mail', 'Phone', 'LinkedIn', 'Threads', 'Instagram']} /></div>
     </nav>
   )
 }
@@ -116,9 +130,10 @@ export function Rail({ section }) {
   return (
     <nav className="rail" aria-label="Main" ref={ref} onPointerOver={(e) => { if (!e.target.closest('.fly')) over(e) }} onPointerLeave={leave}>
       <Glide box={box} />
-      {about.map(item)}
-      <hr />
+      <Link className="rail-item" to="/" aria-label={t('Home')} aria-current={pathname === '/' && !section ? 'page' : undefined}><Icon name="home" /><Tip>{t('Home')}</Tip></Link>
       <Fly icon="briefcase" label="Selected Work" here={section === 'work' || pathname.startsWith('/projects')}><Works /><All /></Fly>
+      <hr />
+      {about.map(item)}
       <span className="rail-gap" />
       <Fly icon="phone" label="Online Presence" here={section === 'contact'}><Reach label /></Fly>
       <Reach names={['Mail', 'LinkedIn', 'Instagram']} />

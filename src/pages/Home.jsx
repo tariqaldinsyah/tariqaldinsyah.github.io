@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { Icon, Img, Metrics, Tags } from '../components/ui'
 import SkillBoard from '../components/Radar'
 import SelectedWork from '../components/SelectedWork'
@@ -7,9 +6,8 @@ import Workflow from '../components/Workflow'
 import ProjectWall from '../components/ProjectWall'
 import Quotes from '../components/Quotes'
 import Paper from '../components/Paper'
-import { TitleBlock } from '../components/Sheet'
 import Pill from '../motion/Pill'
-import { Count, Words } from '../motion/text'
+import { Words } from '../motion/text'
 import { useSettings } from '../lib/settings'
 import { countEvent } from '../lib/stats'
 import { useMeta } from '../lib/useMeta'
@@ -31,9 +29,19 @@ export default function Home() {
               <Pill to="/projects">{t('My Work')}</Pill>
             </div>
           </div>
-          <Metrics items={c.heroMetrics} className="metrics-hero" />
+          <Metrics items={c.heroMetrics} className="metrics-hero strip" />
         </div>
       </section>
+
+      <section id="work" className="band"><div className="wrap work">
+        <h2><Words>{t('Selected Work')}</Words></h2>
+        <SelectedWork />
+      </div></section>
+
+      <section className="band"><div className="wrap">
+        <h2><Words>{t('Projects Highlight')}</Words></h2>
+        <ProjectWall />
+      </div></section>
 
       <section id="about" className="band"><div className="wrap about">
         <div className="portrait"><Img name="portrait" alt="Tariq Aldinsyah" /></div>
@@ -51,22 +59,9 @@ export default function Home() {
 
       <section id="achievement" className="band"><div className="wrap">
         <h2><Words>{t('Achievement & Certificate')}</Words></h2>
-        <ul className="awards">
+        <ul className="awards strip">
           {c.achievements.map(([org, y, a, b, d]) => (
             <li className="card" key={d}><p className="award-top"><span>{org}</span><span className="year">{y}</span></p><h3>{t(a)}</h3><p className="award-name"><b>{t(b)}</b>{d}</p></li>
-          ))}
-        </ul>
-      </div></section>
-
-      <section id="impact" className="band"><div className="wrap">
-        <header className="intro"><h2><Words>{t('The impact of my work')}</Words></h2></header>
-        <ul className="impact">
-          {c.impact.map(([n, a, name, id]) => (
-            <li className="card" key={id}><Link to={`/projects/${id}`}>
-              <span className="num"><Count>{t(n)}</Count></span>
-              <strong>{t(a)}</strong>
-              <span className="impact-name">{name}<Icon name="chev16" /></span>
-            </Link></li>
           ))}
         </ul>
       </div></section>
@@ -86,16 +81,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </div></section>
-
-      <section className="band"><div className="wrap">
-        <h2><Words>{t('Projects Highlight')}</Words></h2>
-        <ProjectWall />
-      </div></section>
-
-      <section id="work" className="band"><div className="wrap work">
-        <h2><Words>{t('Selected Work')}</Words></h2>
-        <SelectedWork />
       </div></section>
 
       <section id="skills" className="band"><div className="wrap">
@@ -119,8 +104,8 @@ export default function Home() {
       <section className="band"><div className="wrap">
         <div className="card cta">
           <h2><a href={`mailto:${c.EMAIL}`}><Words>{t('Interested in working together?')}</Words></a></h2>
+          <p>{t('Available for work')}</p>
           <div className="cta-go"><Pill solid href={`mailto:${c.EMAIL}`}>{t('Email me today')}</Pill></div>
-          <TitleBlock rows={[['Drawn by', 'Tariq Aldinsyah'], ['Year', '2026'], ['Scale', ''], ['Status', 'Available for work']]} />
         </div>
       </div></section>
     </>

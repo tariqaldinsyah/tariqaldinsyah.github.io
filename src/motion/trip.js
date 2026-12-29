@@ -11,7 +11,7 @@ let popped = false
 const rect = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height } }
 const place = (el, r) => gsap.set(el, { left: r.x, top: r.y, width: r.w, height: r.h })
 const make = (cls, parent) => { const n = document.createElement('div'); n.className = cls; parent.append(n); return n }
-const surface = () => { const p = rect(document.querySelector('.page')); return { x: p.x, y: 72, w: p.w, h: innerHeight - 72 } }
+const surface = () => { const p = rect(document.querySelector('.page')); return { x: p.x, y: 56, w: p.w, h: innerHeight - 56 } }
 const cut = (s, r, round) => `inset(${r.y - s.y}px ${s.x + s.w - r.x - r.w}px ${s.y + s.h - r.y - r.h}px ${r.x - s.x}px round ${round})`
 
 // The row of pictures, or only the first one where they are stacked.
@@ -109,7 +109,7 @@ function comeBack(root) {
   live = { layer, back2: true }
   const wait = new Promise((ok) => { live.done = ok })
   live.guard = setTimeout(() => { if (live) finish() }, 3000)
-  const visible = l.head.y > 60 && l.head.y < innerHeight
+  const visible = l.head.y > 44 && l.head.y < innerHeight
   let pic
   if (l.src) { pic = document.createElement('img'); pic.className = 'trip-pic'; pic.src = l.src; pic.alt = ''; layer.append(pic); place(pic, l.img); gsap.set(pic, { borderRadius: l.radius }) }
   requestAnimationFrame(() => {

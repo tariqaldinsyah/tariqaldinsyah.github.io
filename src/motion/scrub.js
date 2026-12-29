@@ -16,7 +16,7 @@ export function useScrub(ref, draw, steps) {
     put()
     if (still) return
     const track = el.closest('.ex-track'), panel = track.firstElementChild
-    const tw = gsap.to(st, { t: 1.1, ease: 'none', onUpdate: put, scrollTrigger: { trigger: track, start: 'top 88px', end: () => `+=${track.offsetHeight - panel.offsetHeight}`, scrub: .4, invalidateOnRefresh: true } })
+    const tw = gsap.to(st, { t: 1.1, ease: 'none', onUpdate: put, scrollTrigger: { trigger: track, start: 'top 72px', end: () => `+=${track.offsetHeight - panel.offsetHeight}`, scrub: .4, invalidateOnRefresh: true } })
     return () => { tw.scrollTrigger?.kill(); tw.kill() }
   }, [ref, draw, steps])
 }

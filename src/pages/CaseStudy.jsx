@@ -50,7 +50,7 @@ export default function CaseStudy() {
   const next = p.next ?? [nextId, cases[nextId].crumb, t(cases[nextId].facts[2][1])]
   return (
     <div className="case" ref={root}><div className="wrap">
-      <Sheet id={id} title={p.title} lead={p.lead} tags={p.tags} facts={p.facts} hero={p.hero} last={p.sheet && ['Sheet', p.sheet]} />
+      <Sheet title={p.title} lead={p.lead} tags={p.tags} facts={p.facts} hero={p.hero} />
 
       <section className="panel panel-main">
         {b ? <><header><h2><Words>{t('The project in 30 seconds')}</Words></h2></header><Brief p={p} b={b} /></> : <>

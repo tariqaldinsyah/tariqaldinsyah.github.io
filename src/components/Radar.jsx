@@ -3,7 +3,6 @@ import { useInView } from 'motion/react'
 import { axes, axisTotals, radar, skills } from '../content/site'
 import { useSettings } from '../lib/settings'
 import { gsap, reduced } from '../motion/scroll'
-import { Tags } from './ui'
 
 const R = 84, CX = 160, CY = 132
 const pt = (i, v) => { const a = (-90 + 72 * i) * Math.PI / 180; return [CX + Math.cos(a) * R * v, CY + Math.sin(a) * R * v] }
@@ -13,8 +12,8 @@ const average = axes.map((_, i) => radar.reduce((a, p) => a + share(p.used)[i], 
 const total = axisTotals.reduce((a, b) => a + b, 0)
 // label anchor, x, baseline of the first line
 const labels = [['middle', 160, 17.6], ['start', 247.89, 101.6], ['middle', 243.37, 227.6], ['middle', 82.63, 227.6], ['end', 72.11, 101.6]]
-// which axis a box of skills belongs to (Data and Tools has none), and its place in the grid
-const boxes = [['product', 0], ['research', 1], ['ui', 2], ['delivery', 3], ['tools', -1], ['domains', 4]]
+// the side of the chart each row of skills belongs to, Data and Tools has none
+const sides = [0, 1, 2, 3, -1, 4]
 
 /* One chart for the three projects. Its shape moves from one project to the next, the points are set straight on the drawing. */
 function Chart({ name, used, axis, setAxis }) {
@@ -54,8 +53,8 @@ function Chart({ name, used, axis, setAxis }) {
   )
 }
 
-/* Skills as one board: the chart in the large box, the skills around it. Pick a project and every box counts along;
-   point at a box and its side of the chart lights up. */
+/* The chart on the left, all skills in one list on the right. Pick a project and every row counts along;
+   point at a row and its side of the chart lights up. */
 export default function SkillBoard() {
   const { t } = useSettings()
   const [on, setOn] = useState(0)
@@ -74,15 +73,16 @@ export default function SkillBoard() {
           <span><svg width="24" height="14" aria-hidden="true"><path d="M0 7h2.3M5.7 7h4.6M13.7 7h4.6M21.7 7H24" className="radar-average" /></svg>{t('Average of the 3 projects')}</span>
         </p>
       </figure>
-      {skills.map(([title, list], i) => {
-        const [area, k] = boxes[i]
+      <ul className="card skills">{skills.map(([title, list], i) => {
+        const k = sides[i]
         return (
-          <article className={`card bento-box${k >= 0 && axis === k ? ' lit' : ''}`} style={{ gridArea: area }} key={title} onPointerEnter={() => setAxis(k < 0 ? null : k)} onPointerLeave={() => setAxis(null)}>
-            <header><h3>{t(title)}</h3>{k >= 0 && <span className="bento-count" role="img" aria-label={`${p.used[k]} ${t('of')} ${axisTotals[k]}`}>{Array.from({ length: axisTotals[k] }, (_, j) => <i key={j} className={j < p.used[k] ? 'on' : undefined} />)}</span>}</header>
-            <Tags big list={list} />
-          </article>
+          <li className={k >= 0 && axis === k ? 'lit' : undefined} key={title} onPointerEnter={() => setAxis(k < 0 ? null : k)} onPointerLeave={() => setAxis(null)}>
+            <h3>{t(title)}</h3>
+            <p>{list.join(', ')}</p>
+            {k >= 0 && <span className="bento-count">{p.used[k]} {t('of')} {axisTotals[k]}</span>}
+          </li>
         )
-      })}
+      })}</ul>
     </div>
   )
 }

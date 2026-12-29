@@ -17,7 +17,7 @@ const Chosen = ({ text = pair('Chosen', 'Dipilih') }) => <em className="v-tag"><
 /* a value and what is left of the line under it */
 function Value({ children }) {
   const [, main, rest] = children.match(/^(.*?)(?:(?:, |: )(.*))?$/)
-  return <span className="v-value"><b>{unit(main)}</b>{rest && <span>{unit(rest)}</span>}</span>
+  return <span className="v-value"><b className={/\d/.test(main) ? 'is-num' : undefined}>{unit(main)}</b>{rest && <span>{unit(rest)}</span>}</span>
 }
 
 /* names on the left, what they mean on the right */

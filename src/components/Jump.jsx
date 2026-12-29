@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Icon } from './ui'
 import { useSettings } from '../lib/settings'
 import { scrollToTarget } from '../motion/scroll'
 
-/* Where am I on this long page: a small bar at the bottom with the current part, the parts before and after, and the full list. */
+/* Where am I on this long page: the current part in the top bar, with the parts before and after, the full list, and a line under the bar for the progress. */
 export default function Jump({ root, id }) {
   const { t, lang } = useSettings()
   const [parts, setParts] = useState([])
@@ -24,10 +25,11 @@ export default function Jump({ root, id }) {
       list.forEach((n, j) => { if (n.getBoundingClientRect().top < line) i = j })
       setNow(i)
     }
-    const io = new IntersectionObserver(find, { rootMargin: '-40% 0px -59% 0px' })
-    list.forEach((n) => io.observe(n))
+    let frame = 0
+    const later = () => { frame ||= requestAnimationFrame(() => { frame = 0; find() }) }
+    addEventListener('scroll', later, { passive: true }); addEventListener('resize', later)
     find()
-    return () => io.disconnect()
+    return () => { cancelAnimationFrame(frame); removeEventListener('scroll', later); removeEventListener('resize', later) }
   }, [parts])
   useEffect(() => {
     if (!open) return
@@ -40,17 +42,19 @@ export default function Jump({ root, id }) {
   if (parts.length < 4) return null
   const go = (i) => { setOpen(false); const n = nodes.current[i]; scrollToTarget(n.closest('.ex-track, .chapter') ?? n) }
   const on = now >= 0
-  return (
+  const at = (Math.max(now, 0) + 1) / parts.length
+  return createPortal(
     <div className="jump" data-on={on || undefined} inert={!on}>
       <nav className="jump-box" ref={box} aria-label={t('Parts of this page')}>
-        {open && <ol className="jump-list" id="jump-list">{parts.map((p, i) => <li key={i}><button type="button" aria-current={i === now ? 'location' : undefined} onClick={() => go(i)}>{p}</button></li>)}</ol>}
         <div className="jump-bar">
           <button type="button" className="jump-step" aria-label={t('Previous part')} disabled={now < 1} onClick={() => go(now - 1)}><Icon name="chev16" /></button>
           <button type="button" className="jump-now" aria-expanded={open} aria-controls="jump-list" onClick={() => setOpen(!open)}><span className="num">{Math.max(now, 0) + 1}/{parts.length}</span><b>{parts[Math.max(now, 0)]}</b><Icon name="chevron-down" /></button>
           <button type="button" className="jump-step" aria-label={t('Next part')} disabled={now >= parts.length - 1} onClick={() => go(now + 1)}><Icon name="chev16" /></button>
-          <i style={{ scale: `${(Math.max(now, 0) + 1) / parts.length} 1` }} />
         </div>
+        {open && <ol className="jump-list" id="jump-list">{parts.map((p, i) => <li key={i}><button type="button" aria-current={i === now ? 'location' : undefined} onClick={() => go(i)}>{p}</button></li>)}</ol>}
       </nav>
-    </div>
+      <i style={{ scale: `${at} 1` }} />
+    </div>,
+    document.getElementById('topbar-part'),
   )
 }

@@ -30,7 +30,7 @@ export const heroMetrics = [
 ]
 
 export const about = [
-  'I’m a Product Designer with 28 months at Kisel Group, the business group of the Telkomsel cooperative. I have delivered 66 product designs: 38 websites, 24 mobile apps and 4 other projects. 63 of them were made at Kisel, across fintech, cooperatives, HR and field operations.',
+  'I’m a Product Designer with 28 months at Kisel Group, the business group of the Telkomsel cooperative. I design for fintech, cooperatives, HR and field operations.',
   'My work starts before the screens. I interviewed 50 Telkomsel employees before redesigning MyKisel, observed 20 to 30 cooperatives and MSMEs before designing BayarAja POS, and wrote the CoopIn requirements myself as its system analyst.',
   'Before Kisel I studied Industrial Product Design at Institut Teknologi Sepuluh Nopember, where I designed 3 physical products: an electric cargo trike, a waste collection tricycle and a ring light. They taught me to check how a product is built, not only how it looks.',
   'I’m finishing a Master of Management at Telkom University, expected in early 2027. My thesis studies CoopIn and how value is distributed among the parties in a digital cooperative ecosystem.',
@@ -50,14 +50,6 @@ export const achievements = [
   ['Huawei Indonesia', '2023', 'Certificate of Appreciation', 'New Product', 'PEDATI, Enhance Network Operation Management'],
   ['BDI Surabaya', '2023', '3rd Place', 'Kompetisi Desain Inovasi Produk Solutif', 'Tricycle Pengangkut Sampah'],
   ['BDI Surabaya', '2023', '5th Place', 'Kompetisi Desain Inovasi Produk Solutif', 'Mobile Lithium Backup Power'],
-]
-
-// number, what it counts, product, page
-export const impact = [
-  ['20%', 'more active users in an employee app', 'MyKisel', 'mykisel-redesign'],
-  ['3', 'cooperatives on one platform', 'CoopIn', 'coopin-ecosystem'],
-  ['7,000+', 'employees with one IT help desk', 'Dira', 'dira-helpdesk'],
-  ['1 month', 'to release a new cashier app', 'BayarAja POS', 'bayaraja-pos'],
 ]
 
 export const workflow = [
@@ -106,4 +98,4 @@ export const skills = [
   ['Domains', ['Fintech', 'Digital Payments', 'POS', 'Cooperatives', 'HRIS', 'E-Commerce', 'Procurement']],
 ]
 
-export const footerText = 'Product Designer in South Jakarta. 66 product designs across fintech, cooperatives, HR, field operations and industrial design, from requirement writing to design handoff.'
+export const footerText = 'Product Designer in South Jakarta. Product designs for fintech, cooperatives, HR, field operations and industrial design, from requirement writing to design handoff.'

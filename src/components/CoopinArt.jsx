@@ -13,9 +13,9 @@ function useWait() {
   return [ref, seen || reduced() ? undefined : '']
 }
 
-export const Numbers = ({ items }) => { const say = useSay(); return <ul className={`rk-grid rk-${items.length} ci-numbers`}>{items.map(([n, text, note], i) => <li className="rk-tile" key={i}><span className="num">{say(n)}</span><b>{say(text)}</b>{note && <p>{say(note)}</p>}</li>)}</ul> }
+export const Numbers = ({ items }) => { const say = useSay(); return <ul className={`rk-grid rk-${items.length} ci-numbers strip`}>{items.map(([n, text, note], i) => <li className="rk-tile" key={i}><span className="num">{say(n)}</span><b>{say(text)}</b>{note && <p>{say(note)}</p>}</li>)}</ul> }
 
-export const Tiles = ({ n, items }) => { const say = useSay(); return <ul className={`rk-grid rk-${n} ci-tiles`}>{items.map(([icon, title, text], i) => <li className="rk-tile" key={i}>{icon && <span className="icon-box"><Icon name={icon} size={24} /></span>}<div><b>{say(title)}</b><p>{say(text)}</p></div></li>)}</ul> }
+export const Tiles = ({ n, items }) => { const say = useSay(); return <ul className={`rk-grid rk-${n} ci-tiles strip`}>{items.map(([icon, title, text], i) => <li className="rk-tile" key={i}>{icon && <span className="icon-box"><Icon name={icon} size={24} /></span>}<div><b>{say(title)}</b><p>{say(text)}</p></div></li>)}</ul> }
 
 /* five people who should work together, with every link broken */
 export function Silo({ items }) {

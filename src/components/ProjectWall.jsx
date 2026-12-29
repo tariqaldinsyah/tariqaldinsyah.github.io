@@ -13,7 +13,6 @@ const groups = [
   { id: 'mobile', n: 24, name: 'Mobile Apps', of: ['MyKisel', 'BayarAja', 'CoopIn'], pics: ['p-mykisel', 'p-coopin', 'p-bayaraja'] },
   { id: 'other', n: 4, name: 'Other Projects', of: ['Rakit', 'PEDATI', 'E-Tricycle', 'Ring Light'], pics: ['k-tricycle', 'k-pedati'] },
 ]
-const total = groups.reduce((a, g) => a + g.n, 0)
 
 export default function ProjectWall() {
   const { t } = useSettings()
@@ -31,8 +30,7 @@ export default function ProjectWall() {
         )
       })}
       <Link className="card kinds-all" to="/projects">
-        <span className="kinds-sum"><strong className="num">{total}</strong>{t('Product Designs')}</span>
-        <span className="kinds-bar" aria-hidden="true">{groups.map((g) => <i key={g.id} style={{ flexGrow: g.n }} />)}</span>
+        <span className="kinds-bar" aria-hidden="true">{groups.map((g) => <span key={g.id} style={{ flexGrow: g.n }}>{g.n}<i /></span>)}</span>
         <span className="kinds-go">{t('See all projects')}<Icon name="chev16" /></span>
       </Link>
     </div>
