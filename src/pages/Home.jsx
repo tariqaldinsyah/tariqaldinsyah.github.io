@@ -67,12 +67,13 @@ export default function Home() {
       </div></section>
 
       <section id="approach" className="band"><div className="wrap">
+        <SketchToUI>
         <header className="approach-head">
           <div><h2><Words>{t('Design Approach')}</Words></h2><p>{t('Five steps I follow on every product, each with an example from a product I worked on.')}</p></div>
           <span className="art art-marks" aria-hidden="true" />
         </header>
         <Workflow />
-        <SketchToUI />
+        </SketchToUI>
         <div className="approach">
           {c.approach.map((a) => (
             <article className="card" key={a.title}>

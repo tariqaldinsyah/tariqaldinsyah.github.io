@@ -559,9 +559,9 @@ a.nav-item { padding-right: 0; }
 [data-side='new'] .versus-old, [data-side='old'] .versus-new { opacity: 0; }
 
 /* sketch to handoff */
-.st { height: 280vh; margin-bottom: 16px; }
-.st-plain { height: auto; }
-.st-card { position: sticky; top: calc(var(--bar) + 16px); display: flex; align-items: center; justify-content: center; gap: clamp(32px, 9cqi, 120px); height: min(calc(100svh - 88px), 720px); padding: 24px; border-radius: var(--R); }
+.st { margin-bottom: 16px; } .st::after { content: ''; display: block; height: 180vh; }
+.st-pin { position: sticky; top: var(--bar); display: flex; flex-direction: column; justify-content: center; height: calc(100svh - var(--bar)); padding: 16px 0; } .st-pin > * { flex: none; }
+.st-card { display: flex; align-items: center; justify-content: center; gap: clamp(32px, 9cqi, 120px); flex: 0 1 860px !important; min-height: 400px; padding: 24px; border-radius: var(--R); }
 .st-phone { position: relative; flex: none; height: 100%; aspect-ratio: 422 / 871; }
 .st-phone img, .st-phone svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .st-phone svg { overflow: visible; }
@@ -612,7 +612,7 @@ a.nav-item { padding-right: 0; }
 .spec button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 8px; background: rgb(248 251 255); color: rgb(var(--ink)); font-weight: 500; }
 
 @container page (max-width: 640px) {
-  .st { height: 240vh; }
+  .st::after { height: 140vh; }
   .st-card { flex-direction: column; gap: 16px; height: calc(100svh - 80px); padding: 16px; }
   .st-phone { flex: 1; min-height: 0; height: auto; }
   .st-side { width: 100%; }
@@ -737,7 +737,7 @@ main { background: var(--paper), rgb(var(--b)); }
 
 /* exploded view and lens */
 .ex-track::after { content: ''; display: block; height: 150vh; }
-.ex-track > .panel { position: sticky; top: calc(var(--bar) + 16px); }
+.ex-track > .panel { position: sticky; top: max(calc(var(--bar) + 16px), calc((100svh + var(--bar) - 808px) / 2)); }
 .ex { position: relative; height: clamp(440px, calc(100svh - 176px), 720px); overflow: hidden; border-radius: var(--R); }
 .ex-scene { position: absolute; inset: 0; display: grid; place-items: center; perspective: 2600px; }
 .ex-iso { position: relative; height: min(84%, 540px); aspect-ratio: 422 / 871; transform-style: preserve-3d; }
@@ -1336,7 +1336,10 @@ html { scroll-padding: calc(var(--bar) + 16px) 0 24px; }
 @container page (min-width: 641px) and (max-width: 900px) { .roles { padding: 24px; } }
 .bf a, .case a:not(.pill, .card, .work-card, .bar-link):not(li a):not(p a) { min-height: 24px; }
 .ci-tabs b, .metric dt, .rk-tile .num { overflow-wrap: anywhere; }
-.st.st-plain { height: auto; } .st-plain .st-card { position: static; }
+/* a low screen: the heading goes under the bar, the strip and the drawing stay */
+@media (max-height: 779px) { .st-pin { top: calc(var(--bar) - 152px); height: calc(100svh - var(--bar) + 152px); } }
+@container page (max-width: 1080px) { .st-pin { display: contents; } .st-card { position: sticky; top: max(calc(var(--bar) + 16px), calc((100svh + var(--bar) - 720px) / 2)); height: min(calc(100svh - 88px), 720px); } }
+.st-plain::after { display: none; } .st-plain .st-pin { position: static; height: auto; } .st-plain .st-card { position: static; height: 720px; flex: none !important; }
 
 /* ---------- one system for text, space and buttons ----------
    text   12 label, 16 body, 20 card title, 24 section, 32 page. Home on a wide screen uses 48 for the big step.

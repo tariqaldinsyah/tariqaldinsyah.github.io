@@ -17,20 +17,22 @@ const sizes = [[210, 262, '347 × 57'], [74, 393, '58'], [120, 425, '33'], [60, 
 
 const phases = [['Sketch', 'Rough boxes to settle what comes first.'], ['Wireframe', 'Structure and spacing, no color yet.'], ['UI', 'The BayarAja home that outlets see.'], ['Handoff', 'Sizes and spacing for the developers.']]
 
-export default function SketchToUI() {
+/* The heading and the strip of steps come in as children, so they stay in view together with the drawing. On narrow screens only the card stays. */
+export default function SketchToUI({ children }) {
   const { t } = useSettings()
   const ref = useRef(null)
   const [plain] = useState(reduced)
   useLayoutEffect(() => {
     if (plain) return
     const el = ref.current
-    const li = [...el.querySelectorAll('.st-phases li')]
+    const li = [...el.querySelectorAll('.st-phases li')], pin = el.firstElementChild, before = pin.lastElementChild.previousElementSibling
+    const from = () => (getComputedStyle(pin).display === 'contents' ? `top+=${before.getBoundingClientRect().bottom - el.getBoundingClientRect().top} 45%` : 'top 25%')
     const ctx = gsap.context(() => {
       const n = strokes.length
       gsap.set('.st-line', { strokeDasharray: 1, strokeDashoffset: 1 })
       gsap.set('.st-box, .st-size, .st-scan', { opacity: 0 })
       gsap.set('.st-phone img', { clipPath: 'inset(0% 0% 100% 0%)' })
-      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: 'top 45%', end: 'bottom bottom', scrub: .5 }, onUpdate() {
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: el, start: from, end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true }, onUpdate() {
         const at = this.time(), now = at < 2.6 ? 0 : at < 4.4 ? 1 : at < 6.6 ? 2 : 3
         li.forEach((l, i) => l.classList.toggle('now', i === now))
       } })
@@ -48,7 +50,8 @@ export default function SketchToUI() {
     return () => ctx.revert()
   }, [plain])
   return (
-    <div className={`st${plain ? ' st-plain' : ''}`} ref={ref}>
+    <div className={`st${plain ? ' st-plain' : ''}`} ref={ref}><div className="st-pin">
+      {children}
       <div className="card st-card">
         <div className="st-phone">
           {!plain && <svg viewBox="0 0 422 871" aria-hidden="true">
@@ -72,6 +75,6 @@ export default function SketchToUI() {
           <p className="st-note">{t('Sketch and wireframe are redrawn from the final screen.')}</p>
         </div>
       </div>
-    </div>
+    </div></div>
   )
 }
