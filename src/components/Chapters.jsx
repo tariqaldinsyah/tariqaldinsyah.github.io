@@ -5,6 +5,8 @@ import { reduced, scrollToTarget } from '../motion/scroll'
 import { Words } from '../motion/text'
 import { Approval, Chain, Loop, Numbers, Silo, Stages, Tiles, Triangles, Versus } from './CoopinArt'
 import { rakitKinds } from './RakitArt'
+import { Checks, Field, Menus, Relay } from './HouseholdArt'
+import Blueprint from './Blueprint'
 import * as V from './Visuals'
 import { Img } from './ui'
 
@@ -96,7 +98,7 @@ function Swatches({ items }) {
   return <ul className="swatches" style={{ '--n': Math.max(3, items.length) }}>{items.map(([hex, name]) => <li key={hex}><i style={{ background: hex }} /><b>{say(name)}</b><span>{hex}</span></li>)}</ul>
 }
 
-const kinds = { table: Table, list: List, notes: V.Notes, pins: V.Pins, whole: V.Whole, figs: Figs, picture: Picture, bars: Bars, journey: Journey, matrix: Matrix, swatches: Swatches, ...rakitKinds, numbers: Numbers, tiles: Tiles, silo: Silo, chain: Chain, loop: Loop, triangles: Triangles, versus: Versus, stages: Stages, approval: Approval }
+const kinds = { table: Table, list: List, notes: V.Notes, pins: V.Pins, whole: V.Whole, figs: Figs, picture: Picture, bars: Bars, journey: Journey, matrix: Matrix, swatches: Swatches, ...rakitKinds, field: Field, relay: Relay, blueprint: Blueprint, checks: Checks, menus: Menus, numbers: Numbers, tiles: Tiles, silo: Silo, chain: Chain, loop: Loop, triangles: Triangles, versus: Versus, stages: Stages, approval: Approval }
 
 export default function Chapters({ list }) {
   const { t } = useSettings()

@@ -9,7 +9,7 @@ import { cameFrom, openCard, preload } from '../motion/trip'
 
 const src = (p) => `/assets/${p.image}.webp`
 
-/* Six projects on one screen. The list moves on by itself every 5 seconds and waits while it is pointed at, focused or paused. */
+/* Seven projects on one screen. The list moves on by itself every 5 seconds and waits while it is pointed at, focused or paused. */
 export default function SelectedWork() {
   const { t, still } = useSettings()
   const navigate = useNavigate()
@@ -25,7 +25,7 @@ export default function SelectedWork() {
   const open = (e, p, i) => openCard(e, { id: p.id, src: src(p), card: stage.current.children[i], go: () => navigate(`/projects/${p.id}`, { state: { card: true } }) })
   const step = (d) => show((on + d + selected.length) % selected.length)
   const wait = hold || !seen
-  // the shorter way round, so 6 to 1 still moves forward
+  // the shorter way round, so 7 to 1 still moves forward
   const way = was < 0 || (on - was + selected.length) % selected.length <= selected.length / 2 ? 1 : -1
   const drag = useRef(null)
   const swipe = (e) => { const d = e.clientX - (drag.current ?? e.clientX); drag.current = null; if (Math.abs(d) > 44) { step(d < 0 ? 1 : -1); return true } }

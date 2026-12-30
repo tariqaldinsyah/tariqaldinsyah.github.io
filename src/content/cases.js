@@ -141,6 +141,18 @@ const more = {
     features: [['Checkout', 'Pick products, confirm and pay in a short flow.'], ['Product catalog', 'Products with photo, price and stock.'], ['Sales reports', 'Daily and monthly summaries for the owner.'], ['CoopIn connection', 'Works together with the cooperative platform.']],
     gallery: [[['more-pos', .62]]],
   },
+  'bayaraja-household': {
+    crumb: 'BayarAja Household', title: 'BayarAja Household',
+    lead: 'Designed one system for IndiHome field work, from the first sale to the return of the device. Each admin has their own website, and the field team shares one app.',
+    tags: ['Role Design', 'Workflow Design', 'UI Design', 'Product Specification'],
+    hero: ['household-hero', 'Warehouse dashboard and the dismantle work orders in BayarAja SF', 434.61, 239],
+    facts: [['Role', 'Product Designer'], ['Company', 'Kisel Group'], ['Platform', 'Admin web and mobile app'], ['Users', 'Admins and field teams']],
+    challenge: "People in the IndiHome field teams had to wait for data from another team before they could start. One customer passes from the agent who sells, to the warehouse admin who keeps the device, to the canvasser who collects a bill or takes the device back.",
+    solution: "Everyone now sees only their own work. Admins have 4 websites, one per role. Sales agents, canvassers and installers share one app, BayarAja SF, with a menu that follows the role. Two modules run in all clusters since September 2026.",
+    metrics: [['4', 'admin websites, one per role'], ['3', 'roles in one mobile app'], ['18', 'menu pages for the admins'], ['2', 'modules used in every cluster since September 2026']],
+    images: [[366, 'hh-sa', 'Sales Agent dashboard, sample data', { objectFit: 'cover', objectPosition: '0 0', width: '100%', height: '100%' }], [366, 'hh-phones', 'Three BayarAja SF screens: registration, dismantle and inbound'], [366, 'hh-wh', 'Warehouse dashboard, sample data', { objectFit: 'cover', objectPosition: '0 0', width: '100%', height: '100%' }]],
+    next: ['bayaraja-canvasser', 'BayarAja Sales Force', 'The mobile app these roles work in'],
+  },
   'bayaraja-canvasser': {
     crumb: 'BayarAja SF', title: 'BayarAja Sales Force',
     lead: 'Redesigned the field app that BayarAja canvassers use to serve outlets: approve top ups, check stock, deliver orders and log visits.',

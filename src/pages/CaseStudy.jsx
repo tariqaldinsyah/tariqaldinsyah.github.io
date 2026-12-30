@@ -18,6 +18,7 @@ import { brief } from '../content/brief'
 import { campus } from '../content/campus'
 import { coopin } from '../content/coopin'
 import { rakit } from '../content/rakit'
+import { household } from '../content/household'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
 import { Count, Words } from '../motion/text'
@@ -27,7 +28,7 @@ import RakitModule from '../components/RakitModule'
 import { closing } from '../motion/trip'
 import NotFound from './NotFound'
 
-const chapters = { ...campus, 'rakit-ecosystem': rakit, 'coopin-ecosystem': coopin }
+const chapters = { ...campus, 'rakit-ecosystem': rakit, 'coopin-ecosystem': coopin, 'bayaraja-household': household }
 
 function Panel({ title, text, children, ...rest }) {
   return <section className="panel" {...rest}><header><h2><Words>{title}</Words></h2>{text && <p>{text}</p>}</header>{children}</section>

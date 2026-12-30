@@ -11,7 +11,7 @@ import { DRAFT, clear, draft, prepare } from './draft'
 const RISE = [
   '.about p', '.timeline', '.intro p', '.approach-head p', '.flow-strip', '.kinds > *', '.bar-link',
   '.works-list li', '.chart', '.bento-box', '.presence li', '.cta',
-  '.bf-box', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-lead .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.cells', '.v-track', '.v-options', '.v-notes', '.v-whole', '.v-pins', '.v-story', '.v-lines', '.v-legs', '.v-call', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack',
+  '.bf-box', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-lead .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.cells', '.v-track', '.v-options', '.v-notes', '.v-whole', '.v-pins', '.v-story', '.v-lines', '.v-legs', '.v-call', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack', '.hh-field > li', '.hh-relay', '.bp-tools', '.hh-checks li',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
 const HEADS = 'main .words'

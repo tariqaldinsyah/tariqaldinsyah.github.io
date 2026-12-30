@@ -71,6 +71,8 @@ export const selected = [
     text: 'Brought 3 cooperatives and 7,000+ members onto one platform by writing the requirements and designing web and mobile.' },
   { id: 'bayaraja', name: 'BayarAja', short: '9 to 14 digital products', image: 'bayaraja-cover',
     text: 'Expanded the catalog from 9 to 14 digital products by redesigning the B2B app outlets across Indonesia use to resell pulsa, PLN and more.' },
+  { id: 'bayaraja-household', name: 'BayarAja Household', short: '4 admin websites, 1 app', image: 'household-hero',
+    text: 'Designed one connected system for IndiHome field work: 4 admin websites and 1 mobile app for 3 roles, from the first order to the refurbished device.' },
   { id: 'mykisel-redesign', name: 'MyKisel', short: '20% more active users', image: 'mykisel-cover',
     text: 'Grew active users 20% in 3 months by interviewing 50 employees and redesigning the whole app in 2 months.' },
   { id: 'rakit-ecosystem', name: 'Rakit Ecosystem', short: '1 HR module, 4 apps', image: 'rakit-cover',

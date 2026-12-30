@@ -25,7 +25,7 @@ export const catalog = [
     ],
     [
       ["Admin PPNI", "Admin web for PPNI"],
-      ["BayarAja Household", "Sales and warehouse admin"],
+      ["BayarAja Household", "IndiHome field work, one admin site per role", "bayaraja-household"],
       ["IsiAja", "B2C app for digital products"],
       ["FMC", "HRIS for Kinarya Utama Teknik", "ifmc"],
       ["Selaras Trip", "Travel website and branding"],

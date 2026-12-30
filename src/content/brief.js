@@ -19,6 +19,14 @@ export const brief = {
       { title: x('7 products up front', '7 produk di depan'), art: 'grid', a: x('All 14 products at once', 'Semua 14 produk langsung tampil'), b: x('7 products and one button for the rest', '7 produk dan satu tombol untuk sisanya'), why: x("Outlets serve a customer who is waiting at the counter, so they need the main products right away. The other products are one tap away, in 4 categories.", "Outlet melayani pelanggan yang menunggu di depan konter, jadi produk utama harus langsung terlihat. Produk lain tinggal sekali ketuk, dalam 4 kategori.") },
     ],
   },
+  'bayaraja-household': {
+    role: x('Product designer. I mapped the flows, designed the admin pages and dashboards in Figma, and wrote the specification for the warehouse module.', 'Product designer. Saya memetakan alurnya, mendesain halaman admin dan dashboard di Figma, dan menulis spesifikasi modul warehouse.'),
+    pick: [
+      { title: x('One app, a menu for each role', 'Satu aplikasi, menu per role'), art: 'roles', a: x('A separate app for each role', 'Aplikasi terpisah untuk tiap role'), b: x('BayarAja SF for 3 roles, with the menu set by role', 'BayarAja SF untuk 3 role, menunya mengikuti role'), why: x("Sales agents, canvassers and installers install one app and see only the menu for their own job.", "Sales Agent, Canvasser, dan Installer cukup memasang satu aplikasi, dan hanya melihat menu untuk pekerjaannya.") },
+      { title: x('One pattern for two field jobs', 'Satu pola untuk dua pekerjaan lapangan'), art: 'twin', a: x('A different flow for Billing and for Dismantle', 'Alur berbeda untuk Billing dan Dismantle'), b: x('Verify, assign and work order in both', 'Verifikasi, penugasan, dan work order di keduanya'), why: x("Admins and canvassers learn one way of working, and use it for both jobs.", "Admin dan canvasser cukup belajar satu cara kerja, lalu memakainya untuk dua pekerjaan.") },
+      { title: x('A ticket before stock leaves', 'Tiket dulu, baru barang keluar'), art: 'gate', a: x('Release a device on request', 'Perangkat keluar begitu diminta'), b: x('The installer creates a ticket, the warehouse admin approves it', 'Installer membuat tiket, admin warehouse menyetujui'), why: x("Warehouse admins always know who took which device. The serial number is set when they scan it out, so it matches the one in hand.", "Admin warehouse selalu tahu siapa yang mengambil perangkat mana. Nomor serinya ditentukan saat scan keluar, jadi cocok dengan barangnya.") },
+    ],
+  },
   'mykisel-redesign': {
     role: x('Product designer. I interviewed 50 employees, then designed 290 screens and states in 2 months.', 'Product designer. Saya mewawancarai 50 karyawan, lalu mendesain 290 layar dan state dalam 2 bulan.'),
     pick: [
