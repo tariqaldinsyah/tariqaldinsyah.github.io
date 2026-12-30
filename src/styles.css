@@ -1634,3 +1634,29 @@ input, button, select, textarea { font-family: inherit; }
 @media (max-width: 767px) { .crumbs-row { position: relative; z-index: 4; } .crumbs-row .hop { position: static; } .crumbs-row .hop-list { left: 16px; right: 16px; top: 56px; width: auto; } }
 @media (max-width: 480px) { .crumbs-row .crumbs:has(.hop) > :is(a:first-child, a:first-child + span) { display: none; } }
 @container page (max-width: 560px) { .topbar .crumbs { display: none; } }
+
+/* the hero fills exactly the screen under the bar, and only grows when its content needs more */
+.hero { min-height: calc(100svh - var(--hero-top, var(--bar))) !important; }
+@container page (min-width: 1584px) { .hero { padding-right: 72px; } }
+@container page (max-width: 640px) { .hero > .wrap { gap: 24px; } }
+@media (max-height: 700px) and (min-width: 768px) { .hero { padding-bottom: 24px; } .hero > .wrap { gap: 24px; } }
+/* phones: what is left of the screen between the browser bars decides how compact the cover is */
+@media (max-width: 767px) and (max-height: 840px) {
+  .hero { padding-top: 24px; } .hero .metrics-hero .metric { padding: 12px 16px; }
+  #main .metrics-hero .metric dd { font-size: var(--xs); line-height: 18px; } #main .metrics-hero .metric dt { margin-bottom: 4px; }
+}
+@media (max-width: 767px) and (max-height: 745px) {
+  .hero h1 { font-size: var(--lg) !important; } #main .metrics-hero .metric dt { font-size: var(--md); } .hero-copy > p { margin-top: 16px; }
+}
+@media (max-width: 767px) and (max-height: 650px) { .hero { padding-top: 16px; } .hero > .wrap { gap: 16px; } .hero .metrics-hero .metric { padding: 8px 12px; } }
+
+/* From the cover to Selected Work: the cover becomes an artboard, the next section comes up as a new sheet */
+.lift { position: relative; top: var(--bar); } .track:not([data-on]) .lift { top: 0; } .lift-frame { display: none; }
+.track[data-on] .lift { position: sticky; z-index: 0; } .track[data-on] .hero { transform-origin: 50% 50%; will-change: transform; }
+.track[data-on] > .band { position: relative; z-index: 1; margin-top: 28svh; background: var(--tile) 32px var(--at, 0) / 100px 100px, rgb(var(--b)); }
+.track[data-on] > .band::before { content: ''; position: absolute; inset: 0 0 auto; height: 1px; background: rgb(var(--t) / var(--edge)); opacity: var(--edge-on, 1); }
+.track[data-on] .lift-frame { display: block; position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: var(--show, 0); pointer-events: none; box-shadow: 0 0 0 1.5px rgb(var(--chart)); }
+.track[data-on] .lift[data-off] { visibility: hidden; }
+.lift-frame > * { position: absolute; } .lift-frame i { width: 9px; height: 9px; margin: -4.5px; border: 1.5px solid rgb(var(--chart)); background: rgb(var(--a)); } .lift-frame i:nth-of-type(1) { left: 0; top: 0; } .lift-frame i:nth-of-type(2) { right: 0; top: 0; } .lift-frame i:nth-of-type(3) { left: 0; bottom: 0; } .lift-frame i:nth-of-type(4) { right: 0; bottom: 0; }
+.lift-name { left: 0; bottom: 100%; padding-bottom: 8px; color: rgb(var(--chart)); font-size: var(--xs); line-height: 16px; font-weight: 500; } .lift-size { left: 50%; top: 100%; margin-top: 8px; translate: -50% 0; padding: 4px 8px; border-radius: 4px; background: rgb(var(--chart)); color: rgb(var(--on)); font-size: var(--xs); line-height: 16px; font-weight: 600; white-space: nowrap; }
+.lift-frame svg { left: 100%; top: 100%; margin: -3px; fill: rgb(var(--t)); stroke: rgb(var(--b)); }

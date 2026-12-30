@@ -1,6 +1,7 @@
 import { Icon, Img, Metrics, Tags } from '../components/ui'
 import SkillBoard from '../components/Radar'
 import SelectedWork from '../components/SelectedWork'
+import Handover from '../components/Handover'
 import SketchToUI from '../components/SketchToUI'
 import Workflow from '../components/Workflow'
 import ProjectWall from '../components/ProjectWall'
@@ -18,6 +19,7 @@ export default function Home() {
   useMeta()
   return (
     <>
+      <Handover>
       <section className="hero">
         <Paper />
         <div className="wrap">
@@ -32,11 +34,11 @@ export default function Home() {
           <Metrics items={c.heroMetrics} className="metrics-hero strip" />
         </div>
       </section>
-
       <section id="work" className="band"><div className="wrap work">
         <h2><Words>{t('Selected Work')}</Words></h2>
         <SelectedWork />
       </div></section>
+      </Handover>
 
       <section className="band"><div className="wrap">
         <h2><Words>{t('Projects Highlight')}</Words></h2>
