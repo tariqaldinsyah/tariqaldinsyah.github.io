@@ -145,7 +145,7 @@ export function Legs({ rows }) {
 /* labels that point at the photo itself */
 export function Pins({ name, alt, items }) {
   const say = useSay()
-  return <div className="v-pins"><Img name={name} alt={say(alt)} /><dl>{items.map(([a, b, y]) => <div key={en(a)} style={{ '--y': `${y}%` }}><i /><span><dt>{say(a)}</dt><dd>{say(b)}</dd></span></div>)}</dl></div>
+  return <div className="v-pins"><Img name={name} alt={say(alt)} /><ul>{items.map(([a, b, y]) => <li key={en(a)} style={{ '--y': `${y}%` }}><i /><span><b>{say(a)}</b><em>{say(b)}</em></span></li>)}</ul></div>
 }
 
 const parts = [

@@ -5,7 +5,7 @@ import { useSettings } from '../lib/settings'
 import { scrollToTarget } from '../motion/scroll'
 
 /* Where am I on this long page: the current part in the top bar, with the parts before and after, the full list, and a line under the bar for the progress. */
-export default function Jump({ root, id }) {
+export default function Jump({ root, id, mode }) {
   const { t, lang } = useSettings()
   const [parts, setParts] = useState([])
   const [now, setNow] = useState(-1)
@@ -13,9 +13,9 @@ export default function Jump({ root, id }) {
   const box = useRef(null)
   const nodes = useRef([])
   useEffect(() => {
-    nodes.current = [...root.current.querySelectorAll('.panel')].filter((n) => n.querySelector(':scope > header h2') && !n.querySelector('.toc'))
-    setParts(nodes.current.map((n) => n.querySelector(':scope > header h2').textContent))
-  }, [root, id, lang])
+    nodes.current = [...root.current.querySelectorAll('.panel, .story-body')].filter((n) => n.dataset.part || n.querySelector(':scope > header h2'))
+    setParts(nodes.current.map((n) => n.dataset.part || n.querySelector(':scope > header h2').textContent))
+  }, [root, id, lang, mode])
   useEffect(() => {
     const list = nodes.current
     const find = () => {

@@ -13,7 +13,7 @@ export function TitleBlock({ rows, className = '' }) {
 }
 
 /* The top of a project page: a framed sheet with zones, the project, and its title block. */
-export default function Sheet({ title, lead, tags, facts = [], hero }) {
+export default function Sheet({ name, title, lead, tags, facts = [], hero }) {
   const { t } = useSettings()
   return (
     <header className="case-head sheet">
@@ -21,7 +21,7 @@ export default function Sheet({ title, lead, tags, facts = [], hero }) {
       <div className="sheet-left" aria-hidden="true">{['A', 'B', 'C'].map((k) => <span key={k}>{k}</span>)}</div>
       <div className="sheet-in">
         <div className={`sheet-lead${hero ? '' : ' sheet-plain'}`}>
-          <h1><Words>{title}</Words></h1>
+          <div>{name && <span className="part">{name}</span>}<h1><Words>{title}</Words></h1></div>
           <p>{t(lead)}</p>
           {tags && <Tags big list={tags} />}
           {hero && <div className="case-cover"><Img name={hero[0]} alt={t(hero[1])} loading="eager" /></div>}

@@ -1,19 +1,20 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
 import { domAnimation, LazyMotion } from 'motion/react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon, Img } from './ui'
+import { CvButton, InspectButton, Switches } from './Controls'
 import Inspector from './Inspector'
 import Opening from './Opening'
 import { FullNav, Rail } from './SideNav'
 import { useSettings } from '../lib/settings'
-import { CV, footerText, selected } from '../content/site'
+import { footerText, selected } from '../content/site'
 import { cases } from '../content/cases'
-import { lockScroll, reduced, startLenis } from '../motion/scroll'
-import { countEvent } from '../lib/stats'
+import { lockScroll, reduced, resettle, scrollToTarget, startLenis } from '../motion/scroll'
 import { cameFrom } from '../motion/trip'
 import { usePageMotion } from '../motion/usePageMotion'
 import { begins } from '../motion/opening'
+import { pixelEdges } from '../motion/pixels'
+import { setTones } from '../motion/tones'
 
 function Brand({ className = '' }) {
   return (
@@ -24,53 +25,11 @@ function Brand({ className = '' }) {
   )
 }
 
-function CvLink({ className }) {
-  const { t } = useSettings()
-  return <a className={className} href={CV} target="_blank" rel="noopener" onClick={() => countEvent('cv')}><Icon name="file-text" />{t('Download CV')}</a>
-}
-
-/* A cursor on a selected frame, drawn for this button only. */
-function InspectButton({ on, set, label }) {
-  const { t } = useSettings()
-  return (
-    <button type="button" className="inspect-button" aria-pressed={on} aria-label={t('Design mode')} title={t('Design mode')} onClick={() => set(!on)}>
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 18H5M5 15V7M8 5h8M18 8v2M4 4h2v2H4zM17 4h2v2h-2zM4 17h2v2H4zM11.5 11.5l8.5 3-3.7 1.8L14.500 20z" /></svg>{label && t('Design mode')}
-    </button>
-  )
-}
-
 /* Stops everything that keeps moving by itself. */
 function StillButton() {
   const { t, still, setStill } = useSettings()
   const name = t(still ? 'Play animations' : 'Pause animations')
   return <button type="button" className="still-button" onClick={() => setStill(!still)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={still ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'} /></svg>{name}</button>
-}
-
-function Switches() {
-  const { theme, setTheme, lang, setLang, t } = useSettings()
-  // The new theme opens as a circle from the button that was pressed.
-  const pick = (k, e) => {
-    if (k === theme) return
-    if (!document.startViewTransition || reduced()) return setTheme(k)
-    const r = e.currentTarget.getBoundingClientRect(), root = document.documentElement
-    root.style.setProperty('--vx', `${r.left + r.width / 2}px`)
-    root.style.setProperty('--vy', `${r.top + r.height / 2}px`)
-    document.startViewTransition(() => { flushSync(() => setTheme(k)); root.dataset.theme = k })
-  }
-  return (
-    <div className="switches">
-      <div className="switch-themes" role="group" aria-label={t('Theme')}>
-        {[['light', 'Light'], ['dark', 'Dark'], ['blue', 'Blue']].map(([k, label]) => (
-          <button key={k} type="button" className={`swatch swatch-${k}`} aria-pressed={theme === k} aria-label={t(label)} title={t(label)} onClick={(e) => pick(k, e)} />
-        ))}
-      </div>
-      <div className="switch-lang" role="group" aria-label={t('Language')}>
-        {['en', 'id'].map((k) => (
-          <button key={k} type="button" aria-pressed={lang === k} aria-label={k === 'en' ? 'EN, English' : 'ID, Bahasa Indonesia'} onClick={() => setLang(k)}>{k.toUpperCase()}</button>
-        ))}
-      </div>
-    </div>
-  )
 }
 
 /* The menu beside the page is a slim rail that opens into the full menu. The choice is remembered. */
@@ -100,17 +59,22 @@ function useSide(page, bar) {
 }
 
 /* Which menu entry matches the section being read on the home page. */
-const SPIED = ['about', 'education', 'achievement', 'approach', 'skills', 'quotes', 'work', 'contact']
+const SPIED = ['about', 'education', 'achievement', 'off', 'approach', 'skills', 'quotes', 'work', 'contact']
 function useSection(pathname) {
   const [now, setNow] = useState(null)
   useEffect(() => {
     if (pathname !== '/') return
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) setNow(e.target.id)
-      else setNow((v) => (v === e.target.id ? null : v))
-    }), { rootMargin: '-40% 0px -59% 0px' })
-    SPIED.forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el) })
-    return () => { io.disconnect(); setNow(null) }
+    // the section on the line a little above the middle; the numbers after Selected Work still belong to it
+    let frame = 0
+    const find = () => {
+      frame = 0
+      const line = innerHeight * .41
+      const at = [...document.querySelectorAll('main .band[id]')].find((n) => { const r = n.getBoundingClientRect(); return r.top <= line && r.bottom > line })?.id
+      setNow(at === 'highlight' ? 'work' : SPIED.includes(at) ? at : null)
+    }
+    const later = () => { frame ||= requestAnimationFrame(find) }
+    later(); addEventListener('scroll', later, { passive: true }); addEventListener('resize', later)
+    return () => { cancelAnimationFrame(frame); removeEventListener('scroll', later); removeEventListener('resize', later); setNow(null) }
   }, [pathname])
   return now
 }
@@ -157,7 +121,7 @@ function Crumbs() {
 function Footer() {
   const { t } = useSettings()
   return (
-    <footer className="footer">
+    <footer className="footer" data-tone="dark">
       <div className="wrap">
         <div className="footer-about"><Brand className="brand-lg" /><p>{t(footerText)}</p><StillButton /></div>
         <div className="footer-cols">
@@ -191,6 +155,7 @@ export default function Layout() {
   const drawer = useRef(null)
   const home = loc.pathname === '/'
 
+  const { theme, still } = useSettings()
   const [sheet, setSheet] = useState(() => begins(loc.pathname, loc.hash))
   const closeSheet = useCallback(() => setSheet(false), [])
   const main = useRef(null)
@@ -202,7 +167,14 @@ export default function Layout() {
 
   useEffect(() => { drawer.current?.close() }, [loc])
   useEffect(startLenis, [])
+  // a project page became longer or shorter
+  const [length, setLength] = useState(0)
+  useEffect(() => { const again = () => { setTones(main.current); setLength((n) => n + 1); resettle() }; addEventListener('page:length', again); return () => removeEventListener('page:length', again) }, [])
+  // the colors change the height of a project page, so a link to one of its sections is followed again
+  const goal = loc.hash
+  useLayoutEffect(() => { setTones(main.current); if (goal && main.current.querySelector('.case')) { const el = document.getElementById(goal.slice(1)); if (el) scrollToTarget(el, true) } }, [loc.pathname, goal])
   usePageMotion(main, loc.pathname)
+  useEffect(() => { let off; const id = requestAnimationFrame(() => { off = pixelEdges(main.current) }); return () => { cancelAnimationFrame(id); off?.() } }, [loc.pathname, theme, still, length])
 
   return (
     <LazyMotion features={domAnimation} strict><div className="shell">
@@ -221,7 +193,7 @@ export default function Layout() {
             <Crumbs />
           </div>
           <div className="topbar-part" id="topbar-part" />
-          <div className="topbar-tools"><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
+          <div className="topbar-tools"><InspectButton on={inspect} set={setInspect} /><Switches /><CvButton /></div>
           <button type="button" className="icon-button only-small" aria-label={t('Open menu')} onClick={() => { drawer.current.showModal(); lockScroll(true) }}><Icon name="menu" /></button>
         </header>
         {!home && <div className="crumbs-row"><Crumbs /></div>}
@@ -233,10 +205,10 @@ export default function Layout() {
       <dialog className="drawer" ref={drawer} aria-label="Menu" onClose={() => lockScroll(false)} onClick={(e) => { if (e.target === drawer.current) drawer.current.close() }}>
         <div className="drawer-in">
           <div className="drawer-head"><Brand /><button type="button" className="icon-button" aria-label={t('Close menu')} onClick={() => drawer.current.close()}><Icon name="close" /></button></div>
-          <Switches />
+          <div className="drawer-set"><Switches /></div>
           <InspectButton label on={inspect} set={(v) => { setInspect(v); drawer.current.close() }} />
           <FullNav />
-          <CvLink className="cv-button" />
+          <CvButton />
         </div>
       </dialog>
     </div></LazyMotion>

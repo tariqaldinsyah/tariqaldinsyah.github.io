@@ -7,7 +7,7 @@ import { Icon, Img } from './ui'
 import { useSettings } from '../lib/settings'
 import { contacts, selected } from '../content/site'
 
-const about = [['/#about', 'user', 'About Me'], ['/#education', 'book', 'Education Journey'], ['/#achievement', 'certificate', 'Achievement & Certificate'], ['/#approach', 'palette', 'Design Approach'], ['/#skills', 'star', 'Skills'], ['/#quotes', 'quote', 'Testimonials']]
+const about = [['/#about', 'user', 'About Me'], ['/#education', 'book', 'Education Journey'], ['/#achievement', 'certificate', 'Achievement & Certificate'], ['/#approach', 'palette', 'Design Approach'], ['/#skills', 'star', 'Skills'], ['/#quotes', 'quote', 'Testimonials'], ['/#off', 'camera', 'Off Screen']]
 const reach = { Mail: 'mail', Phone: 'phone', TikTok: 'tiktok', Behance: 'behance', LinkedIn: 'in', Threads: 'threads', Instagram: 'ig' }
 const out = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
 const spy = (to) => to.slice(2)

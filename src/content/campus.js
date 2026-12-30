@@ -29,9 +29,9 @@ const postureHead = [x('Riding position', 'Posisi berkendara'), pros, cons, x('S
 export const campus = {
   'mobile-lithium-backup-power': [
     {
-      title: x('Background', 'Latar belakang'), text: x('Why cell towers need backup power, and why generators struggle in Jakarta.', 'Kenapa BTS butuh daya cadangan, dan kenapa genset sulit dipakai di Jakarta.'),
+      title: x('Background', 'Latar belakang'), text: x('Why cell towers need backup power, and why generators struggle in Jakarta.', 'Kebutuhan daya cadangan BTS dan kendala genset di Jakarta.'),
       blocks: [
-        { title: x('Backup power for cell towers in Jakarta', 'Daya cadangan BTS di Jakarta'), text: x('A cell tower must stay on during a blackout. The backup power team races against the small battery inside the tower, often in places a pickup truck cannot reach.', 'BTS harus tetap menyala saat listrik padam. Tim backup power berpacu dengan baterai kecil di dalam BTS, sering kali di lokasi yang tidak bisa dimasuki mobil bak.'),
+        { title: x('Backup power for cell towers in Jakarta', 'Daya cadangan BTS di Jakarta'), text: x('A cell tower must stay on during a blackout. The backup power team races against the small battery inside the tower, often in places a pickup truck cannot reach.', 'BTS harus tetap menyala saat listrik padam. Baterainya kecil, dan lokasinya sering tidak bisa dimasuki mobil bak.'),
           body: [table([x('Condition', 'Kondisi'), x('Data', 'Data')], [
             [x('Time before the tower battery runs out', 'Waktu sebelum baterai BTS habis'), x('about 1 hour', 'sekitar 1 jam')],
             [x('Mobile backup power units in Jakarta', 'Unit mobile backup power di Jakarta'), x('14 units', '14 unit')],
@@ -39,7 +39,7 @@ export const campus = {
             [x('Service areas in Jakarta', 'Wilayah kerja di Jakarta'), x('3: Central, Eastern and Western', '3: Central, Eastern, dan Western')],
             [x('Traffic rule that limits the pickup', 'Aturan yang membatasi mobil'), x('Odd and even plate numbers', 'Ganjil genap')],
           ], { photo: ['s-mlbp-tower', x('Cell tower among houses', 'BTS di tengah rumah warga'), '50% 30%'] })] },
-        { title: x('Generator and lithium battery', 'Genset dan baterai lithium'), text: x('The lithium battery wins on noise, weight and access. Its limits shaped the scope: city use only, with an inverter for AC equipment.', 'Baterai lithium unggul di suara, bobot, dan akses. Keterbatasannya ikut menentukan ruang lingkup: hanya untuk perkotaan, dan perlu inverter untuk perangkat AC.'),
+        { title: x('Generator and lithium battery', 'Genset dan baterai lithium'), text: x('The lithium battery wins on noise, weight and access. Its limits shaped the scope: city use only, with an inverter for AC equipment.', 'Lithium unggul di suara, bobot, dan akses. Batasannya: untuk perkotaan, dan perlu inverter untuk perangkat AC.'),
           body: [table([aspect, x('Generator on a pickup', 'Genset di mobil bak'), x('Lithium on a trike', 'Lithium di motor roda tiga')], [
             [x('Main equipment', 'Perangkat utama'), x('Generator of at least 10 kVA, 30 m power cable', 'Genset minimal 10 kVA, kabel daya 30 m'), x('Lithium battery bank, rectifier with 2 modules of 30 A', 'Satu bank baterai lithium, rectifier 2 modul 30 A')],
             [x('Upkeep', 'Perawatan'), x('Vehicle, generator and fuel', 'Kendaraan, genset, dan BBM'), x('Vehicle only', 'Kendaraan saja')],
@@ -52,7 +52,7 @@ export const campus = {
           [x('How is the battery charged?', 'Bagaimana baterainya diisi?'), x('An efficient charging system for city use.', 'Sistem pengisian daya yang efisien untuk perkotaan.')],
           [x('How is the load kept safe?', 'Bagaimana muatannya tetap aman?'), x('A structure that can carry the equipment.', 'Struktur yang kuat membawa semua peralatan.')],
         ], { flip: true, photo: ['mlbp-stage-4', x('The finished vehicle on display', 'Kendaraan yang sudah jadi saat dipamerkan')] })] },
-        { title: x('Scope and goal', 'Batasan dan tujuan'), text: x('An electric three-wheeler, for city roads and traffic, with a net load of at least 150 kg. The goal is a safe and efficient vehicle that carries lithium batteries and tools to a cell tower.', 'Kendaraan listrik roda tiga untuk jalan dan lalu lintas perkotaan, dengan muatan bersih minimal 150 kg. Tujuannya kendaraan yang aman dan efisien untuk membawa baterai lithium dan peralatan ke BTS.') },
+        { title: x('Scope and goal', 'Batasan dan tujuan'), text: x('An electric three-wheeler, for city roads and traffic, with a net load of at least 150 kg. The goal is a safe and efficient vehicle that carries lithium batteries and tools to a cell tower.', 'Kendaraan listrik roda tiga untuk perkotaan, muatan bersih minimal 150 kg, pembawa baterai lithium dan peralatan ke BTS.') },
       ],
     },
     {
@@ -70,12 +70,12 @@ export const campus = {
             ['PP No. 55/2012', x('Three-wheeled motorcycles need a parking brake, front and rear position lights, a rear reflector and turn signals.', 'Motor roda tiga wajib punya rem parkir, lampu posisi depan dan belakang, reflektor belakang, dan lampu sein.')],
             ['Permenperin No. 59/2010', x('Every vehicle type must be registered, meet the SNI standard and carry an identification number.', 'Setiap tipe kendaraan harus didaftarkan, memenuhi SNI, dan punya nomor identifikasi.')],
           ])] },
-        { title: x('Cost analysis', 'Analisa bisnis'), text: x('Estimated total cost in million rupiah. Lithium costs 28% less over 5 years and 22% less over 10 years. It breaks even in year 2, the generator in year 4.', 'Estimasi total biaya dalam juta rupiah. Biaya lithium 28% lebih rendah dalam 5 tahun dan 22% lebih rendah dalam 10 tahun. Balik modalnya di tahun ke-2, sedangkan genset di tahun ke-4.'),
+        { title: x('Cost analysis', 'Analisa bisnis'), text: x('Estimated total cost in million rupiah. Lithium costs 28% less over 5 years and 22% less over 10 years. It breaks even in year 2, the generator in year 4.', 'Dalam juta rupiah. Lithium 28% lebih murah dalam 5 tahun, 22% dalam 10 tahun. Balik modal tahun ke-2, genset tahun ke-4.'),
           body: [{ kind: 'bars', max: 1068, groups: [
             [x('5 years', '5 tahun'), [[x('Generator', 'Genset'), 651.6, x('Rp651.6 million', 'Rp651,6 juta')], ['Lithium', 468.2, x('Rp468.2 million', 'Rp468,2 juta')]]],
             [x('10 years', '10 tahun'), [[x('Generator', 'Genset'), 1068, x('Rp1,068.0 million', 'Rp1.068,0 juta')], ['Lithium', 836.5, x('Rp836.5 million', 'Rp836,5 juta')]]],
           ] }] },
-        { title: x('A technician’s journey', 'Perjalanan teknisi'), text: x('8 steps from the ticket to the way home. The lowest points are both on the road, so the vehicle became the focus.', '8 langkah dari tiket masuk sampai pulang. Dua titik terendahnya sama-sama di perjalanan, jadi kendaraannya yang saya jadikan fokus.'),
+        { title: x('A technician’s journey', 'Perjalanan teknisi'), text: x('8 steps from the ticket to the way home. The lowest points are both on the road, so the vehicle became the focus.', '8 langkah dari tiket masuk sampai pulang. Dua titik terendahnya di perjalanan, jadi fokusnya kendaraan.'),
           body: [{ kind: 'journey', values: [3, 1, 0, 2, 2, 3, 2, 0] }, table([step, point, trouble, idea], [
             [x('1. Ticket comes in', '1. Tiket masuk'), 'Smartphone', x('None', 'Tidak ada'), x('Keep the app', 'Tetap lewat aplikasi')],
             [x('2. Prepare tools and generator', '2. Siapkan alat dan genset'), x('Generator, tools, vehicle', 'Genset, alat, kendaraan'), x('Many tools to check one by one', 'Banyak alat yang harus dicek satu per satu'), x('Tidy compartments with a clear place for each tool', 'Kompartemen rapi, setiap alat punya tempat')],
@@ -86,17 +86,17 @@ export const campus = {
             [x('7. Check the voltage', '7. Cek tegangan'), x('Clamp meter', 'Tang ampere'), x('None, the procedure is clear', 'Tidak ada, prosedurnya jelas'), x('Checking', 'Pengecekan')],
             [x('8. Drive home', '8. Kembali ke homebase'), x('Pickup', 'Mobil bak'), x('Same as step 3', 'Sama seperti langkah 3'), x('A three-wheeled motorcycle', 'Motor roda tiga')],
           ])] },
-        { title: x('Route simulation', 'Simulasi rute'), text: x('Two routes, estimated without traffic. The motorcycle is always shorter. On the longest route it still takes 8 minutes more than the car.', 'Dua rute, estimasi tanpa macet. Rute motor selalu lebih pendek. Tapi di rute terjauh, motor tetap 8 menit lebih lama dari mobil.'),
+        { title: x('Route simulation', 'Simulasi rute'), text: x('Two routes, estimated without traffic. The motorcycle is always shorter. On the longest route it still takes 8 minutes more than the car.', 'Estimasi tanpa macet. Rute motor lebih pendek, tapi di rute terjauh 8 menit lebih lama.'),
           body: [{ kind: 'bars', max: 43.1, groups: [
             [x('Hardest access, Pal Meriam', 'Akses tersulit, Pal Meriam'), [[x('Car', 'Mobil'), 14.8, x('14.8 km, 33 minutes', '14,8 km, 33 menit')], [x('Motorcycle', 'Motor'), 11.8, x('11.8 km, 26 minutes', '11,8 km, 26 menit')]]],
             [x('Longest, Mengkudu', 'Terjauh, Mengkudu'), [[x('Car', 'Mobil'), 43.1, x('43.1 km, 54 minutes', '43,1 km, 54 menit')], [x('Motorcycle', 'Motor'), 30.9, x('30.9 km, 62 minutes', '30,9 km, 62 menit')]]],
           ] }] },
-        { title: x('Terrain', 'Analisa medan'), text: x('Field survey around the tower in Pal Meriam, East Jakarta. The road is only 2.5 to 3 m wide and a car cannot get in.', 'Survei lapangan di sekitar BTS Pal Meriam, Jakarta Timur. Lebar jalannya hanya 2,5 sampai 3 m dan mobil tidak bisa masuk.'),
+        { title: x('Terrain', 'Analisa medan'), text: x('Field survey around the tower in Pal Meriam, East Jakarta. The road is only 2.5 to 3 m wide and a car cannot get in.', 'BTS Pal Meriam, Jakarta Timur. Lebar jalan 2,5 sampai 3 m, mobil tidak bisa masuk.'),
           body: [figs(4, [
             ['s-mlbp-tower', x('Tower among houses', 'BTS di tengah rumah warga')], ['s-mlbp-alley', x('Narrow road', 'Jalan sempit')],
             ['s-mlbp-bend', x('Tight bends', 'Jalan berkelok')], ['s-mlbp-roof', x('Covered alley with carts', 'Gang beratap, ada gerobak warga')],
           ])] },
-        { title: x('What the technician carries', 'Barang bawaan'), text: x('Weight and storage needs decide the size of the box and its shelves. The bar counts one battery.', 'Berat dan kebutuhan penyimpanan menentukan ukuran boks dan raknya. Di bar ini baterainya dihitung satu.'),
+        { title: x('What the technician carries', 'Barang bawaan'), text: x('Weight and storage needs decide the size of the box and its shelves. The bar counts one battery.', 'Dasar ukuran boks dan rak. Di bar ini baterai dihitung satu.'),
           body: [table([x('Item', 'Barang'), x('Weight', 'Berat'), x('Storage', 'Penyimpanan')], [
             [x('Lithium battery, 48 V 100 Ah', 'Baterai lithium, 48 V 100 Ah'), x('41.8 kg each', '41,8 kg per unit'), x('Own compartment, special handling', 'Kompartemen sendiri, perlu penanganan khusus')],
             [x('Power cable, 20 m', 'Kabel daya, 20 m'), '26 kg', x('Own compartment, special handling', 'Kompartemen sendiri, perlu penanganan khusus')],
@@ -105,10 +105,10 @@ export const campus = {
             [x('Helmet and raincoat', 'Helm dan jas hujan'), x('2.85 kg', '2,85 kg'), x('Own compartment', 'Kompartemen sendiri')],
             [x('Phone, charger, wallet', 'Ponsel, charger, dompet'), x('0.4 kg', '0,4 kg'), x('Carried by the technician', 'Dibawa sendiri')],
           ])] },
-        { title: x('Interviews and persona', 'Wawancara dan persona'), text: x('In-depth interviews with 5 backup power technicians, aged 23 to 50. The persona is a 27-year-old technician with 5 years of experience: practical, good with electrical and mechanical work, and mostly in the field.', 'Wawancara mendalam dengan 5 teknisi backup power, usia 23 sampai 50 tahun. Personanya teknisi berusia 27 tahun dengan pengalaman 5 tahun: praktis, paham kelistrikan dan mesin, dan lebih banyak di lapangan.'),
+        { title: x('Interviews and persona', 'Wawancara dan persona'), text: x('In-depth interviews with 5 backup power technicians, aged 23 to 50. The persona is a 27-year-old technician with 5 years of experience: practical, good with electrical and mechanical work, and mostly in the field.', '5 teknisi, usia 23 sampai 50 tahun. Persona: 27 tahun, pengalaman 5 tahun, paham kelistrikan dan mesin.'),
           body: [table([x('Technician', 'Teknisi'), x('What they said', 'Yang disampaikan')], [
-            [x('39, 12 years of experience', '39 tahun, pengalaman 12 tahun'), x('Parking is the main problem. When the truck cannot get close, the cable has to be extended. Residents often complain about the generator noise.', 'Kendala utamanya parkir. Kalau mobil tidak bisa mendekat, kabel harus disambung. Warga juga sering mengeluhkan suara genset.')],
-            [x('23, 4 years of experience', '23 tahun, pengalaman 4 tahun'), x('Operating the equipment is easy because of the training. A backup takes 1 hour at least, and up to 4 hours for a substation failure.', 'Mengoperasikannya tidak sulit karena ada pelatihan. Backup paling sebentar 1 jam, dan bisa 4 jam kalau gangguannya di gardu.')],
+            [x('39, 12 years of experience', '39 tahun, pengalaman 12 tahun'), x('Parking is the main problem. When the truck cannot get close, the cable has to be extended. Residents often complain about the generator noise.', 'Kendala utamanya parkir, sambungan kabel, dan keluhan warga soal suara genset.')],
+            [x('23, 4 years of experience', '23 tahun, pengalaman 4 tahun'), x('Operating the equipment is easy because of the training. A backup takes 1 hour at least, and up to 4 hours for a substation failure.', 'Ada pelatihan, jadi mudah dioperasikan. Backup minimal 1 jam, sampai 4 jam kalau gangguan di gardu.')],
           ])] },
         { title: x('Affinity diagram', 'Affinity diagram'), text: x('The findings fall into 5 groups.', 'Temuannya terbagi menjadi 5 kelompok.'),
           body: [{ kind: 'notes', groups: [
@@ -134,7 +134,7 @@ export const campus = {
       title: x('Analysis', 'Analisis'), text: x('Each part was compared before it was chosen.', 'Setiap komponen dibandingkan dulu sebelum dipilih.'),
       blocks: [
         { title: x('Benchmark', 'Benchmark'), body: [table(benchHead, Object.values(bench))] },
-        { title: x('Product positioning', 'Positioning produk'), text: x('The target is the empty spot: high capacity at a low price.', 'Targetnya posisi yang masih kosong: kapasitas besar dengan harga rendah.'),
+        { title: x('Product positioning', 'Positioning produk'), text: x('The target is the empty spot: high capacity at a low price.', 'Target: kapasitas besar, harga rendah.'),
           body: [{ kind: 'matrix', points: [['TRIPL', 50, 10], ['Carver', 88, 24], ['CargoBee', 30, 30], ['Gyro e:', 13, 68], ['Selis', 64, 78], ['Uwinfly', 74, 92], ['PEDATI', 88, 70, true]] }] },
         { title: x('Chassis', 'Chassis'), text: x('The regular trike was chosen: cheap, easy to build and with the largest cargo space.', 'Yang dipilih regular trike: murah, mudah diproduksi, dan ruang kargonya paling lega.'),
           body: [table([aspect, x('Reverse trike, 2 wheels in front', 'Reverse trike, 2 roda di depan'), x('Regular trike, 2 wheels in the back', 'Regular trike, 2 roda di belakang'), x('Honda Gyro chassis', 'Chassis Honda Gyro')], [
@@ -152,7 +152,7 @@ export const campus = {
             ['PMDC', x('High torque at low speed', 'Torsi tinggi di kecepatan rendah'), x('Vibrates at low speed', 'Bergetar di kecepatan rendah')],
             ['PMSM', x('More efficient than BLDC, reliable', 'Lebih efisien dari BLDC, andal'), x('Expensive, complex control system', 'Mahal, sistem kontrolnya rumit')],
           ])] },
-        { title: x('Drive battery', 'Baterai penggerak'), text: x('Calculated for 80 km on one charge with a load of 300 kg. This battery moves the trike. The backup battery for the tower is separate.', 'Dihitung untuk 80 km sekali isi dengan beban 300 kg. Baterai ini untuk menggerakkan kendaraan, terpisah dari baterai backup untuk BTS.'),
+        { title: x('Drive battery', 'Baterai penggerak'), text: x('Calculated for 80 km on one charge with a load of 300 kg. This battery moves the trike. The backup battery for the tower is separate.', '80 km sekali isi dengan beban 300 kg. Terpisah dari baterai backup BTS.'),
           body: [table([x('Input', 'Data hitung'), x('Value', 'Nilai')], [
             [x('Motor', 'Motor'), x('48 V, 800 W, peak 1,500 W', '48 V, 800 W, puncak 1.500 W')], [x('Speed under load', 'Kecepatan dengan beban'), x('35 km/h', '35 km/jam')],
             [x('Capacity needed', 'Kapasitas yang dibutuhkan'), x('60.3 Ah', '60,3 Ah')], [x('Battery used', 'Baterai yang dipakai'), 'LiFePO4, 48 V 60 Ah'],
@@ -172,7 +172,7 @@ export const campus = {
     {
       title: x('Concept and sketches', 'Konsep dan sketsa'), text: x('Robust, minimalist, modern.', 'Kokoh, minimalis, modern.'),
       blocks: [
-        { side: true, title: x('Name, logo and color', 'Nama, logo, dan warna'), text: x('A pedati is a traditional cart pulled by a horse or an ox. The name carries the old idea of moving goods into an electric vehicle.', 'Pedati adalah gerobak tradisional yang ditarik kuda atau sapi. Namanya membawa ide lama tentang mengangkut barang ke kendaraan listrik.'),
+        { side: true, title: x('Name, logo and color', 'Nama, logo, dan warna'), text: x('A pedati is a traditional cart pulled by a horse or an ox. The name carries the old idea of moving goods into an electric vehicle.', 'Pedati adalah gerobak tradisional yang ditarik kuda atau sapi.'),
           body: [{ kind: 'swatches', items: [['#D01C1F', 'Fiery Red'], ['#A6A9AA', 'Silver'], ['#2D2926', x('Black', 'Hitam')]] }, picture('s-mlbp-logo', x('PEDATI logo in three color versions', 'Logo PEDATI dalam tiga versi warna'))] },
         { title: x('Idea sketches', 'Sketsa ide'), text: x('46 pages of thumbnails and details, from the overall shape down to the headlight.', '46 halaman thumbnail dan detail, dari bentuk keseluruhan sampai lampu depan.'),
           body: [picture('g-mlbp-2', x('Sheet of trike idea sketches', 'Lembar sketsa ide kendaraan')), figs(3, [
@@ -200,7 +200,7 @@ export const campus = {
         ], { photo: ['mlbp-open', x('PEDATI with its doors open', 'PEDATI dengan pintu terbuka')] })] },
         { title: x('Exploded view', 'Gambar urai'), body: [figs(2, [['mlbp-exploded', x('Box, battery rack, body and chassis', 'Boks, rak baterai, bodi, dan chassis')], ['mlbp-open', x('Doors for the battery and the tools', 'Pintu untuk baterai dan peralatan')]])] },
         { title: x('Finished unit', 'Unit jadi'), body: [figs(2, [['g-mlbp-4', x('Storage for cables and helmets', 'Penyimpanan kabel dan helm')], ['g-mlbp-5', x('Drive battery and controller under the seat', 'Baterai penggerak dan controller di bawah jok')]])] },
-        { title: x('Conclusion', 'Kesimpulan'), text: x('The trike carries a 48 V, 300 Ah lithium battery that powers a cell tower for 3 to 4 hours, as an alternative to the generator. For the next version I suggested route optimization, a battery swap system and battery health monitoring.', 'Kendaraan ini membawa baterai lithium 48 V, 300 Ah yang memasok listrik BTS selama 3 sampai 4 jam, sebagai pengganti genset. Untuk versi berikutnya, saya menyarankan optimasi rute, sistem tukar baterai, dan pemantauan kesehatan baterai.') },
+        { title: x('Conclusion', 'Kesimpulan'), text: x('The trike carries a 48 V, 300 Ah lithium battery that powers a cell tower for 3 to 4 hours, as an alternative to the generator. For the next version I suggested route optimization, a battery swap system and battery health monitoring.', 'Baterai lithium 48 V, 300 Ah memasok BTS 3 sampai 4 jam. Saran berikutnya: optimasi rute, tukar baterai, dan pemantauan baterai.') },
       ],
     },
   ],
@@ -209,7 +209,7 @@ export const campus = {
     {
       title: x('Background', 'Latar belakang'), text: x('Waste collection in Surabaya still depends on handcarts.', 'Pengangkutan sampah di Surabaya masih bergantung pada gerobak dorong.'),
       blocks: [
-        { title: x('Waste in Surabaya', 'Sampah di Surabaya'), text: x('Collectors carry a big responsibility with poor equipment. In the interviews they said their bodies often ache after work.', 'Tanggung jawab petugas besar, tapi sarananya kurang layak. Saat diwawancarai, mereka bilang sering pegal setelah bertugas.'),
+        { title: x('Waste in Surabaya', 'Sampah di Surabaya'), text: x('Collectors carry a big responsibility with poor equipment. In the interviews they said their bodies often ache after work.', 'Sarananya kurang layak. Petugas sering pegal setelah bertugas.'),
           body: [table([x('Condition', 'Kondisi'), x('Data', 'Data')], [
             [x('Population, 2020', 'Penduduk, 2020'), x('2.87 million', '2,87 juta')], [x('Waste per year', 'Sampah per tahun'), x('811,255 tons', '811.255 ton')],
             [x('Not managed well', 'Belum terkelola dengan baik'), x('28,579 tons', '28.579 ton')], [x('Handcarts in use, October 2023', 'Gerobak yang dipakai, Oktober 2023'), x('about 2,500, or 1 to 3 per neighborhood', 'sekitar 2.500, atau 1 sampai 3 per RW')],
@@ -223,7 +223,7 @@ export const campus = {
           [x('How much should it carry?', 'Berapa muatannya?'), x('An e-bike that can take the daily waste.', 'E-bike yang sanggup membawa sampah harian.')], [x('How does it pass narrow streets?', 'Bagaimana melewati jalan sempit?'), x('An effective shape for small neighborhood roads.', 'Bentuk yang efektif untuk jalan lingkungan.')],
           [x('What must be considered?', 'Apa saja yang harus dipertimbangkan?'), x('Terrain, load, regulations and cost.', 'Medan, beban, regulasi, dan biaya.')], [x('What is decent for the collector?', 'Seperti apa yang layak untuk petugas?'), x('Comfortable and safe to ride every day.', 'Nyaman dan aman dipakai setiap hari.')],
         ], { photo: ['s-trike-street', x('Cart on a neighborhood street', 'Gerobak di jalan lingkungan')] })] },
-        { title: x('Scope and goal', 'Batasan dan tujuan'), text: x('A load of 100 to 200 kg, streets at least 1.5 m wide, an economical budget and a rider of average height. The goal is to make the work lighter with pedal assist, and the collection more efficient and humane.', 'Muatan 100 sampai 200 kg, jalan dengan lebar minimal 1,5 m, biaya ekonomis, dan pengendara dengan tinggi rata-rata. Tujuannya meringankan kerja petugas dengan pedal assist, serta membuat pengangkutan lebih efisien dan manusiawi.') },
+        { title: x('Scope and goal', 'Batasan dan tujuan'), text: x('A load of 100 to 200 kg, streets at least 1.5 m wide, an economical budget and a rider of average height. The goal is to make the work lighter with pedal assist, and the collection more efficient and humane.', 'Muatan 100 sampai 200 kg, jalan minimal 1,5 m, biaya ekonomis, tinggi pengendara rata-rata. Dibantu pedal assist.') },
       ],
     },
     {
@@ -233,7 +233,7 @@ export const campus = {
           [x('Primary data', 'Data primer'), x('Interviews and field observation, sorted into an affinity diagram.', 'Wawancara dan observasi lapangan, dikelompokkan dalam affinity diagram.')], [x('Secondary data', 'Data sekunder'), x('Existing products and literature.', 'Produk yang sudah ada dan literatur.')],
           [x('Requirements', 'Kebutuhan desain'), x('Design requirements and objectives.', 'Design requirements and objectives.')], [x('Ideation and digital prototype', 'Ideasi dan prototipe digital'), x('Form study and 3D model.', 'Eksplorasi bentuk dan model 3D.')],
         ], 'track')] },
-        { title: x('Regulations', 'Studi regulasi'), text: x('Four national regulations on waste management shape the technical and operational requirements.', 'Empat peraturan nasional tentang pengelolaan sampah menentukan syarat teknis dan operasionalnya.'),
+        { title: x('Regulations', 'Studi regulasi'), text: x('Four national regulations on waste management shape the technical and operational requirements.', 'Empat peraturan nasional tentang pengelolaan sampah.'),
           body: [table([x('Requirement', 'Syarat'), x('What it means for the design', 'Pengaruhnya ke desain')], [
             [x('Technical', 'Teknis'), x('Strong and durable material, a watertight box that is easy to clean, wheels that make hauling easier.', 'Bahan kuat dan tahan lama, bak kedap air dan mudah dibersihkan, roda yang memudahkan pengangkutan.')],
             [x('Operational', 'Operasional'), x('Used by a trained collector and cleaned regularly.', 'Dioperasikan petugas terlatih dan dibersihkan rutin.')],
@@ -243,7 +243,7 @@ export const campus = {
             [x('Neighborhood hall', 'Balai RT'), x('Start, where the cart is parked.', 'Titik awal, tempat parkir gerobak.')], [x('4 streets', '4 jalan'), x('Marina Emas Barat III to VI, door to door.', 'Marina Emas Barat III sampai VI, dari pintu ke pintu.')],
             [x('Waste station', 'TPS Keputih'), x('1.2 km from the neighborhood hall.', '1,2 km dari balai RT.')], [x('Back to the hall', 'Kembali ke balai RT'), x('4.2 km in total.', 'Total 4,2 km.')],
           ], 'track')] },
-        { title: x('A collector’s journey', 'Perjalanan petugas'), text: x('5 steps. The hardest one is loading, because the cart is high and the waste has to be lifted.', '5 langkah. Yang paling berat saat memuat sampah, karena gerobaknya tinggi dan sampah harus digendong.'),
+        { title: x('A collector’s journey', 'Perjalanan petugas'), text: x('5 steps. The hardest one is loading, because the cart is high and the waste has to be lifted.', '5 langkah. Paling berat saat memuat sampah, karena gerobaknya tinggi.'),
           body: [{ kind: 'journey', levels: 3, values: [2, 0, 2, 3, 2].map((v) => (v === 2 ? 1.5 : v)) }, table([step, trouble, idea], [
             [x('1. Walk to the cart', '1. Menuju parkir gerobak'), x('Has to walk to the parking spot', 'Harus jalan kaki ke tempat parkir'), x('Park the vehicle near home', 'Kendaraan diparkir dekat rumah')],
             [x('2. Collect the waste', '2. Mengumpulkan sampah'), x('The cart is high, so waste is lifted by hand', 'Gerobak tinggi, sampah harus digendong'), x('A box with a sloped, low front', 'Bak miring dengan bagian depan rendah')],
@@ -252,13 +252,13 @@ export const campus = {
             [x('5. Go home', '5. Pulang'), x('Body aches from lifting and walking', 'Badan pegal setelah mengangkat dan berjalan'), x('Ride home with the assist', 'Pulang naik sepeda dengan bantuan motor')],
           ])] },
         { title: x('Terrain', 'Analisa medan'), text: x('Narrow streets, many speed bumps and uneven surfaces.', 'Jalan sempit, banyak polisi tidur, dan permukaan tidak rata.'), body: [figs(3, [['s-trike-road', x('Uneven paving', 'Paving tidak rata')], ['s-trike-street', x('Cart on a neighborhood street', 'Gerobak di jalan lingkungan')], ['s-trike-bin', x('Bin in front of a house', 'Tempat sampah di depan rumah')]])] },
-        { title: x('Weight of the waste', 'Analisa berat sampah'), text: x('1.5 kg per home per day, times 125 homes, is 187.5 kg a day. This sets the target load of 200 kg.', '1,5 kg per rumah per hari, dikali 125 rumah, jadi 187,5 kg per hari. Dari sini target muatannya 200 kg.'),
+        { title: x('Weight of the waste', 'Analisa berat sampah'), text: x('1.5 kg per home per day, times 125 homes, is 187.5 kg a day. This sets the target load of 200 kg.', '1,5 kg × 125 rumah = 187,5 kg per hari. Target muatan 200 kg.'),
           body: [{ kind: 'whole', items: [{ name: x('Organic', 'Organik'), size: 60, label: '60%' }, { name: x('Inorganic', 'Anorganik'), size: 30, label: '30%' }, { name: x('Hazardous (B3)', 'Limbah B3'), size: 10, label: '10%' }] }] },
         { title: x('What the collector carries', 'Barang bawaan petugas'), text: x('2.2 kg in total. Water is the heaviest item.', 'Totalnya 2,2 kg. Air minum yang paling berat.'), body: [table([x('Item', 'Barang'), x('Weight', 'Berat'), x('Storage', 'Penyimpanan')], [
           [x('Water, 600 ml', 'Air minum, 600 ml'), '1 kg', x('Own compartment', 'Kompartemen sendiri')], [x('Broom', 'Sapu'), '300 g', x('Own compartment', 'Kompartemen sendiri')], [x('Vest', 'Rompi'), '220 g', x('Own compartment', 'Kompartemen sendiri')],
           [x('Gloves, cap and mask', 'Sarung tangan, topi, dan masker'), '280 g', x('Own compartment', 'Kompartemen sendiri')], [x('Phone, charger, wallet', 'Ponsel, charger, dompet'), '400 g', x('Carried by the collector', 'Dibawa sendiri')],
         ])] },
-        { title: x('Persona and affinity diagram', 'Persona dan affinity diagram'), text: x('The persona is a 50-year-old collector with 20 years of experience: sociable, not used to technology. The vehicle must be easy to understand.', 'Personanya petugas berusia 50 tahun dengan pengalaman 20 tahun: mudah bergaul, tidak terbiasa dengan teknologi. Jadi kendaraannya harus mudah dipahami.'),
+        { title: x('Persona and affinity diagram', 'Persona dan affinity diagram'), text: x('The persona is a 50-year-old collector with 20 years of experience: sociable, not used to technology. The vehicle must be easy to understand.', 'Persona: 50 tahun, pengalaman 20 tahun, tidak terbiasa dengan teknologi. Kendaraannya harus mudah dipakai.'),
           body: [{ kind: 'notes', groups: [
             [x('Comfort', 'Kenyamanan'), [x('Easy to use', 'Mudah dipakai'), x('Comfortable seat', 'Dudukan nyaman'), x('Quiet', 'Minim suara')]],
             [x('Safety', 'Keamanan'), [x('Brakes', 'Rem'), x('Frame for heavy loads', 'Rangka untuk beban berat')]],
@@ -308,7 +308,7 @@ export const campus = {
           [x('Length and width', 'Panjang dan lebar'), x('2,000 × 850 mm', '2.000 × 850 mm')], [x('Cargo box', 'Bak'), x('730 × 580 × 450 mm, length on top', '730 × 580 × 450 mm, panjang bagian atas')], [x('Target load', 'Target muatan'), '200 kg'],
           [x('Motor', 'Motor'), x('Hub, 36 V 350 W', 'Hub, 36 V 350 W')], [x('Battery', 'Baterai'), 'Lithium ion, 36 V 10 Ah'], [x('Range needed', 'Jarak tempuh yang dibutuhkan'), x('5 to 20 km', '5 sampai 20 km')],
         ], { flip: true, photo: ['trike-tilt', x('Box tipped forward to unload', 'Bak dimiringkan untuk menurunkan sampah')] })] },
-        { title: x('Conclusion', 'Kesimpulan'), text: x('One route in Keputih produces 187.5 kg of waste a day over 4.2 km. The concept covers that load in one trip, with less lifting and no pushing. This project covers the concept and the 3D model.', 'Satu rute di Keputih menghasilkan 187,5 kg sampah per hari dengan jarak 4,2 km. Konsep ini dirancang untuk membawanya sekali jalan, tanpa mendorong dan dengan lebih sedikit mengangkat. Proyek ini sampai tahap konsep dan model 3D.') },
+        { title: x('Conclusion', 'Kesimpulan'), text: x('One route in Keputih produces 187.5 kg of waste a day over 4.2 km. The concept covers that load in one trip, with less lifting and no pushing. This project covers the concept and the 3D model.', 'Dirancang untuk satu rute di Keputih: 187,5 kg sampah, 4,2 km, sekali jalan. Tahap akhir: konsep dan model 3D.') },
       ],
     },
   ],
@@ -316,19 +316,19 @@ export const campus = {
     {
       title: x('Background', 'Latar belakang'), text: x('Ring lights moved from the studio into the home.', 'Ring light yang dulunya alat studio sekarang dipakai di rumah.'),
       blocks: [
-        { title: x('What a ring light is', 'Apa itu ring light'), text: x('A circular light placed right in front of the camera lens. Photographers and videographers use it to get soft, even light on a person or an object.', 'Lampu berbentuk lingkaran yang ditaruh tepat di depan lensa kamera. Fotografer dan videografer memakainya supaya cahaya di objek lembut dan merata.') },
+        { title: x('What a ring light is', 'Apa itu ring light'), text: x('A circular light placed right in front of the camera lens. Photographers and videographers use it to get soft, even light on a person or an object.', 'Lampu lingkaran di depan lensa kamera, supaya cahaya di objek lembut dan merata.') },
         { title: x('Trend', 'Tren'), text: x('Three things push the demand for ring lights in Indonesia.', 'Tiga hal yang mendorong permintaan ring light di Indonesia.'), body: [list([
           [x('Social media and video', 'Media sosial dan video'), x('More people use these platforms and record their own content.', 'Makin banyak orang memakainya dan merekam konten sendiri.')],
           [x('Content quality', 'Kualitas konten'), x('People see that good lighting makes content better.', 'Orang makin sadar pentingnya konten yang berkualitas.')],
           [x('Technology', 'Teknologi'), x('Ring lights keep getting more advanced.', 'Teknologi ring light makin canggih.')],
         ], { photo: ['ring-room', x('The lamp on a table', 'Lampu di atas meja')] })] },
-        { title: x('Problem', 'Masalah'), text: x('The design of a ring light does not follow the atmosphere of the room. A tripod, cables and a black plastic ring stand out in a bedroom or a kitchen, so the room feels disturbed.', 'Desain ring light tidak mengikuti suasana ruangan. Tripod, kabel, dan ring plastik hitam terlihat mencolok di kamar atau dapur, jadi suasananya terganggu.') },
+        { title: x('Problem', 'Masalah'), text: x('The design of a ring light does not follow the atmosphere of the room. A tripod, cables and a black plastic ring stand out in a bedroom or a kitchen, so the room feels disturbed.', 'Tripod, kabel, dan ring plastik hitam mencolok di kamar atau dapur.') },
       ],
     },
     {
       title: x('Concept', 'Konsep'), text: x('Minimalist and natural.', 'Minimalis dan alami.'),
       blocks: [
-        { title: x('Idea', 'Ide'), text: x('A ring light that changes the mood of a room to feel more minimalist and natural. The circle becomes an oval, and the tripod becomes a wooden stand for the table.', 'Ring light yang membuat suasana ruangan terasa lebih minimalis dan alami. Lingkarannya dibuat oval, dan tripodnya diganti dudukan kayu untuk di meja.') },
+        { title: x('Idea', 'Ide'), text: x('A ring light that changes the mood of a room to feel more minimalist and natural. The circle becomes an oval, and the tripod becomes a wooden stand for the table.', 'Bentuk oval, dengan dudukan kayu untuk di meja.') },
         { title: 'Material', text: x('The materials chosen for the design.', 'Material yang dipilih untuk desainnya.'), body: [
           { kind: 'pins', name: 'ring-base', alt: x('Close view of the wooden stand', 'Dudukan kayu dari dekat'), items: [[x('Frame for the LED', 'Rangka LED'), x('Iron', 'Besi'), 22], [x('Stand', 'Dudukan'), x('Mahogany', 'Kayu mahoni'), 77]] }] },
         { title: x('Color', 'Warna'), text: x('Three calm colors taken from the frame, the light and the wood.', 'Tiga warna tenang dari rangka, cahaya, dan kayunya.'), body: [{ kind: 'swatches', items: [['#2C2B29', x('Black', 'Hitam')], ['#EEEFEF', x('White', 'Putih')], ['#4F3E2A', x('Brown', 'Cokelat')]] }] },
@@ -337,7 +337,7 @@ export const campus = {
     {
       title: x('Design', 'Desain'), text: x('One oval frame, 6 parts, 2 phone positions.', 'Satu rangka oval, 6 komponen, 2 posisi ponsel.'),
       blocks: [
-        { title: x('Phone position', 'Posisi ponsel'), text: x('The phone sits in the middle of the light and can be turned for vertical or horizontal video. The phone holder in the render is a ready-made 3D model.', 'Ponsel ada di tengah cahaya dan bisa diputar untuk video tegak atau mendatar. Dudukan ponsel di render memakai model 3D siap pakai.'),
+        { title: x('Phone position', 'Posisi ponsel'), text: x('The phone sits in the middle of the light and can be turned for vertical or horizontal video. The phone holder in the render is a ready-made 3D model.', 'Ponsel di tengah cahaya, bisa diputar tegak atau mendatar. Dudukan ponsel di render memakai model 3D siap pakai.'),
           body: [figs(3, [['s-ring-front', x('Front', 'Depan')], ['s-ring-land', x('Horizontal', 'Mendatar')], ['s-ring-port', x('Vertical', 'Tegak')]])] },
         { title: x('Technical drawing', 'Gambar teknik'), text: x('300 mm wide and about 423 mm high, including the stand.', 'Lebar 300 mm dan tinggi sekitar 423 mm, termasuk dudukannya.'),
           body: [figs(2, [['s-ring-d1', x('Front view', 'Tampak depan')], ['s-ring-d2', x('Isometric view', 'Tampak isometrik')]])] },

@@ -34,7 +34,7 @@ export default function Quotes() {
   const go = (d) => setOn((v) => (v + d + n) % n)
   const end = (e) => { const d = e.clientX - (drag.current ?? e.clientX); drag.current = null; if (n > 1 && Math.abs(d) > 44) go(d < 0 ? 1 : -1) }
   return (
-    <section id="quotes" className="band"><div className="wrap">
+    <section id="quotes" className="band" data-tone="white" data-end=""><div className="wrap">
       <h2><Words>{t('What people I work with say')}</Words></h2>
       <div className="qt">
         <div className="qt-who">

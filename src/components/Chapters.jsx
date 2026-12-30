@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { useInView } from 'motion/react'
 import { useSettings } from '../lib/settings'
-import { reduced, scrollToTarget } from '../motion/scroll'
+import { reduced } from '../motion/scroll'
 import { Words } from '../motion/text'
 import { Approval, Chain, Loop, Numbers, Silo, Stages, Tiles, Triangles, Versus } from './CoopinArt'
 import { rakitKinds } from './RakitArt'
@@ -100,25 +100,23 @@ function Swatches({ items }) {
 
 const kinds = { table: Table, list: List, notes: V.Notes, pins: V.Pins, whole: V.Whole, figs: Figs, picture: Picture, bars: Bars, journey: Journey, matrix: Matrix, swatches: Swatches, ...rakitKinds, field: Field, relay: Relay, blueprint: Blueprint, checks: Checks, menus: Menus, numbers: Numbers, tiles: Tiles, silo: Silo, chain: Chain, loop: Loop, triangles: Triangles, versus: Versus, stages: Stages, approval: Approval }
 
-export default function Chapters({ list }) {
-  const { t } = useSettings()
+/* One chapter without its heading. A single block can be shown on its own as well. */
+export function ChapterBody({ chapter, only }) {
   const say = useSay()
-  const go = (e, i) => { e.preventDefault(); scrollToTarget(document.getElementById(`chapter-${i + 1}`)) }
-  return <>
-    <section className="panel">
-      <header><h2><Words>{t('Contents')}</Words></h2></header>
-      <nav className="toc" aria-label={t('Contents')}><V.Track items={list.map((c, i) => ({ title: say(c.title), text: say(c.text), wrap: (x) => <a href={`#chapter-${i + 1}`} onClick={(e) => go(e, i)}>{x}</a> }))} /></nav>
-    </section>
-    {list.map((c, i) => (
-      <div className="chapter" id={`chapter-${i + 1}`} key={i}><section className="panel">
-        <header><h2><Words>{`${i + 1}. ${say(c.title)}`}</Words></h2><p>{say(c.text)}</p></header>
-        {c.blocks.map((b, j) => {
-          const parts = (b.body ?? []).map((d, k) => { const Kind = kinds[d.kind]; return <Kind key={k} {...d} narrow={b.side || undefined} /> })
-          const head = <header><h3>{say(b.title)}</h3>{b.text && <p>{say(b.text)}</p>}</header>
-          // side: the last part, a picture, sits next to the rest
-          return <section className={`block${b.side ? ' block-side' : ''}`} key={j}>{b.side ? <><div>{head}{parts.slice(0, -1)}</div>{parts.at(-1)}</> : <>{head}{parts}</>}</section>
-        })}
-      </section></div>
-    ))}
-  </>
+  return (only === undefined ? chapter.blocks : [chapter.blocks[only]]).map((b, j) => {
+    const parts = (b.body ?? []).map((d, k) => { const Kind = kinds[d.kind]; return <Kind key={k} {...d} narrow={b.side || undefined} /> })
+    const head = <header><h3>{say(b.title)}</h3>{b.text && <p>{say(b.text)}</p>}</header>
+    // side: the last part, a picture, sits next to the rest
+    return <section className={`block${b.side ? ' block-side' : ''}`} key={j}>{b.side ? <><div>{head}{parts.slice(0, -1)}</div>{parts.at(-1)}</> : <>{head}{parts}</>}</section>
+  })
+}
+
+export default function Chapters({ list }) {
+  const say = useSay()
+  return list.map((c, i) => (
+    <div className="chapter" id={`chapter-${i + 1}`} key={i}><section className="panel">
+      <header><h2><Words>{`${i + 1}. ${say(c.title)}`}</Words></h2><p>{say(c.text)}</p></header>
+      <ChapterBody chapter={c} />
+    </section></div>
+  ))
 }

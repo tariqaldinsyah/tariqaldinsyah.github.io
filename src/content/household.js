@@ -21,17 +21,17 @@ export const household = [
         [x('3 pages', '3 halaman'), billingAdmin, x('Verifies by chat, assigns a canvasser', 'Verifikasi lewat chat, menugaskan canvasser')],
         [x('3 pages', '3 halaman'), dismantleAdmin, x('Verifies by call, assigns a canvasser', 'Verifikasi lewat telepon, menugaskan canvasser')],
       ] }] },
-      { title: x('The installer opens the ticket', 'Installer yang membuat tiket'), text: x('An installer who needs a device creates the Input Order ticket. Once the warehouse admin approves it, the installer collects the device.', 'Installer yang butuh perangkat membuat tiket Input Order. Setelah disetujui admin warehouse, installer mengambil perangkatnya.') },
+      { title: x('The installer opens the ticket', 'Installer yang membuat tiket'), text: x('An installer who needs a device creates the Input Order ticket. Once the warehouse admin approves it, the installer collects the device.', 'Installer membuat tiket Input Order, admin warehouse menyetujui, lalu perangkat diambil.') },
     ],
   },
   {
     title: x('System blueprint', 'Blueprint sistem'), text: x('Sales, Dismantle, Warehouse and Replacement run as one flow.', 'Sales, Dismantle, Warehouse, dan Replacement jadi satu alur.'),
-    blocks: [{ title: x('From the first order to the last device', 'Dari pesanan pertama sampai perangkat terakhir'), text: x('Play a flow step by step, or see the work of one role.', 'Putar alurnya langkah demi langkah, atau lihat pekerjaan satu role.'), body: [{ kind: 'blueprint' }] }],
+    blocks: [{ title: x('From the first order to the last device', 'Dari pesanan pertama sampai perangkat terakhir'), text: x('Play a flow step by step, or see the work of one role.', 'Putar alurnya, atau lihat per role.'), body: [{ kind: 'blueprint' }] }],
   },
   {
-    title: x('Inside each module', 'Isi tiap modul'), text: x('Follow the line to see who holds the work.', 'Ikuti garisnya untuk melihat siapa yang pegang.'),
+    title: x('Inside each module', 'Isi tiap modul'), text: x('Follow the line to see who holds the work.', 'Ikuti garis untuk melihat penanggung jawabnya.'),
     blocks: [
-      { title: x('Sales Agent: a new customer', 'Sales Agent: pelanggan baru'), text: x('The status sits in DigiPos, which gives no direct access. The admin uploads the file and the system matches it by Input Order ID.', 'Statusnya ada di DigiPos dan tidak bisa ditarik langsung. Admin upload filenya, lalu sistem mencocokkan lewat Input Order ID.'), body: [{ kind: 'relay', lanes: [sales, salesAdmin], steps: [
+      { title: x('Sales Agent: a new customer', 'Sales Agent: pelanggan baru'), text: x('The status sits in DigiPos, which gives no direct access. The admin uploads the file and the system matches it by Input Order ID.', 'Status dari DigiPos diupload admin, lalu dicocokkan lewat Input Order ID.'), body: [{ kind: 'relay', lanes: [sales, salesAdmin], steps: [
         [0, x('Create the Input Order (IO)', 'Buat Input Order (IO)'), sf], [1, x('Upload registrations (RE)', 'Upload registrasi (RE)'), web], [1, x('Upload Put in Service (PS)', 'Upload Put in Service (PS)'), web], [1, x('Read the dashboard', 'Pantau dashboard'), web],
       ] }, table([x('Kind of order', 'Jenis pesanan'), x('What happens', 'Yang terjadi')], [
         [x('Device from our warehouse', 'Barang dari gudang kita'), x('Continues to Warehouse: the installer creates the ticket and collects the device.', 'Lanjut ke Warehouse: installer membuat tiket dan mengambil perangkatnya.')], [x('Only recorded', 'Hanya dicatat'), x('Stops at the PS upload and the dashboard.', 'Berhenti di upload PS dan dashboard.')],
@@ -42,11 +42,11 @@ export const household = [
         [x('No answer', 'Tidak diangkat'), x('The admin calls again.', 'Admin menelepon lagi.')], [x('Customer refuses', 'Pelanggan menolak'), x('The request is closed.', 'Permintaan ditutup.')],
         [x('Rescheduled', 'Jadwal diundur'), x('It goes back to be assigned.', 'Kembali ke tahap penugasan.')], [x('Cancelled', 'Dibatalkan'), x('The work order is closed.', 'Work order ditutup.')],
       ])] },
-      { title: x('Replacement: old device out, new device in', 'Replacement: perangkat lama diganti baru'), text: x('One visit for both devices. The old one goes through refurbish like a dismantled device.', 'Dua perangkat selesai dalam satu kunjungan. Yang lama masuk refurbish, sama seperti hasil Dismantle.'), body: [{ kind: 'relay', lanes: [warehouse, canvasser], steps: [
+      { title: x('Replacement: old device out, new device in', 'Replacement: perangkat lama diganti baru'), text: x('One visit for both devices. The old one goes through refurbish like a dismantled device.', 'Satu kunjungan untuk dua perangkat. Yang lama masuk refurbish.'), body: [{ kind: 'relay', lanes: [warehouse, canvasser], steps: [
         [0, x('Scan SN out', 'Scan SN keluar'), sf], [1, x('Collect the new device', 'Ambil barang baru')], [1, x('Bring it to the customer', 'Antar ke pelanggan')], [1, x('Take the old device', 'Ambil barang lama')], [1, x('Send it to the warehouse', 'Kirim ke gudang')], [0, x('Scan in as Replacement', 'Scan masuk, pilih Replacement'), sf],
       ] }] },
       { title: x('Warehouse: two ways in', 'Warehouse: dua cara barang masuk'), body: [table([x('Way in', 'Cara masuk'), x('What happens', 'Yang terjadi')], [
-        [x('From the field', 'Dari lapangan'), x('Devices from Dismantle and Replacement are scanned in, then go to refurbish.', 'Perangkat dari Dismantle dan Replacement discan masuk, lalu ke proses refurbish.')], [x('New stock upload', 'Upload stok barang baru'), x('With an SN in the data, it goes straight to Inbound stock. Without one, it is scanned in first with New Stock selected.', 'Kalau datanya sudah ada SN, langsung masuk Stok Inbound. Kalau belum, discan dulu lewat Scan Inbound dengan pilihan Stok Barang Baru.')],
+        [x('From the field', 'Dari lapangan'), x('Devices from Dismantle and Replacement are scanned in, then go to refurbish.', 'Perangkat dari Dismantle dan Replacement discan masuk, lalu ke proses refurbish.')], [x('New stock upload', 'Upload stok barang baru'), x('With an SN in the data, it goes straight to Inbound stock. Without one, it is scanned in first with New Stock selected.', 'Ada SN: langsung ke Stok Inbound. Belum ada: scan dulu di Scan Inbound, pilih Stok Barang Baru.')],
       ]), { kind: 'relay', lanes: [warehouse, x('Stock status', 'Status stok')], steps: [
         [0, x('Pick the process', 'Pilih proses'), sf], [0, x('Scan the SN', 'Scan SN'), sf], [1, x('In refurbish', 'Proses Refurbish')], [0, x('Check the condition', 'Cek kondisi'), sf], [1, x('Finish Refurbish', 'Finish Refurbish')], [1, x('Ready for pickup', 'Siap diambil')],
       ] }] },
@@ -59,7 +59,7 @@ export const household = [
       { title: x('Warehouse: from ticket to installation', 'Warehouse: dari tiket sampai terpasang'), text: x('The admin chooses new or refurbished stock when approving. The serial number is set at the scan.', 'Saat menyetujui, admin memilih stok baru atau refurbish. Nomor serinya ditentukan saat scan.'), body: [{ kind: 'relay', lanes: [installer, warehouse], steps: [
         [0, x('Create the IO ticket', 'Buat tiket IO')], [1, x('Approve, pick the stock', 'Setujui, pilih stok'), web], [1, x('Open the WO Outbound', 'Buka WO Outbound'), sf], [1, x('Scan SN out', 'Scan SN keluar'), sf], [0, x('Collect, with proof', 'Ambil, isi bukti')], [0, x('Install and take photos', 'Pasang dan foto')], [0, x('Report', 'Laporan WO')],
       ] }] },
-      { title: x('Billing Collection: an unpaid bill', 'Billing Collection: tagihan yang belum dibayar'), text: x('The same steps as Dismantle, so admins and canvassers learn one way of working.', 'Langkahnya sama dengan Dismantle, jadi admin dan canvasser cukup belajar satu cara kerja.'), body: [{ kind: 'relay', lanes: [billingAdmin, canvasser], steps: [
+      { title: x('Billing Collection: an unpaid bill', 'Billing Collection: tagihan yang belum dibayar'), text: x('The same steps as Dismantle, so admins and canvassers learn one way of working.', 'Langkahnya sama dengan Dismantle.'), body: [{ kind: 'relay', lanes: [billingAdmin, canvasser], steps: [
         [0, x('Upload work orders', 'Upload work order'), web], [0, x('Verify by chat', 'Verifikasi lewat chat'), web], [0, x('Assign a canvasser', 'Tugaskan canvasser'), web], [1, x('Visit the customer', 'Datangi pelanggan'), sf], [1, x('Take the payment', 'Terima pembayaran'), sf], [0, x('Close the work order', 'Selesaikan WO'), web],
       ] }] },
     ],

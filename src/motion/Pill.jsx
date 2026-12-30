@@ -19,6 +19,7 @@ export default function Pill({ to, solid, children, ...rest }) {
   return (
     <Tag className={`pill${solid ? ' pill-solid' : ''}`} {...(to ? { to } : {})} style={{ x, y }} whileTap={still ? undefined : { scale: .96 }} onPointerMove={move} onPointerLeave={() => { x.set(0); y.set(0) }} {...rest}>
       <span className="roll"><span data-label={children}>{children}</span></span>
+      <span className="pill-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8.500 7H17v8.500" /></svg></span>
     </Tag>
   )
 }

@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/inter/index.css'
+import '@fontsource-variable/inter-tight/index.css'
+import '@fontsource/fragment-mono/400.css'
 import './styles.css'
 import App from './App'
 

@@ -32,3 +32,6 @@ export function scrollToY(y) {
   lenis.resize()
   lenis.scrollTo(y, { immediate: true, force: true })
 }
+
+/* The page changed its length: positions that depend on the scroll are measured again, once it has been drawn. */
+export function resettle() { requestAnimationFrame(() => requestAnimationFrame(() => { lenis?.resize(); ScrollTrigger.refresh() })) }

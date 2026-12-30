@@ -1,10 +1,13 @@
-import { Icon, Img, Metrics, Tags } from '../components/ui'
+import PixelPortrait from '../components/PixelPortrait'
+import PixelWord from '../components/PixelWord'
+import { Icon, Metrics, Tags } from '../components/ui'
 import SkillBoard from '../components/Radar'
 import SelectedWork from '../components/SelectedWork'
 import Handover from '../components/Handover'
 import SketchToUI from '../components/SketchToUI'
 import Workflow from '../components/Workflow'
 import ProjectWall from '../components/ProjectWall'
+import OffScreen from '../components/OffScreen'
 import Quotes from '../components/Quotes'
 import Paper from '../components/Paper'
 import Pill from '../motion/Pill'
@@ -15,7 +18,7 @@ import { useMeta } from '../lib/useMeta'
 import * as c from '../content/site'
 
 export default function Home() {
-  const { t } = useSettings()
+  const { t, lang } = useSettings()
   useMeta()
   return (
     <>
@@ -38,23 +41,23 @@ export default function Home() {
           <Metrics items={c.heroMetrics} className="metrics-hero strip" />
         </div>
       </section>
-      <section id="work" className="band"><div className="wrap work">
+      <section id="work" className="band" data-tone="dark" data-end=""><div className="wrap work">
         <h2><Words>{t('Selected Work')}</Words></h2>
         <SelectedWork />
       </div></section>
       </Handover>
 
-      <section className="band"><div className="wrap">
+      <section id="highlight" className="band" data-end=""><div className="wrap">
         <h2><Words>{t('Projects Highlight')}</Words></h2>
         <ProjectWall />
       </div></section>
 
-      <section id="about" className="band"><div className="wrap about">
-        <div className="portrait"><Img name="portrait" alt="Tariq Aldinsyah" /></div>
+      <section id="about" className="band" data-tone="white"><div className="wrap about">
+        <PixelPortrait alt="Tariq Aldinsyah" />
         <div><h2><Words>{t('About Me')}</Words></h2>{c.about.map((p) => <p key={p}>{t(p)}</p>)}</div>
       </div></section>
 
-      <section id="education" className="band"><div className="wrap">
+      <section id="education" className="band" data-tone="white"><div className="wrap">
         <h2><Words>{t('Education Journey')}</Words></h2>
         <ol className="card timeline">
           {c.education.map(([y, a, b]) => (
@@ -63,7 +66,7 @@ export default function Home() {
         </ol>
       </div></section>
 
-      <section id="achievement" className="band"><div className="wrap">
+      <section id="achievement" className="band" data-tone="white" data-end=""><div className="wrap">
         <h2><Words>{t('Achievement & Certificate')}</Words></h2>
         <ul className="awards strip">
           {c.achievements.map(([org, y, a, b, d]) => (
@@ -72,7 +75,7 @@ export default function Home() {
         </ul>
       </div></section>
 
-      <section id="approach" className="band"><div className="wrap">
+      <section id="approach" className="band" data-tone="dark" data-end=""><div className="wrap">
         <SketchToUI>
         <header className="approach-head">
           <div><h2><Words>{t('Design Approach')}</Words></h2><p>{t('Five steps I follow on every product, each with an example from a product I worked on.')}</p></div>
@@ -90,30 +93,33 @@ export default function Home() {
         </div>
       </div></section>
 
-      <section id="skills" className="band"><div className="wrap">
+      <section id="skills" className="band" data-tone="white"><div className="wrap">
         <header className="intro"><h2><Words>{t('Skills')}</Words></h2><p>{t('Pick a project to see how much of each skill it used.')}</p></header>
         <SkillBoard />
       </div></section>
 
       <Quotes />
 
-      <section id="contact" className="band"><div className="wrap">
-        <h2><Words>{t('Online Presence')}</Words></h2>
-        <ul className="card presence">
+      <section id="off" className="band" data-tone="dark" data-end=""><div className="wrap">
+        <h2><Words>{t('Off Screen')}</Words></h2>
+        <OffScreen />
+      </div></section>
+
+      <section id="contact" className="band" data-end=""><div className="wrap end">
+        <div className="card end-main">
+          <PixelWord word={lang === 'id' ? 'HALO' : 'HELLO'} />
+          <div className="end-say">
+            <div><h2><Words>{t('Interested in working together?')}</Words></h2><p>{t('Available for work')}</p></div>
+            <Pill solid href={`mailto:${c.EMAIL}`}>{t('Email me today')}</Pill>
+          </div>
+        </div>
+        <ul className="end-list" aria-label={t('Online Presence')}>
           {c.presence.map(([icon, net, s, href]) => (
-            <li key={net}><a href={href} aria-label={`${net}: ${s}`} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
-              <span className="icon-box"><Icon name={icon} /></span>{s}<Icon name="chev16" />
+            <li key={net}><a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+              <Icon name={icon} /><span><small>{net}</small><b>{s}</b></span><svg className="end-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8.500 7H17v8.500" /></svg>
             </a></li>
           ))}
         </ul>
-      </div></section>
-
-      <section className="band"><div className="wrap">
-        <div className="card cta">
-          <h2><a href={`mailto:${c.EMAIL}`}><Words>{t('Interested in working together?')}</Words></a></h2>
-          <p>{t('Available for work')}</p>
-          <div className="cta-go"><Pill solid href={`mailto:${c.EMAIL}`}>{t('Email me today')}</Pill></div>
-        </div>
       </div></section>
     </>
   )

@@ -6,28 +6,28 @@ export const coopin = [
   {
     title: x('Why it matters', 'Kenapa ini penting'), text: x('A large sector that still works by hand.', 'Sektornya besar, tapi kerjanya masih manual.'),
     blocks: [
-      { title: x('Cooperatives and MSMEs in Indonesia', 'Koperasi dan UMKM di Indonesia'), text: x('Many cooperatives still run on manual work and scattered data. Rounded government figures, 2022 to 2025.', 'Banyak koperasi masih mengandalkan kerja manual dan data yang tersebar. Angka pemerintah tahun 2022 sampai 2025, dibulatkan.'), body: [{ kind: 'numbers', items: [
+      { title: x('Cooperatives and MSMEs in Indonesia', 'Koperasi dan UMKM di Indonesia'), text: x('Many cooperatives still run on manual work and scattered data. Rounded government figures, 2022 to 2025.', 'Data pemerintah 2022 sampai 2025, dibulatkan.'), body: [{ kind: 'numbers', items: [
         [x('130,000+', '130.000+'), x('active cooperatives', 'koperasi aktif')], [x('64 million+', '64 juta+'), x('MSMEs', 'UMKM')], ['97%', x('of the workforce is absorbed by MSMEs', 'tenaga kerja diserap UMKM')], ['61%', x('of GDP comes from MSMEs', 'PDB berasal dari UMKM')],
       ] }] },
-      { title: x('Everyone works alone', 'Semua jalan sendiri-sendiri'), text: x('5 roles depend on each other, but their systems are not connected. The result is double work and missed opportunities.', '5 peran ini saling butuh, tapi sistemnya tidak terhubung. Akibatnya kerja jadi dobel dan banyak peluang lewat.'), body: [{ kind: 'silo', items: [
+      { title: x('Everyone works alone', 'Semua jalan sendiri-sendiri'), text: x('5 roles depend on each other, but their systems are not connected. The result is double work and missed opportunities.', '5 peran ini saling butuh, tapi sistemnya tidak terhubung.'), body: [{ kind: 'silo', items: [
         ['user', x('Owner', 'Pengurus'), x('Cannot see data in real time', 'Tidak bisa melihat data secara langsung')], ['u-admins', x('Admin', 'Admin'), x('Manual process and approval', 'Proses dan persetujuan masih manual')], ['u-members', x('Member', 'Anggota'), x('Hard to join and use services', 'Sulit mendaftar dan memakai layanan')],
         ['u-producers', x('Supplier', 'Pemasok'), x('Cut off from demand', 'Terputus dari permintaan')], ['u-buyers', x('MSME', 'UMKM'), x('Hard to reach the market', 'Sulit menjangkau pasar')],
       ] }] },
     ],
   },
   {
-    title: x('The problem', 'Masalah'), text: x('Value stops at the middleman.', 'Nilainya berhenti di tengkulak.'),
+    title: x('The middleman problem', 'Masalah tengkulak'), text: x('Value stops at the middleman.', 'Nilainya berhenti di tengkulak.'),
     blocks: [
       { title: x('4 problems in the distribution chain', '4 masalah di rantai distribusi'), body: [{ kind: 'tiles', n: 4, items: [
         ['u-producers', x('Dependent on middlemen', 'Bergantung pada tengkulak'), x('Producers have little direct access to buyers.', 'Produsen hampir tidak punya akses langsung ke pembeli.')], ['m-finance', x('Low margin', 'Margin tipis'), x('Most of the value is taken along the chain.', 'Sebagian besar nilai habis di sepanjang rantai.')],
         ['m-procurement', x('Closed pricing', 'Harga tidak transparan'), x('Middlemen decide the price.', 'Harga ditentukan tengkulak.')], ['u-buyers', x('Scattered supply', 'Pasokan terpencar'), x('Supply and demand never meet, so planning is hard.', 'Pasokan dan permintaan tidak bertemu, jadi sulit direncanakan.')],
       ] }] },
       { title: x('Where the money goes', 'Ke mana uangnya mengalir'), text: x('Producers sell cheap, the middleman resells at a much higher price.', 'Produsen menjual murah, lalu tengkulak menjualnya lagi jauh lebih mahal.'), body: [{ kind: 'chain', from: [x('Producer 1', 'Produsen 1'), x('Producer 2', 'Produsen 2'), x('Producer 3', 'Produsen 3')], middle: x('Middleman', 'Tengkulak'), to: x('Markets and consumers', 'Pasar dan konsumen'), notes: [x('No direct access', 'Tidak ada akses langsung'), x('Controls the price', 'Mengatur harga'), x('Unstable supply', 'Pasokan tidak stabil')] }] },
-      { title: x('What had to change', 'Yang harus diubah'), text: x('Moving cooperative paperwork into an app was not enough. The way value moves between producers, cooperatives and buyers had to be redesigned.', 'Memindahkan administrasi koperasi ke aplikasi saja tidak cukup. Cara nilai berpindah dari produsen ke koperasi sampai pembeli harus dirancang ulang.') },
+      { title: x('What had to change', 'Yang harus diubah'), text: x('Moving cooperative paperwork into an app was not enough. The way value moves between producers, cooperatives and buyers had to be redesigned.', 'Alur nilai dari produsen ke koperasi sampai pembeli perlu dirancang ulang.') },
     ],
   },
   {
-    title: x('The solution', 'Solusi'), text: x('The cooperative becomes the link in the middle.', 'Koperasi jadi penghubung di tengah.'),
+    title: x('The cooperative model', 'Model koperasinya'), text: x('The cooperative becomes the link in the middle.', 'Koperasi jadi penghubung di tengah.'),
     blocks: [
       { title: x('Value that comes back', 'Nilai yang kembali ke anggota'), text: x('Goods move forward to the buyer, the profit comes back to members.', 'Barang mengalir ke pembeli, keuntungannya kembali ke anggota.'), body: [{ kind: 'loop',
         back: s(['Value flows back', 'Nilai kembali'], ['Surplus and profit are shared with members.', 'Surplus dan keuntungan dibagi ke anggota.']), forward: s(['Value flows forward', 'Nilai mengalir'], ['Better products, open prices and stable supply.', 'Produk lebih baik, harga terbuka, dan pasokan stabil.']),
@@ -36,7 +36,7 @@ export const coopin = [
         s(['Producers', 'Produsen'], ['Focus on producing, the cooperative handles sales', 'Fokus produksi, penjualan diurus koperasi']), s(['Cooperatives', 'Koperasi'], ['Focus on collecting and distributing', 'Fokus mengumpulkan dan mendistribusikan']),
         s(['Buyers', 'Pembeli'], ['Fair price and stable supply', 'Harga wajar dan pasokan stabil']), s(['Members', 'Anggota'], ['A share of the surplus (SHU)', 'Bagian dari sisa hasil usaha (SHU)']),
       ])] },
-      { title: x('From distributor to orchestrator', 'Dari distributor jadi penggerak'), text: x('Today a cooperative only passes on products. In the new model it starts from what its members produce.', 'Sekarang koperasi hanya menyalurkan produk. Di model baru, semuanya dimulai dari hasil produksi anggotanya.'), body: [{ kind: 'triangles', items: [
+      { title: x('From distributor to orchestrator', 'Dari distributor jadi penggerak'), text: x('Today a cooperative only passes on products. In the new model it starts from what its members produce.', 'Sekarang koperasi hanya menyalurkan produk. Model baru dimulai dari produksi anggota.'), body: [{ kind: 'triangles', items: [
         { title: x('Now: based on distribution', 'Sekarang: berbasis distribusi'), levels: [s(['State company products', 'Produk BUMN'], ['The source of the goods', 'Sumber barangnya']), s(['Cooperative', 'Koperasi'], ['Distributor', 'Distributor']), s(['Consumers', 'Konsumen'], ['Members', 'Anggota'])], note: x('The cooperative only distributes.', 'Koperasi hanya menyalurkan.') },
         { up: true, on: true, title: x('Target: based on production', 'Target: berbasis produksi'), levels: [s(['Buyers', 'Pembeli'], ['Restaurants, companies', 'Restoran, perusahaan']), s(['Cooperative', 'Koperasi'], ['Aggregator and distributor', 'Pengumpul dan distributor']), s(['Producers', 'Produsen'], ['The base of the economy', 'Fondasi ekonominya'])], note: x('The cooperative runs the ecosystem.', 'Koperasi menggerakkan ekosistemnya.') },
       ] }] },
@@ -94,7 +94,7 @@ export const coopin = [
     ],
   },
   {
-    title: x('Impact', 'Dampak'), text: x('Design targets and what changes for each role.', 'Target desain dan perubahan untuk tiap peran.'),
+    title: x('Targets and changes', 'Target dan perubahan'), text: x('Design targets and what changes for each role.', 'Target desain dan perubahan untuk tiap peran.'),
     blocks: [
       { title: x('4 design targets', '4 target desain'), text: x('These are goals set during design. They have not been measured yet.', 'Ini sasaran yang ditetapkan saat merancang, belum hasil pengukuran.'), body: [{ kind: 'numbers', items: [
         ['70%', x('faster onboarding', 'pendaftaran lebih cepat'), x('Registration and activation go digital', 'Registrasi dan aktivasi jadi digital')], ['80%', x('less manual admin', 'administrasi manual berkurang'), x('No more spreadsheets and paper', 'Tidak lagi pakai spreadsheet dan kertas')], ['3x', x('more connected', 'lebih terhubung'), x('Members, suppliers, buyers and admins on one platform', 'Anggota, pemasok, pembeli, dan admin di satu platform')], ['100%', x('real-time visibility', 'data terlihat langsung'), x('Transactions, procurement and membership in one place', 'Transaksi, pengadaan, dan keanggotaan di satu tempat')],
@@ -103,7 +103,7 @@ export const coopin = [
         s(['Admins', 'Admin'], ['Manual work in several tools', 'Kerja manual di banyak alat'], ['One dashboard', 'Satu dashboard']), s(['Producers and MSMEs', 'Produsen dan UMKM'], ['Dependent on middlemen', 'Bergantung pada tengkulak'], ['Direct access to procurement', 'Akses langsung ke pengadaan']),
         s(['Members', 'Anggota'], ['Limited access to services', 'Akses layanan terbatas'], ['One app for finance, learning and services', 'Satu aplikasi untuk keuangan, belajar, dan layanan']), s(['Business buyers', 'Pembeli bisnis'], ['Suppliers are hard to find', 'Sulit menemukan pemasok'], ['Open sourcing and stable supply', 'Pengadaan terbuka dan pasokan stabil']),
       ])] },
-      { title: x('What I take from this', 'Yang saya pelajari'), text: x('Cooperatives are not the final goal. They are one way to enter a community with fair value for everyone in it.', 'Koperasi bukan tujuan akhirnya. Koperasi adalah salah satu cara masuk ke sebuah komunitas dengan nilai yang adil untuk semua pihak.') },
+      { title: x('What I take from this', 'Yang saya pelajari'), text: x('Cooperatives are not the final goal. They are one way to enter a community with fair value for everyone in it.', 'Koperasi jadi pintu masuk ke komunitas, dengan nilai yang adil untuk semua pihak.') },
     ],
   },
 ]
