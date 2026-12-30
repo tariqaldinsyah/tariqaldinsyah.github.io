@@ -40,10 +40,10 @@ function InspectButton({ on, set, label }) {
 }
 
 /* Stops everything that keeps moving by itself. */
-function StillButton({ label }) {
+function StillButton() {
   const { t, still, setStill } = useSettings()
   const name = t(still ? 'Play animations' : 'Pause animations')
-  return <button type="button" className="inspect-button still-button" aria-label={name} title={name} onClick={() => setStill(!still)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={still ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'} /></svg>{label && name}</button>
+  return <button type="button" className="still-button" onClick={() => setStill(!still)}><svg viewBox="0 0 16 16" aria-hidden="true"><path d={still ? 'M4 2l10 6-10 6z' : 'M3 2h4v12H3zM9 2h4v12H9z'} /></svg>{name}</button>
 }
 
 function Switches() {
@@ -159,7 +159,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="footer-about"><Brand className="brand-lg" /><p>{t(footerText)}</p></div>
+        <div className="footer-about"><Brand className="brand-lg" /><p>{t(footerText)}</p><StillButton /></div>
         <div className="footer-cols">
           <div>
             <h2>{t('Projects')}</h2>
@@ -221,7 +221,7 @@ export default function Layout() {
             <Crumbs />
           </div>
           <div className="topbar-part" id="topbar-part" />
-          <div className="topbar-tools"><StillButton /><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
+          <div className="topbar-tools"><InspectButton on={inspect} set={setInspect} /><Switches /><CvLink className="cv-button" /></div>
           <button type="button" className="icon-button only-small" aria-label={t('Open menu')} onClick={() => { drawer.current.showModal(); lockScroll(true) }}><Icon name="menu" /></button>
         </header>
         {!home && <div className="crumbs-row"><Crumbs /></div>}
@@ -235,7 +235,6 @@ export default function Layout() {
           <div className="drawer-head"><Brand /><button type="button" className="icon-button" aria-label={t('Close menu')} onClick={() => drawer.current.close()}><Icon name="close" /></button></div>
           <Switches />
           <InspectButton label on={inspect} set={(v) => { setInspect(v); drawer.current.close() }} />
-          <StillButton label />
           <FullNav />
           <CvLink className="cv-button" />
         </div>

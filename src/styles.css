@@ -104,7 +104,7 @@ main:focus { outline: 0; }
 .wrap { max-width: 1440px; margin-inline: auto; }
 .footer { padding: 40px; background: rgb(var(--a)); }
 .footer > .wrap { display: flex; justify-content: space-between; gap: 40px; min-height: 153px; }
-.footer-about { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; max-width: 628px; font-weight: 400; }
+.footer-about { display: flex; flex-direction: column; gap: 24px; max-width: 628px; font-weight: 400; }
 .footer-about .brand { align-self: flex-start; }
 .footer-cols { display: grid; grid-template-columns: 144px 144px; gap: 24px; }
 .footer h2 { font: 500 var(--sm)/var(--tight) var(--font); margin-bottom: 16px; }
@@ -1309,7 +1309,7 @@ button, .pill, .cv-button, .work-go, .kinds-go, .bar-link { white-space: nowrap;
 /* accessibility (WCAG 2.2) */
 .footer li a, .lists a, .crumbs a, .qt-sheet figcaption a, .fly li a { display: inline-flex; align-items: center; min-height: 24px; }
 html { scroll-padding: calc(var(--bar) + 16px) 0 24px; }
-.still-button svg { width: 24px; height: 24px; fill: currentColor; }
+.still-button { display: inline-flex; align-items: center; align-self: flex-start; gap: 8px; min-height: 40px; padding: 0 16px 0 12px; border: 1px solid rgb(var(--t) / var(--edge)); border-radius: 12px; cursor: pointer; transition: background-color .2s; } .still-button:hover { background: rgb(var(--l) / .6); } .still-button svg { width: 16px; height: 16px; fill: currentColor; }
 @media (prefers-reduced-motion: reduce) { .still-button { display: none; } }
 [data-still] :is(.wires i, .timeline li:last-child::after, .try-hot::after) { animation: none !important; }
 .fly .side-works a, .fly .side-list a, .fly .side-all { border-radius: 8px; }
