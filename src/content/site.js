@@ -1,3 +1,5 @@
+import { x } from './campus'
+
 export const CV = '/tariq-cv.pdf'
 export const EMAIL = 'aldinsyah1610@gmail.com'
 
@@ -30,10 +32,12 @@ export const heroMetrics = [
 ]
 
 export const about = [
-  'I’m a Product Designer with 28 months at Kisel Group, the business group of the Telkomsel cooperative. I design for fintech, cooperatives, HR and field operations.',
-  'My work starts before the screens. I interviewed 50 Telkomsel employees before redesigning MyKisel, observed 20 to 30 cooperatives and MSMEs before designing BayarAja POS, and wrote the CoopIn requirements myself as its system analyst.',
-  'Before Kisel I studied Industrial Product Design at Institut Teknologi Sepuluh Nopember, where I designed 3 physical products: an electric cargo trike, a waste collection tricycle and a ring light. They taught me to check how a product is built, not only how it looks.',
-  'I’m finishing a Master of Management at Telkom University, expected in early 2027. My thesis studies CoopIn and how value is distributed among the parties in a digital cooperative ecosystem.',
+  x('I’m a product designer in South Jakarta. I design web and mobile products for fintech, cooperatives, HR and field operations, from research and requirements to developer handoff.',
+    'Saya product designer di Jakarta Selatan. Saya mendesain produk web dan mobile untuk fintech, koperasi, HR, dan operasional lapangan, dari riset sampai handoff ke developer.'),
+  x('My background is industrial product design, so I pay attention to how a product is made and used, not only how it looks. I usually start by talking to users and watching how they work.',
+    'Latar belakang saya desain produk industri, jadi saya terbiasa memperhatikan cara produk dibuat dan dipakai. Saya biasanya mulai dari wawancara dan observasi pengguna.'),
+  x('Products need to make an impact, so designers should know how a business is run. That is why I’m taking a Master of Management. I also take photos and ride motorbikes.',
+    'Produk harus berdampak, jadi desainer perlu paham cara bisnis dikelola. Itu alasan saya mengambil S2 Manajemen. Di luar kerja, saya suka fotografi dan motoran.'),
 ]
 
 export const education = [

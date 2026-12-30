@@ -28,7 +28,7 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-copy">
             <h1><Words>{t('Building Scalable')}</Words> <em>{t('digital ecosystem')}</em> <br /><Words>{t('and User Centered Products')}</Words></h1>
-            <p>{t('Product Designer at PT Kinarya Utama Teknik, Kisel Group, since August 2024. South Jakarta, Indonesia.')}</p>
+            <p>{t('Product Designer in South Jakarta, Indonesia. I design web and mobile products from research to handoff.')}</p>
             <div className="hero-actions">
               <Pill solid href={c.CV} target="_blank" rel="noopener" onClick={() => countEvent('cv')}>{t('Download CV')}</Pill>
               <Pill to="/projects">{t('My Work')}</Pill>
@@ -54,7 +54,10 @@ export default function Home() {
 
       <section id="about" className="band" data-tone="white"><div className="wrap about">
         <PixelPortrait alt="Tariq Aldinsyah" />
-        <div><h2><Words>{t('About Me')}</Words></h2>{c.about.map((p) => <p key={p}>{t(p)}</p>)}</div>
+        <div>
+          <h2><Words>{t('About Me')}</Words></h2>
+          {c.about.map((p) => <p key={p.en}>{p[lang]}</p>)}
+        </div>
       </div></section>
 
       <section id="education" className="band" data-tone="white"><div className="wrap">
@@ -109,7 +112,7 @@ export default function Home() {
         <div className="card end-main">
           <PixelWord word={lang === 'id' ? 'HALO' : 'HELLO'} />
           <div className="end-say">
-            <div><h2><Words>{t('Interested in working together?')}</Words></h2><p>{t('Available for work')}</p></div>
+            <div><h2><Words>{t('Want to talk about a product or a project?')}</Words></h2></div>
             <Pill solid href={`mailto:${c.EMAIL}`}>{t('Email me today')}</Pill>
           </div>
         </div>
