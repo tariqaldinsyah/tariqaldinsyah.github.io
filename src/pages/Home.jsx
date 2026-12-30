@@ -31,6 +31,10 @@ export default function Home() {
               <Pill to="/projects">{t('My Work')}</Pill>
             </div>
           </div>
+          {/* one real screen in three stages: drawing, wireframe, product. Scrolling away folds them into the finished phone */}
+          <div className="hero-stack" aria-hidden="true"><div>
+            {[1, 2, 3].map((n) => <img key={n} src={`/assets/hero-${n}.webp`} alt="" width="1300" height="900" fetchPriority="high" />)}
+          </div></div>
           <Metrics items={c.heroMetrics} className="metrics-hero strip" />
         </div>
       </section>

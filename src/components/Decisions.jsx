@@ -5,7 +5,7 @@ import { useSettings } from '../lib/settings'
 /* Each choice as a small diagram in words: rows of boxes. A row can run from left to right (`go`), and `down` ties a row to the one under it.
    A box that starts with a star is the part that made the difference. */
 const go = (...c) => ({ c, go: true }), row = (...c) => ({ c }), down = (...c) => ({ c, down: true })
-const clients = ['Telkomsel', 'JNE', 'Klik Digital'], roles = ['Sales Agent', 'Canvasser', 'Installer']
+const clients = ['Telkomsel', 'JNE', 'Klik Digital'], roles = ['Sales Agent', 'Canvasser', x('Warehouse admin', 'Admin Warehouse'), 'Installer']
 const apps = [x('App 1', 'Aplikasi 1'), x('App 2', 'Aplikasi 2'), x('App 3', 'Aplikasi 3')]
 const buyer = x('Buyers', 'Pembeli'), home = x('Home page', 'Beranda'), code = x('Code', 'Kode'), out = x('Device leaves', 'Barang keluar')
 const uses = [x('Outlet stock', 'Stok outlet'), x('Daily sales', 'Jualan harian')]
@@ -17,7 +17,7 @@ const art = {
   tabs: [[down(home), row(x('13 icons, mixed', '13 ikon tercampur'))], [down(on('Outlet'), on('Top Up & Tagihan')), row(uses[0], x('Digital products', 'Produk digital'))]],
   balance: [[down(...uses), row(x('One coin balance', 'Satu saldo koin'))], [down(...uses), row(on('Koin'), on('Saldo'))]],
   grid: [[down(home), row(x('14 products', '14 produk'))], [down(home), row(x('7 products', '7 produk'), on(x('More, 4 categories', 'Lainnya, 4 kategori')))]],
-  roles: [[down(...roles), row(...apps)], [down(...roles), row(on('BayarAja SF'))]],
+  roles: [[down(...roles), row(...apps, x('App 4', 'Aplikasi 4'))], [down(...roles), row(on('BayarAja SF'))]],
   twin: [[go('Billing', x('Its own flow', 'Alur sendiri')), go('Dismantle', x('Its own flow', 'Alur sendiri'))], [down('Billing', 'Dismantle'), go(on(x('Verify', 'Verifikasi')), on(x('Assign', 'Penugasan')), on(x('Work order', 'Work order')))]],
   gate: [[go(x('Request', 'Diminta'), out)], [go(x('Ticket', 'Tiket'), on(x('Approval', 'Persetujuan')), out)]],
   swap: [[go('Nebengers', x('Not used', 'Tidak dipakai'))], [row(on('E-Cafeteria'), on(x('Member transfer', 'Transfer anggota')))]],

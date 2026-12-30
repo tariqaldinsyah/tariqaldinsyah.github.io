@@ -14,7 +14,7 @@ export default function Handover({ children: [cover, next] }) {
     const track = ref.current, lift = track.firstElementChild, hero = lift.firstElementChild, sheet = track.lastElementChild
     const [frame, size] = [lift.querySelector('.lift-frame'), lift.querySelector('.lift-size')]
     let st
-    const clear = () => { hero.style.transform = ''; delete lift.dataset.off }
+    const clear = () => { hero.style.transform = ''; delete lift.dataset.off; lift.style.removeProperty('--fold') }
     const build = () => {
       st?.kill(); st = null; clear()
       const bar = parseFloat(getComputedStyle(track).getPropertyValue('--bar'))
@@ -27,6 +27,7 @@ export default function Handover({ children: [cover, next] }) {
         const y = progress * (H + wait), a = clamp(y / wait), s = 1 - .1 * ease(a) - .05 * progress
         hero.style.transform = y > .5 ? `scale(${s})` : ''
         lift.style.setProperty('--show', clamp(y / (wait * .25)))
+        lift.style.setProperty('--fold', ease(clamp(y / (H * .5))))
         sheet.style.setProperty('--edge-on', clamp((1 - progress) * 12))
         frame.style.width = `${W * s}px`; frame.style.height = `${H * s}px`
         size.textContent = `${Math.round(W * s)} × ${Math.round(H * s)}`

@@ -1484,7 +1484,7 @@ html { scroll-padding: calc(var(--bar) + 16px) 0 24px; }
 .bar > span:last-child { text-align: right; }
 
 /* BayarAja Household: one app for three roles, and the line that shows who holds the work */
-.hh-field { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hh-field { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .hh-field > li { display: grid; grid-template-rows: auto 1fr auto; gap: 16px; overflow: hidden; padding: 24px; border-radius: var(--r); background: rgb(var(--b)); }
 .hh-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .hh-phones img { width: 100%; height: auto; }
 .hh-field .tags { align-content: start; align-items: start; } .hh-text { padding-top: 8px; } .hh-text b { font-size: var(--md); line-height: var(--tight); font-weight: 500; } .hh-text p { margin-top: 8px; color: var(--soft); }
@@ -1660,3 +1660,27 @@ input, button, select, textarea { font-family: inherit; }
 .lift-frame > * { position: absolute; } .lift-frame i { width: 9px; height: 9px; margin: -4.5px; border: 1.5px solid rgb(var(--chart)); background: rgb(var(--a)); } .lift-frame i:nth-of-type(1) { left: 0; top: 0; } .lift-frame i:nth-of-type(2) { right: 0; top: 0; } .lift-frame i:nth-of-type(3) { left: 0; bottom: 0; } .lift-frame i:nth-of-type(4) { right: 0; bottom: 0; }
 .lift-name { left: 0; bottom: 100%; padding-bottom: 8px; color: rgb(var(--chart)); font-size: var(--xs); line-height: 16px; font-weight: 500; } .lift-size { left: 50%; top: 100%; margin-top: 8px; translate: -50% 0; padding: 4px 8px; border-radius: 4px; background: rgb(var(--chart)); color: rgb(var(--on)); font-size: var(--xs); line-height: 16px; font-weight: 600; white-space: nowrap; }
 .lift-frame svg { left: 100%; top: 100%; margin: -3px; fill: rgb(var(--t)); stroke: rgb(var(--b)); }
+
+/* four roles in the field app */
+.hh-phones img:only-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+@container page (min-width: 901px) and (max-width: 1240px) { .hh-field { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hh-phones { max-width: 400px; width: 100%; margin-inline: auto; } }
+
+/* the cover: words and numbers on the left, one screen in three stages on the right */
+.hero-stack { flex: 1; min-height: 0; container: stack / size; display: grid; grid-template: 100% / 100%; place-items: center; }
+.hero-stack > div { position: relative; width: min(100cqw, 74.18cqh); aspect-ratio: 1080 / 1456; }
+.hero-stack img { position: absolute; left: -10.185%; width: 120.37%; max-width: none; height: auto; }
+.hero-stack img:nth-child(1) { top: 46.57%; translate: 0 calc(max(var(--fold, 0), var(--rest, 0)) * -40%); } .hero-stack img:nth-child(2) { top: 19.09%; } .hero-stack img:nth-child(3) { top: -8.38%; translate: 0 calc(max(var(--fold, 0), var(--rest, 0)) * 40%); }
+/* little height: the stages sit closer, so the screen stays large */
+@container stack (max-height: 260px) { .hero-stack > div { --rest: .6; width: min(100cqw, 104cqh); } }
+@container stack (max-height: 90px) { .hero-stack > div { display: none; } }
+.hero .metrics-hero.metrics-hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 24px 0 0; border: 0; border-top: 1px solid rgb(var(--t) / .32); border-radius: 0; background: none; overflow: visible; }
+.hero .metrics-hero.metrics-hero > .metric { padding: 0; background: none; }
+#main .hero .metrics-hero .metric dt { margin-bottom: 8px; } .hero .metrics-hero .metric dd { max-width: 14ch; }
+@container page (min-width: 860px) {
+  .hero > .wrap { display: grid; grid-template: auto minmax(0, 1fr) / minmax(var(--words, 440px), 1fr) minmax(0, 1fr); gap: 32px 48px; }
+  .hero h1 br { display: none !important; } .hero h1 { max-width: 660px; }
+  .hero-copy { padding: 0; } .hero-stack { grid-area: 1 / 2 / 3 / 3; justify-items: end; } .hero .metrics-hero.metrics-hero { align-self: end; }
+}
+@container page (max-width: 640px) { .hero .metrics-hero.metrics-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 8px; padding-top: 16px; } #main .hero .metrics-hero .metric dt { margin-bottom: 0; } .hero .metrics-hero .metric dd { max-width: none; } }
+@container page (min-width: 1100px) { .hero > .wrap { --words: 640px; } }
+@media (max-height: 660px) and (min-width: 768px) { .hero h1 { font-size: var(--xl) !important; } }

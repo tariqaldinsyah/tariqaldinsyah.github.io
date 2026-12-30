@@ -9,10 +9,11 @@ export const household = [
   {
     title: x('Who does what', 'Pembagian role'), text: x('The admin works on the web, the field team works in the app.', 'Admin bekerja di web, tim lapangan bekerja di aplikasi.'),
     blocks: [
-      { title: x('In the field: one app, 3 roles', 'Di lapangan: satu aplikasi, 3 role'), text: x('Everyone opens BayarAja SF. The menu depends on the role.', 'Semuanya membuka BayarAja SF. Menunya mengikuti role.'), body: [{ kind: 'field', items: [
+      { title: x('In the field: one app, 4 roles', 'Di lapangan: satu aplikasi, 4 role'), text: x('Everyone opens BayarAja SF. The menu depends on the role.', 'Semuanya membuka BayarAja SF. Menunya mengikuti role.'), body: [{ kind: 'field', items: [
         { name: sales, text: x('Sells IndiHome and records the order.', 'Menjual IndiHome dan mencatat pesanannya.'), menus: ['Input Order', x('Registration', 'Registrasi')], screens: [['hh-io', x('Input Order list', 'Daftar Input Order')], ['hh-form', x('Registration form', 'Form registrasi')]] },
         { name: canvasser, text: x('Takes back a device, swaps it for a new one, or collects a bill.', 'Mengambil perangkat, menggantinya dengan yang baru, atau menagih.'), menus: ['Dismantle', x('Billing', 'Penagihan')], screens: [['hh-wo', x('Dismantle work orders', 'Daftar work order dismantle')], ['hh-pay', x('Payment screen', 'Layar pembayaran')]] },
         { name: warehouse, text: x('Scans devices in and out, and checks their condition.', 'Scan perangkat masuk dan keluar, lalu cek kondisinya.'), menus: ['Inbound', 'Refurbish', 'Outbound'], screens: [['hh-in', x('Inbound form', 'Form inbound')], ['hh-check', x('Condition check', 'Pengecekan barang')]] },
+        { name: installer, text: x('Creates the ticket, collects the device, then installs it.', 'Membuat tiket, mengambil perangkat, lalu memasangnya.'), menus: ['Input Order'], screens: [['hh-io', x('Order list with pickup and installation status', 'Daftar order dengan status pengambilan dan pemasangan')]] },
       ] }] },
       { title: x('In the office: one website per admin role', 'Di kantor: satu website per role admin'), text: x('18 menu pages in total, split by the job of each admin.', 'Totalnya 18 halaman menu, dibagi sesuai tugas tiap admin.'), body: [{ kind: 'numbers', items: [
         [x('4 pages', '4 halaman'), salesAdmin, x('Uploads sales status and watches the targets', 'Upload status penjualan dan memantau target')],

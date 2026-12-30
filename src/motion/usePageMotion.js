@@ -76,7 +76,10 @@ export function usePageMotion(root, pathname) {
         const tl = gsap.timeline({ paused: !!opening, defaults: { ease: 'power4.out' } })
         tl.from(q('.word > span'), { yPercent: 115, duration: 1, stagger: .07 })
           .from(q('em'), { opacity: 0, filter: 'blur(12px)', duration: 1.1, ease: 'power2.out', clearProps: 'opacity,filter' }, .25)
-          .from(q('.hero-copy > p, .hero-actions > *'), { opacity: 0, y: 18, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .45)
+          .from(q('.hero-copy > p, .hero-actions > *, .metrics-hero .metric'), { opacity: 0, y: 18, duration: .7, stagger: .08, clearProps: 'transform,opacity' }, .45)
+          // the finished phone opens into its three stages
+          .from(q('.hero-stack img:nth-child(1)'), { yPercent: -40, duration: 1.4, ease: 'power3.inOut', clearProps: 'transform' }, .2)
+          .from(q('.hero-stack img:nth-child(3)'), { yPercent: 40, duration: 1.4, ease: 'power3.inOut', clearProps: 'transform' }, .2)
         opening?.then(() => { if (!gone) tl.play() })
       }
 
