@@ -337,7 +337,7 @@ export const id = {
   "Before and after": "Sebelum dan sesudah",
   "After": "Sesudah",
   "Slide between the old and the new screen": "Geser untuk membandingkan layar lama dan baru",
-  "Savings, loans and SHU now have their own cards right under the balance.": "Simpanan, pinjaman, dan SHU kini punya kartu sendiri, tepat di bawah saldo.",
+  "Savings, loans and SHU now share one card with the balance, each in its own tab.": "Simpanan, pinjaman, dan SHU kini satu kartu dengan saldo, masing-masing di tabnya sendiri.",
   "Outlet stock and digital products now have their own tab, with both balances at the top of the page.": "Stok outlet dan produk digital kini punya tab sendiri, dan kedua saldo langsung terlihat di atas.",
   "Grew active users 20% in 3 months by interviewing 50 Telkomsel employees and redesigning the whole member app in 2 months.": "Menaikkan pengguna aktif 20% dalam 3 bulan. Saya mewawancarai 50 karyawan Telkomsel, lalu mendesain ulang seluruh aplikasi anggota dalam 2 bulan.",
   "2 months for the redesign": "2 bulan",
@@ -748,5 +748,7 @@ export const id = {
   "The product uses Plus Jakarta Sans.": "Di produknya memakai Plus Jakarta Sans.",
   "CoopIn admin dashboard and the member app": "Dashboard admin CoopIn dan aplikasi anggota",
   "BayarAja home, all products and the pulsa screen": "Beranda BayarAja, semua produk, dan layar pulsa",
-  "MyKisel home, the list of services and E-Cafeteria": "Beranda MyKisel, daftar layanan, dan E-Cafeteria",
+  "MyKisel login, home and biometric login": "Halaman masuk, beranda, dan aktivasi biometrik MyKisel",
+  "MyKisel login and home on two phones": "Halaman masuk dan beranda MyKisel di dua ponsel",
+  "MyKisel login page": "Halaman masuk MyKisel",
 }
