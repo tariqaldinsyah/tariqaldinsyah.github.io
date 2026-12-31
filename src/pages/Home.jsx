@@ -26,7 +26,7 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-copy">
             <h1><Words>{t('Building Scalable')}</Words> <em>{t('digital ecosystem')}</em> <br /><Words>{t('and User Centered Products')}</Words></h1>
-            <p>{t('Product Designer in South Jakarta. I do the research, write the requirements, design the screens, and work with developers until handoff.')}</p>
+            <p>{t('Product Designer in South Jakarta. I start from what users and the business need, design the product, and stay until it is built.')}</p>
             <div className="hero-actions">
               <Pill solid href={c.CV} target="_blank" rel="noopener" onClick={() => countEvent('cv')}>{t('Download CV')}</Pill>
               <Pill to="/projects">{t('My Work')}</Pill>

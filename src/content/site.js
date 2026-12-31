@@ -6,6 +6,7 @@ export const EMAIL = 'aldinsyah1610@gmail.com'
 export const contacts = [
   ['Mail', `mailto:${EMAIL}`],
   ['Phone', 'tel:+62811922857'],
+  ['WhatsApp', 'https://wa.me/62811922857'],
   ['TikTok', 'https://www.tiktok.com/@tariqaldinsyah'],
   ['Behance', 'https://www.behance.net/tariqaldinsyah'],
   ['LinkedIn', 'https://www.linkedin.com/in/tariqaldinsyah'],
@@ -22,6 +23,7 @@ export const presence = [
   ['behance', 'Behance', 'Tariq Aldinsyah', url.Behance],
   ['tiktok', 'TikTok', 'Tariq Aldinsyah', url.TikTok],
   ['phone-box-g', 'Phone', '+62 811 922 857', url.Phone],
+  ['whatsapp', 'WhatsApp', '+62 811 922 857', url.WhatsApp],
 ]
 
 export const heroMetrics = [
@@ -51,7 +53,7 @@ export const schools = [
   { title: x('Master of Management', 'S2 Manajemen'), place: 'Telkom University', years: '2025 - 2027', from: '2025-02-01', to: '2027-12-31' },
 ]
 export const won = {
-  team: { photo: 'me-team-3', focus: '50% 62%', alt: x('The team with the 1st place sign of the Innovation Awards', 'Tim memegang papan Juara 1 Innovation Awards') },
+  team: { photo: 'me-team-1', focus: '56% 60%', alt: x('The office team together, most of them in white', 'Tim kantor berfoto bersama, kebanyakan berbaju putih') },
   visit: { photo: 'me-field-1', focus: '50% 70%', alt: x('With the team at a phone credit counter', 'Bersama tim di konter pulsa') },
   ride: { photo: 'me-ride-2', focus: '50% 92%', alt: x('Motorbikes on a road in the fog', 'Motor di jalan berkabut') },
   camera: { photo: 'me-photo-3', focus: '50% 62%', alt: x('A film camera in Tokyo', 'Kamera film di Tokyo') },
@@ -67,16 +69,16 @@ export const approach = [
 
 // name in the list, short result, sentence under the picture
 export const selected = [
+  { id: 'mykisel-redesign', name: 'MyKisel', short: 'About 20% more active users', image: 'mykisel-cover',
+    text: 'Most members only opened the app for the yearly profit share. I asked 50 employees what they needed and redesigned it around that. Active users went up by about 20%.' },
   { id: 'coopin-ecosystem', name: 'CoopIn', short: '3 cooperatives on one platform', image: 'coopin-cover',
     text: 'Cooperative staff kept everything in spreadsheets, often twice. Now three cooperatives share one system, and members check their savings on their phone.' },
   { id: 'bayaraja', name: 'BayarAja', short: 'More products that outlets can find and sell', image: 'bayaraja-cover',
     text: 'Outlets kept buying the same product, because the rest was hard to find. I gave digital products their own tab, so they can see what else they can sell.' },
-  { id: 'bayaraja-household', name: 'BayarAja Household', short: 'Field teams that don’t wait for each other', image: 'household-hero',
-    text: 'IndiHome field teams had to wait for data from another team before they could start. Now each of them sees their own tasks in the same system.' },
-  { id: 'mykisel-redesign', name: 'MyKisel', short: 'About 20% more active users', image: 'mykisel-cover',
-    text: 'Most members only opened the app for the yearly profit share. I asked 50 employees what they needed and redesigned it around that. Active users went up by about 20%.' },
   { id: 'rakit-ecosystem', name: 'Rakit Ecosystem', short: 'Build it once, use it again', image: 'rakit-cover',
     text: 'Every new app meant building the same features again. I designed modules that can be reused, and the HR one already runs in four apps. 1st place, Kisel Innovation Award 2024.' },
+  { id: 'bayaraja-household', name: 'BayarAja Household', short: 'Field teams that don’t wait for each other', image: 'household-hero',
+    text: 'IndiHome field teams had to wait for data from another team before they could start. Now each of them sees their own tasks in the same system.' },
   { id: 'mobile-lithium-backup-power', name: 'Mobile Lithium Backup Power', short: 'Backup power where a car can’t go', image: 'mlbp-wide',
     text: 'The generator car often can’t enter the alley where a cell tower stands. I talked to five technicians, then designed an electric trike that can.' },
   { id: 'e-tricycle', name: 'E-Tricycle', short: 'Pedaling instead of pushing a cart', image: 'trike-wide',
@@ -114,4 +116,4 @@ export const tools = [
   ['claude', 'Claude Code', x('Automation', 'Otomatisasi')],
 ]
 
-export const footerText = 'Product Designer in South Jakarta. Product designs for fintech, cooperatives, HR, field operations and industrial design, from requirement writing to design handoff.'
+export const footerText = 'Product Designer in South Jakarta. Products for fintech, cooperatives, HR, field operations and industrial design, from the first interview until they are built.'

@@ -38,7 +38,7 @@ const selected = {
     ],
     flow: { title: 'Try it yourself', text: 'You are the outlet, and a customer wants pulsa. Tap the phone to sell it.', steps: ['Pick a product on home', 'Enter number and amount', 'Check the order', 'Pay with Saldo and a PIN'] },
     compare: { title: 'Before and after', text: 'Shop stock and digital products each have a tab now, and both balances are at the top.', image: 'bayaraja-versus', alt: 'Old BayarAja home next to the new one' },
-    next: ['mykisel-redesign', 'MyKisel', 'Active users up about 20% in 3 months'],
+    next: ['rakit-ecosystem', 'Rakit', 'Build it once, use it again'],
   },
   'mykisel-redesign': {
     stores: [['Google Play', 'https://play.google.com/store/apps/details?id=com.kiselindonesia.MyKisel'], ['App Store', 'https://apps.apple.com/id/app/mykisel/id1613661432']],
@@ -53,9 +53,9 @@ const selected = {
     images: [[260, 'mykisel-app', 'MyKisel login and home on two phones', { left: '14.62%', top: '7.67%', width: '70.77%' }], [284, 'mykisel-login', 'MyKisel login page', 'cover'], [571, 'mykisel-compare', 'Old MyKisel home next to the new one', 'cover']],
     did: [
       ['I asked before I designed.', 'Fifty employees told me what they needed from their cooperative. That became the feature list.'],
-      ['The carpool feature had to go.', 'Nobody used it. Ordering from the canteen and sending money to other members took its place.'],
+      ['Members got a card of their own.', 'The card in the app shows who they are. Later it can also bring them perks from Kisel.'],
       ['Every screen was drawn before the coding started.', 'From ordering lunch to the details of a loan, so there was nothing left to guess.'],
-      ['More people came back.', 'Active users went up by about 20% in three months.'],
+      ['More people came back.', 'We followed the number of active users after the release. In three months it went up by about 20%.'],
     ],
     compare: { title: 'Before and after', text: 'Savings, loans and SHU are now on the home page, one tap apart.', image: 'mykisel-versus', alt: 'Old MyKisel home next to the new one' },
     next: ['coopin-ecosystem', 'CoopIn', '3 cooperatives on one platform'],
@@ -74,6 +74,7 @@ const more = {
     solution: 'Now a team picks the modules it needs and puts them together. They look and work the same, so what you learn in one app still helps in the next. The HR module already runs in Marissa, iFMC, Harmony and Kamila.',
     metrics: [['4', 'HR apps built on one module: Marissa, iFMC, Harmony and Kamila'], ['3', 'module families: HR, payments and cooperatives'], ['1st place', 'at the Kisel Innovation Award 2024']],
     features: [['Component library', 'Parts for shopping, cooperative and cashier apps, ready to use.'], ['Ecosystem blueprint', 'A map that shows which module connects to which.'], ['Shared design system', 'The same colors, type and spacing in every product.'], ['Assembly flow', 'The steps from a set of modules to a new app.']],
+    next: ['bayaraja-household', 'BayarAja Household', 'Field teams that don’t wait for each other'],
   },
   apihub: {
     crumb: 'APIHUB', title: 'APIHUB',

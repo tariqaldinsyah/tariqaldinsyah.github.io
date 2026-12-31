@@ -8,7 +8,7 @@ import { useSettings } from '../lib/settings'
 import { contacts, selected } from '../content/site'
 
 const about = [['/#about', 'user', 'About Me'], ['/#approach', 'palette', 'Design Approach'], ['/#skills', 'star', 'Skills'], ['/#quotes', 'quote', 'Testimonials'], ['/#off', 'camera', 'Off Screen']]
-const reach = { Mail: 'mail', Phone: 'phone', TikTok: 'tiktok', Behance: 'behance', LinkedIn: 'in', Threads: 'threads', Instagram: 'ig' }
+const reach = { Mail: 'mail', Phone: 'phone', WhatsApp: 'whatsapp', TikTok: 'tiktok', Behance: 'behance', LinkedIn: 'in', Threads: 'threads', Instagram: 'ig' }
 const out = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})
 const spy = (to) => to.slice(2)
 

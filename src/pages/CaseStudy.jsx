@@ -1,9 +1,11 @@
 import SwipeBar from '../components/SwipeBar'
+import Focus from '../components/Focus'
+import { focus, signs } from '../content/focus'
 import { useSmall } from '../lib/useSmall'
 import { Story } from '../components/Visuals'
 import { useLayoutEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
-import { BarLink, Gallery, ImageRow, Metrics } from '../components/ui'
+import { BarLink, Gallery, Icon, ImageRow, Metrics } from '../components/ui'
 import { EcosystemExplorer, ValueFlow } from '../components/Ecosystem'
 import Explode from '../components/Explode'
 import Lens from '../components/Lens'
@@ -112,10 +114,12 @@ export default function CaseStudy() {
 
       {id === 'mykisel-redesign' && <Panel title={t('Behind the new home')} text={t('Move the lens over the screen to see the layout, spacing and sizes under it.')}><Lens /></Panel>}
 
-      {b?.pick && <Panel id="decisions" part={t('Decisions')} title={t('Three choices that shaped the product')} text={t('Next to each one is the option I left behind.')}><Decisions items={b.pick} /></Panel>}
+      {b?.pick && <Panel id="decisions" part={t('Decisions')} title={t(b.pick.length === 4 ? 'Four choices that shaped the product' : 'Three choices that shaped the product')} text={t('Next to each one is the option I left behind.')}><Decisions items={b.pick} /></Panel>}
+
+      <Panel part={t('Priorities')} title={t('What came first')}><Focus {...focus[id]} /></Panel>
 
       {p.did && <Panel part={t('Result')} title={say(s.result)}>
-        <ul className="did" tabIndex={small ? 0 : undefined}>{p.did.map(([a, c]) => <li key={a}><h3>{t(a)}</h3><p>{t(c)}</p></li>)}</ul><SwipeBar />
+        <ul className="did" tabIndex={small ? 0 : undefined}>{p.did.map(([a, c], i) => <li key={a}><Icon name={`line-${signs[id][i]}`} size={40} /><h3>{t(a)}</h3><p>{t(c)}</p></li>)}</ul><SwipeBar />
       </Panel>}
 
       {!list && p.features && <Panel title={t('Main features')}><Features id={id} items={p.features} /></Panel>}
