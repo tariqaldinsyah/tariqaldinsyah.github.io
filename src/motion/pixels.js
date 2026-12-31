@@ -30,6 +30,7 @@ export function pixelEdges(main) {
   if (!edges.length) return () => {}
   const place = (e) => {
     const m = main.getBoundingClientRect(), h = e.host.getBoundingClientRect(), cell = e.c.offsetHeight / ROWS
+    if (!cell || !m.width) return // the page is just leaving
     e.c.style.left = `${m.left - h.left}px`; e.c.style.width = `${m.width}px`
     const cols = Math.round(m.width / cell), rnd = seeded(7 + e.i * 31), dpr = Math.min(2, devicePixelRatio)
     e.c.width = Math.round(m.width * dpr); e.c.height = Math.round(e.c.offsetHeight * dpr); e.sx = e.c.width / cols; e.sy = e.c.height / ROWS; e.last = -1

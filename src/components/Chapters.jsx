@@ -1,3 +1,4 @@
+import { ratios } from '../lib/ratios'
 import { useRef } from 'react'
 import { useInView } from 'motion/react'
 import { useSettings } from '../lib/settings'
@@ -46,7 +47,7 @@ const List = ({ rows, as, narrow, ...look }) => (as === 'track' ? <V.Steps rows=
 
 function Figs({ n, items }) {
   const say = useSay()
-  return <ul className="figs" style={{ '--n': n }}>{items.map(([name, text]) => <li key={name}><Img name={name} alt="" /><p>{say(text)}</p></li>)}</ul>
+  return <ul className="figs" style={{ '--n': n }}>{items.map(([name, text]) => <li key={name} style={{ '--r': ratios[name] }}><Img name={name} alt="" /><p>{say(text)}</p></li>)}</ul>
 }
 
 const photos = ['ring-base', 's-ring-floor', 'mlbp-rider', 'trike-rider']

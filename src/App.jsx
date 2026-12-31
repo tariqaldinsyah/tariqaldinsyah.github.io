@@ -5,10 +5,7 @@ import { scrollToTarget, scrollToY } from './motion/scroll'
 import { countPage } from './lib/stats'
 import { list, returnTo } from './motion/trip'
 import Layout from './components/Layout'
-import Home from './pages/Home'
-import CaseStudy from './pages/CaseStudy'
-import AllProjects from './pages/AllProjects'
-import NotFound from './pages/NotFound'
+import { Page } from './lib/pages'
 
 function ScrollManager() {
   const { pathname, hash, key } = useLocation()
@@ -35,10 +32,10 @@ export default function App() {
         <ScrollManager />
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/projects" element={<AllProjects />} />
-            <Route path="/projects/:id" element={<CaseStudy />} />
-            <Route path="*" element={<NotFound />} />
+            <Route path="/" element={<Page name="home" />} />
+            <Route path="/projects" element={<Page name="list" />} />
+            <Route path="/projects/:id" element={<Page name="project" />} />
+            <Route path="*" element={<Page name="lost" />} />
           </Route>
         </Routes>
       </BrowserRouter>

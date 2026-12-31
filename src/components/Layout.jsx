@@ -19,7 +19,7 @@ import { setTones } from '../motion/tones'
 function Brand({ className = '' }) {
   return (
     <Link to="/" className={`brand ${className}`} aria-label="Tariq Aldinsyah">
-      <span className="avatar"><Img name="portrait" alt="" loading="eager" /></span>
+      <span className="avatar"><Img name="portrait-s" alt="" loading="eager" /></span>
       <span>Tariq <b>Aldinsyah</b></span>
     </Link>
   )
@@ -172,6 +172,12 @@ export default function Layout() {
   const goal = loc.hash
   useLayoutEffect(() => { setTones(main.current); if (goal && main.current.querySelector('.case')) { const el = document.getElementById(goal.slice(1)); if (el) scrollToTarget(el, true) } }, [loc.pathname, goal])
   usePageMotion(main, loc.pathname)
+  // loops in a section that is off the screen are paused
+  useEffect(() => {
+    const io = new IntersectionObserver((list) => list.forEach((e) => e.target.toggleAttribute('data-away', !e.isIntersecting)), { rootMargin: '120px 0px' })
+    main.current.querySelectorAll('.band, .case > .wrap > *, .pick').forEach((n) => io.observe(n))
+    return () => io.disconnect()
+  }, [loc.pathname, length])
   useEffect(() => { let off; const id = requestAnimationFrame(() => { off = pixelEdges(main.current) }); return () => { cancelAnimationFrame(id); off?.() } }, [loc.pathname, theme, still, length])
 
   return (

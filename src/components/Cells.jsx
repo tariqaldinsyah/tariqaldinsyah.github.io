@@ -16,7 +16,7 @@ export default function Cells({ items, parts, className = '', as: Tag = 'ul', na
   const fill = narrow && !className.includes('split') // beside a picture the cells grow with it, the text stays at the top
   const n = items.length, a = place(n, narrow ? mid : wide), b = place(n, mid)
   return <Tag className={`cells ${className}`} style={{ '--w': a.all, '--w2': b.all, '--parts': parts + (fill ? 1 : 0), gridAutoRows: fill ? `${'auto '.repeat(parts)}1fr` : undefined }}>{items.map((x, i) => {
-    const ends = [i === n - a.last && 'wl', i === n - 1 && 'end', i === n - b.last && 'ml'].filter(Boolean).join(' ')
+    const ends = [i === n - a.last && 'wl', i === n - 1 && 'is-end', i === n - b.last && 'ml'].filter(Boolean).join(' ')
     return <li key={i} className={ends || undefined} style={{ '--s': a.span[i], '--s2': b.span[i] }}>{x}</li>
   })}</Tag>
 }

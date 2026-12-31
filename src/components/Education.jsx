@@ -29,7 +29,7 @@ export default function Education() {
     if (still || reduced()) return
     el.dataset.wait = ''
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); delete el.dataset.wait; el.dataset.go = '' } }, { threshold: .4 })
-    io.observe(el)
+    io.observe(el.parentElement) // the field itself is covered until then, so it would never count as seen
     return () => { io.disconnect(); delete el.dataset.wait }
   }, [still])
   const day = (ms) => new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(ms)
