@@ -1,5 +1,5 @@
 /* Visitor counts with GoatCounter: no cookies, no personal data. Fill in the account code to switch it on. */
-const CODE = ''
+const CODE = 'aldinsyah'
 const live = CODE && typeof location !== 'undefined' && location.hostname === 'tariqaldinsyah.github.io'
 
 if (live) {
