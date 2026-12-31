@@ -60,7 +60,7 @@ export const catalog = [
       ["PPNI", "Nursing standards app, 3 standard sets", "nexus-care"],
     ],
     [
-      ["BayarAja", "B2B app for outlets, 14 digital products", "bayaraja"],
+      ["BayarAja", "B2B app for outlets to sell digital products", "bayaraja"],
       ["BayarAja SF", "Field app for the sales force", "bayaraja-canvasser"],
       ["BayarAja POS", "Tablet and mobile POS, built in 1 month", "bayaraja-pos"],
       ["Piranti", "HRIS, mobile version"],

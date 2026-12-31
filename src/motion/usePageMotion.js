@@ -3,15 +3,14 @@ import { animate, stagger } from 'animejs'
 import { EASE, play } from './play'
 import { gsap, reduced, ScrollTrigger } from './scroll'
 import { arrive } from './trip'
-import { drawTimeline } from './timeline'
 import { opening } from './opening'
 import { DRAFT, clear, draft, prepare } from './draft'
 
 // Everything that rises into place when it enters the screen. Items that arrive together are staggered.
 const RISE = [
-  '.about p', '.timeline', '.intro p', '.approach-head p', '.flow-strip', '.kinds > *', '.bar-link',
+  '.about p', '.intro p', '.ap header p', '.kinds > *', '.bar-link',
   '.works-list li', '.chart', '.bento-box', '.end-list li', '.end-main',
-  '.bf-box', '.pick-why', '.try', '.qt-who', '.qt-deck', '.sheet-lead p', '.sheet-lead .tags', '.panel > header p', '.kop', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.cells', '.v-track', '.v-options', '.v-notes', '.v-whole', '.v-pins', '.v-story', '.v-lines', '.v-legs', '.v-call', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack', '.hh-field > li', '.hh-relay', '.bp-tools', '.hh-checks li',
+  '.bf-box', '.pick-why', '.try', '.qt-who', '.qt-deck', '.ph-text p', '.panel > header p', '.ph-facts', '.pair article', '.did li', '.steps li', '.lists ol', '.block header', '.table', '.cells', '.v-track', '.v-options', '.v-notes', '.v-whole', '.v-pins', '.v-story', '.v-lines', '.v-legs', '.v-call', '.figs li', '.bars', '.journey', '.matrix', '.swatches', '.rk-grid > *', '.rk-join', '.rk-hub', '.rk-lane', '.rk-wide', '.rk-tones li', '.ci-silo', '.ci-chain', '.ci-loop', '.ci-versus', '.ci-stages', '.ci-flow', '.role', '.roles-cube', '.eco-stack', '.hh-field > li', '.hh-relay', '.bp-tools', '.hh-checks li',
 ].join()
 const UNVEIL = '.portrait, .shot, .case-cover, .compare, .gallery img, .block-pic' // pictures: wiped open
 const HEADS = 'main .words'
@@ -50,8 +49,6 @@ function detail(el) {
   if (tags.length) play(tags, { opacity: 0, translate: '0 8px' }, { delay: 220, gap: 35, duration: 420 })
   const art = el.querySelector('.art')
   if (art) play([art], { clipPath: 'inset(0% 100% 0% 0%)' }, { to: { clipPath: 'inset(0% 0% 0% 0%)' }, delay: 150, duration: 900, ease: EASE.soft })
-  if (el.matches('.kop')) play(el.querySelectorAll('dd'), { translate: '0 115%' }, { delay: 250, gap: 50, duration: 500 })
-  if (el.matches('.timeline')) drawTimeline(el)
   chapter(el)
 }
 

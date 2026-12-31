@@ -14,17 +14,17 @@ export default function Handover({ children: [cover, next] }) {
     const track = ref.current, lift = track.firstElementChild, hero = lift.firstElementChild, sheet = track.lastElementChild
     const [frame, size] = [lift.querySelector('.lift-frame'), lift.querySelector('.lift-size')]
     let st
-    const clear = () => { hero.style.transform = ''; delete lift.dataset.off; lift.style.removeProperty('--fold') }
+    const clear = () => { hero.style.transform = ''; delete lift.dataset.off; lift.style.removeProperty('--fold'); lift.style.removeProperty('--over') }
     const build = () => {
       st?.kill(); st = null; clear()
       const bar = parseFloat(getComputedStyle(track).getPropertyValue('--bar'))
-      // a cover taller than the screen has to scroll, so it stays an ordinary section
-      if (reduced() || still || hero.offsetHeight > innerHeight - bar + 2) { delete track.dataset.on; return }
-      track.dataset.on = ''
+      // a cover that is a bit taller than the screen scrolls to its end first; a much taller one stays an ordinary section
+      const view = innerHeight - bar, extra = hero.offsetHeight - view, over = extra > 2 ? extra : 0
+      if (reduced() || still || over > view * .5) { delete track.dataset.on; return }
+      track.dataset.on = ''; lift.style.setProperty('--over', `${over}px`)
       const W = hero.offsetWidth, H = hero.offsetHeight, wait = parseFloat(getComputedStyle(sheet).marginTop)
-      sheet.style.setProperty('--at', `${-(H + wait) % 100}px`)
       const put = ({ progress }) => {
-        const y = progress * (H + wait), a = clamp(y / wait), s = 1 - .1 * ease(a) - .05 * progress
+        const y = progress * (H - over + wait), a = clamp(y / wait), s = 1 - .1 * ease(a) - .05 * progress
         hero.style.transform = y > .5 ? `scale(${s})` : ''
         lift.style.setProperty('--show', clamp(y / (wait * .25)))
         lift.style.setProperty('--fold', ease(clamp(y / (H * .5))))
@@ -33,7 +33,7 @@ export default function Handover({ children: [cover, next] }) {
         size.textContent = `${Math.round(W * s)} × ${Math.round(H * s)}`
         lift.toggleAttribute('data-off', progress === 1)
       }
-      st = ScrollTrigger.create({ trigger: track, start: `top ${bar}px`, end: `+=${H + wait}`, onUpdate: put, onRefresh: put })
+      st = ScrollTrigger.create({ trigger: track, start: `top ${bar - over}px`, end: `+=${H - over + wait}`, onUpdate: put, onRefresh: put })
       put(st)
     }
     build()

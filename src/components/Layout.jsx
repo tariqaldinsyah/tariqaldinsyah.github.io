@@ -59,7 +59,7 @@ function useSide(page, bar) {
 }
 
 /* Which menu entry matches the section being read on the home page. */
-const SPIED = ['about', 'education', 'achievement', 'off', 'approach', 'skills', 'quotes', 'work', 'contact']
+const SPIED = ['about', 'off', 'approach', 'skills', 'quotes', 'work', 'contact']
 function useSection(pathname) {
   const [now, setNow] = useState(null)
   useEffect(() => {
@@ -138,8 +138,6 @@ function Footer() {
             <h2>{t('Profile')}</h2>
             <ul>
               <li><Link to="/#about">{t('About Me')}</Link></li>
-              <li><Link to="/#education">{t('Education')}</Link></li>
-              <li><Link to="/#achievement">{t('Achievement')}</Link></li>
               <li><Link to="/#approach">{t('Design Approach')}</Link></li>
             </ul>
           </div>

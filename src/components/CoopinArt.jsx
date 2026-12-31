@@ -1,3 +1,4 @@
+import { Slide } from './SwipeBar'
 import { useRef, useState } from 'react'
 import { useInView } from 'motion/react'
 import { useSettings } from '../lib/settings'
@@ -115,9 +116,9 @@ export function Stages({ label, items }) {
   }
   return (
     <div className="ci-stages">
-      <div className="ci-tabs" role="tablist" aria-label={say(label)} ref={tabs} onKeyDown={key}>{items.map(([name, who], i) => (
+      <Slide><div className="ci-tabs" role="tablist" aria-label={say(label)} ref={tabs} onKeyDown={key}>{items.map(([name, who], i) => (
         <button key={i} type="button" role="tab" id={`stage-tab-${i}`} aria-controls="stage-panel" aria-selected={on === i} tabIndex={on === i ? 0 : -1} className={i < on ? 'past' : undefined} onClick={() => setOn(i)}><span className="num">{i + 1}</span><b>{say(name)}</b><small>{say(who)}</small></button>
-      ))}</div>
+      ))}</div></Slide>
       <p className="ci-now" aria-hidden="true"><b>{say(items[on][0])}</b>{say(items[on][1])}</p>
       <div role="tabpanel" id="stage-panel" aria-labelledby={`stage-tab-${on}`}><ol className="ci-steps" key={on}>{items[on][2].map((s, i) => <li key={i} style={{ '--i': i }}>{say(s)}</li>)}</ol></div>
     </div>

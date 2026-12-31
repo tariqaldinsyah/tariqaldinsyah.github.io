@@ -1,3 +1,5 @@
+import SwipeBar from '../components/SwipeBar'
+import { useSmall } from '../lib/useSmall'
 import { Story } from '../components/Visuals'
 import { useLayoutEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
@@ -16,6 +18,7 @@ import Jump from '../components/Jump'
 import TryBayarAja from '../components/TryBayarAja'
 import { cases, moreIds } from '../content/cases'
 import { brief } from '../content/brief'
+import { intro } from '../content/intro'
 import { story } from '../content/story'
 import { campus } from '../content/campus'
 import { coopin } from '../content/coopin'
@@ -23,7 +26,7 @@ import { rakit } from '../content/rakit'
 import { household } from '../content/household'
 import { useSettings } from '../lib/settings'
 import { useMeta } from '../lib/useMeta'
-import { Count, Words } from '../motion/text'
+import { Words } from '../motion/text'
 import { CollectionRound, LampBuild, PedatiParts } from '../components/Signature'
 import RoleMap from '../components/RoleMap'
 import RakitModule from '../components/RakitModule'
@@ -56,6 +59,7 @@ function Features({ id, items }) {
 }
 
 export default function CaseStudy() {
+  const small = useSmall()
   const { id } = useParams()
   const p = Object.hasOwn(cases, id) ? cases[id] : null
   const { t, lang } = useSettings()
@@ -87,13 +91,13 @@ export default function CaseStudy() {
   const long = more.length > 0 || !!list
   return (
     <div className="case" ref={root}><div className="wrap">
-      <Sheet name={p.title} title={say(s.head)} lead={p.lead} tags={p.tags} facts={p.facts} hero={p.hero} />
+      <Sheet title={say(s.head)} text={long && full ? t(p.lead) : intro[id][lang]} role={p.facts[0][1]} tags={p.tags} facts={long && full ? p.facts.slice(1) : null} hero={p.hero} stores={p.stores} />
 
-      <section className="panel overview">
+      {(long || p.metrics || p.images) && <section className="panel overview">
         {long && <Reading full={full} change={change} root={root} />}
-        <Metrics items={p.metrics} />
+        {p.metrics && <Metrics items={p.metrics} />}
         {p.images && <ImageRow images={p.images} className="image-row-case" />}
-      </section>
+      </section>}
 
       <section className="panel" data-part={t('Problem')}>
         <div className="story">
@@ -111,7 +115,7 @@ export default function CaseStudy() {
       {b?.pick && <Panel id="decisions" part={t('Decisions')} title={t('Three choices that shaped the product')} text={t('Next to each one is the option I left behind.')}><Decisions items={b.pick} /></Panel>}
 
       {p.did && <Panel part={t('Result')} title={say(s.result)}>
-        <ul className="did">{p.did.map(([n, a, c]) => <li key={a}><span className="num"><Count>{t(n)}</Count></span><p><b>{t(a)}</b> {t(c)}</p></li>)}</ul>
+        <ul className="did" tabIndex={small ? 0 : undefined}>{p.did.map(([a, c]) => <li key={a}><h3>{t(a)}</h3><p>{t(c)}</p></li>)}</ul><SwipeBar />
       </Panel>}
 
       {!list && p.features && <Panel title={t('Main features')}><Features id={id} items={p.features} /></Panel>}

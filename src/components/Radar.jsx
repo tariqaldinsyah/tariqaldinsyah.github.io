@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
-import { axes, axisTotals, radar, skills } from '../content/site'
+import { axes, axisTotals, radar, skills, tools } from '../content/site'
+import { toolIcons } from '../content/toolIcons'
 import { useSettings } from '../lib/settings'
+import { useSmall } from '../lib/useSmall'
 import { gsap, reduced } from '../motion/scroll'
 
 const R = 84, CX = 160, CY = 132
@@ -12,7 +14,7 @@ const average = axes.map((_, i) => radar.reduce((a, p) => a + share(p.used)[i], 
 const total = axisTotals.reduce((a, b) => a + b, 0)
 // label anchor, x, baseline of the first line
 const labels = [['middle', 160, 17.6], ['start', 247.89, 101.6], ['middle', 243.37, 227.6], ['middle', 82.63, 227.6], ['end', 72.11, 101.6]]
-// the side of the chart each row of skills belongs to, Data and Tools has none
+// the side of the chart each row of skills belongs to, Tools has none and gets a card of its own
 const sides = [0, 1, 2, 3, -1, 4]
 
 /* One chart for the three projects. Its shape moves from one project to the next, the points are set straight on the drawing. */
@@ -53,13 +55,27 @@ function Chart({ name, used, axis, setAxis }) {
   )
 }
 
+const Tools = () => {
+  const { lang } = useSettings()
+  return <ul className="tools">{tools.map(([k, name, use]) => <li key={k}><i aria-hidden="true"><svg viewBox={toolIcons[k][0]} dangerouslySetInnerHTML={{ __html: toolIcons[k][1] }} /></i><span><b>{name}</b>{use[lang]}</span></li>)}</ul>
+}
+
 /* The chart on the left, all skills in one list on the right. Pick a project and every row counts along;
-   point at a row and its side of the chart lights up. */
+   point at a row and its side of the chart lights up. On a phone it is only the list, one group open at a time. */
 export default function SkillBoard() {
   const { t } = useSettings()
   const [on, setOn] = useState(0)
   const [axis, setAxis] = useState(null)
+  const small = useSmall(), [open, setOpen] = useState(0)
   const p = radar[on]
+  if (small) return (
+    <ul className="card skills-fold">{skills.map(([title, list], i) => (
+      <li key={title} data-open={open === i ? '' : undefined}>
+        <h3><button type="button" aria-expanded={open === i} aria-controls={`skill-${i}`} onClick={() => setOpen(open === i ? -1 : i)}>{t(title)}<i aria-hidden="true" /></button></h3>
+        <div id={`skill-${i}`} className="skills-in" inert={open !== i}>{list === 'tools' ? <div><Tools /></div> : <p>{list.join(', ')}</p>}</div>
+      </li>
+    ))}</ul>
+  )
   return (
     <div className="bento">
       <figure className="card chart bento-chart">
@@ -75,14 +91,16 @@ export default function SkillBoard() {
       </figure>
       <ul className="card skills">{skills.map(([title, list], i) => {
         const k = sides[i]
+        if (k < 0) return null
         return (
-          <li className={k >= 0 && axis === k ? 'lit' : undefined} key={title} onPointerEnter={() => setAxis(k < 0 ? null : k)} onPointerLeave={() => setAxis(null)}>
+          <li className={axis === k ? 'lit' : undefined} key={title} onPointerEnter={() => setAxis(k)} onPointerLeave={() => setAxis(null)}>
             <h3>{t(title)}</h3>
             <p>{list.join(', ')}</p>
-            {k >= 0 && <span className="bento-count">{p.used[k]} {t('of')} {axisTotals[k]}</span>}
+            <span className="bento-count">{p.used[k]} {t('of')} {axisTotals[k]}</span>
           </li>
         )
       })}</ul>
+      <section className="card tools-card"><h3>{t('Tools')}</h3><Tools /></section>
     </div>
   )
 }

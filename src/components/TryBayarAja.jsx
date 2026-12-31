@@ -28,7 +28,7 @@ export default function TryBayarAja({ steps }) {
     go(2)
   }
   const wrong = (e) => { if (e.target === e.currentTarget && at === 0) setMiss(t('Tap Pulsa to start.')) }
-  const name = k && `Telkomsel ${k}K Reguler`, price = k && rp(k * 1000 + 400)
+  const name = k && `Pulsa ${k}K`, price = k && rp(k * 1000 + 400)
   return (
     <div className="try">
       <div className="try-phone" ref={screen}>
@@ -38,7 +38,7 @@ export default function TryBayarAja({ steps }) {
           {at > 0 && at < 4 && <button type="button" className="try-back" aria-label={t('Back')} onClick={() => go(at - 1)} />}
           {at === 1 && <>
             <input className="try-number" data-next type="text" inputMode="numeric" autoComplete="off" maxLength={13} value={number} aria-label={t('Phone number')} onChange={(e) => { setNumber(e.target.value.replace(/\D/g, '')); setMiss('') }} />
-            <div className="try-amounts" role="group" aria-label={t('Amount')}>{amounts.map((n) => <button key={n} type="button" aria-pressed={k === n} onClick={() => { setK(n); setMiss(''); setTaps((v) => v + 1) }}><span>Telkomsel {n}K</span><b>{rp(n * 1000 + 400)}</b></button>)}</div>
+            <div className="try-amounts" role="group" aria-label={t('Amount')}>{amounts.map((n) => <button key={n} type="button" aria-pressed={k === n} onClick={() => { setK(n); setMiss(''); setTaps((v) => v + 1) }}><span>Pulsa {n}K</span><b>{rp(n * 1000 + 400)}</b></button>)}</div>
             <button type="button" className="try-hot plain" style={{ left: '11%', top: '87.2%', width: '77.5%', height: '5.8%' }} aria-label="Lanjutkan" onClick={next} />
           </>}
           {at === 2 && <>

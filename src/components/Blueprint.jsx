@@ -1,3 +1,4 @@
+import { Slide } from './SwipeBar'
 import { useMemo, useState } from 'react'
 import { useSettings } from '../lib/settings'
 import { useWidth } from '../lib/useWidth'
@@ -90,13 +91,13 @@ const words = {
 
 /* The phone list: all modules, folded, or only the steps of the chosen flow or role. */
 function List({ flow, role, off, box, say }) {
-  if (flow) return <section className="bp-zone"><h4>{say(flows[flow].name)}</h4><ol>{flows[flow].ids.map((id) => box(by[id]))}</ol></section>
+  if (flow) return <section className="bp-zone"><h4>{say(flows[flow].name)}</h4><ol className="bp-rail">{flows[flow].ids.map((id) => box(by[id]))}</ol></section>
   const list = zones.map((z) => [z, inOrder(z.id).filter((n) => !off(n.id))]).filter(([, steps]) => steps.length)
   if (role) return list.map(([z, steps]) => <section key={z.id} className={`bp-zone ${z.id} loose`}><h4>{say(z.title)}</h4><ol>{steps.map((n) => box(n))}</ol></section>)
   return list.map(([z, steps], i) => (
     <details key={z.id} className={`bp-zone ${z.id}`} open={i === 0}>
       <summary><h4>{say(z.title)}</h4><small>{steps.length} {say({ en: 'steps', id: 'langkah' })}</small><Icon name="chev16" /></summary>
-      <ol>{steps.map((n) => box(n))}</ol>
+      <ol className={z.id === 'watch' ? undefined : 'bp-rail'}>{steps.map((n) => box(n))}</ol>
     </details>
   ))
 }
@@ -119,7 +120,7 @@ export default function Blueprint() {
   const p = useMemo(() => (wide ? plan(width) : null), [wide, width])
   const seen = useSeen(ref, wide)
   const play = (name) => { setFlow(name); setRole(null); setPaused(false); setDone(false); setRound((n) => n + 1) }
-  useFlows({ sheet: ref, plan: width ? p : null, draw: route, flow, round, paused: paused || (calm && !flow), onEnd: () => setDone(true) })
+  useFlows({ sheet: ref, plan: width ? p : null, draw: route, flow, role, round, paused: paused || (calm && !flow), onEnd: () => setDone(true) })
   const path = flow && flows[flow].ids
   const off = (id) => (path ? !path.includes(id) : role && !mine(id, role))
   const cut = ({ a, b, stop }) => (path ? stop || path.indexOf(b) !== path.indexOf(a) + 1 || !path.includes(a) : role && (off(a) || !by[a].who) && (off(b) || !by[b].who))
@@ -129,7 +130,7 @@ export default function Blueprint() {
   const box = (n, style) => (
     <li key={n.id} data-box={n.id} className={come(n.id, `bp-box ${n.kind ?? ''}${n.start ? ' start' : ''}${off(n.id) ? ' dim' : ''}`)} style={{ ...style, ...late(n.id) }}>
       <b>{say(n.name)}</b>{n.who ? <small>{say(roles[n.who])}{n.tool && `, ${say(tools[n.tool])}`}{n.text && `, ${say(n.text)}`}</small> : n.text && <small>{say(n.text)}</small>}
-      {!wide && n.alt && <span className="bp-alt">{n.alt.map((a, i) => <small key={i}>{say(a)}</small>)}</span>}
+      {!wide && <i className="bp-run" aria-hidden="true" />}{!wide && n.alt && <span className="bp-alt">{n.alt.map((a, i) => <small key={i}>{say(a)}</small>)}</span>}
     </li>
   )
   const still = reduced()
@@ -137,18 +138,18 @@ export default function Blueprint() {
     <div className="bp">
       <div className="bp-tools">
         <span>{say(still ? { en: 'Flow', id: 'Alur' } : { en: 'Play a flow', id: 'Putar alur' })}</span>
-        <div className="bp-roles" role="group" aria-label={say({ en: 'Play one flow', id: 'Putar satu alur' })}>
+        <Slide><div className="bp-roles" role="group" aria-label={say({ en: 'Play one flow', id: 'Putar satu alur' })}>
           <button type="button" aria-pressed={!flow} onClick={() => play(null)}>{say({ en: 'All flows', id: 'Semua alur' })}</button>
           {Object.entries(flows).map(([k, v]) => <button key={k} type="button" aria-pressed={flow === k} onClick={() => play(k)}>{say(v.name)}</button>)}
           {!still && (flow || (wide && !calm)) && <button type="button" className="bp-pause" onClick={() => (done && flow ? play(flow) : setPaused(!paused))}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d={done && flow ? 'M18.5 9A7.5 7.5 0 1019.5 13M19 4v5h-5' : paused ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14'} /></svg>
             {say(done && flow ? { en: 'Replay', id: 'Ulangi' } : paused ? { en: 'Continue', id: 'Lanjutkan' } : { en: 'Pause', id: 'Jeda' })}
           </button>}
-        </div>
+        </div></Slide>
         <span>{say({ en: 'Show a role', id: 'Lihat per role' })}</span>
-        <div className="bp-roles" role="group" aria-label={say({ en: 'Show the work of one role', id: 'Tampilkan pekerjaan satu role' })}>
+        <Slide><div className="bp-roles" role="group" aria-label={say({ en: 'Show the work of one role', id: 'Tampilkan pekerjaan satu role' })}>
           {[null, ...Object.keys(roles)].map((r) => <button key={r ?? 'all'} type="button" aria-pressed={role === r} onClick={() => { setRole(r); setFlow(null) }}>{r ? say(roles[r]) : say({ en: 'All roles', id: 'Semua role' })}</button>)}
-        </div>
+        </div></Slide>
       </div>
       <div ref={ref} className={wide ? 'bp-sheet' : 'bp-list'} style={wide ? { height: p.height } : undefined}>
         {wide ? <>

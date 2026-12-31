@@ -1,3 +1,4 @@
+import { Slide } from './SwipeBar'
 import { useId, useState } from 'react'
 import { apihubIcons } from '../content/apihubIcons'
 import { useSettings } from '../lib/settings'
@@ -12,7 +13,7 @@ export function PageCompare({ pages, alt }) {
   const [on, setOn] = useState(0)
   return (
     <div className="ah-pages">
-      <div className="bento-tabs" role="group" aria-label={t('Page')}>{pages.map(([name], i) => <button key={name} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{t(name)}</button>)}</div>
+      <Slide><div className="bento-tabs" role="group" aria-label={t('Page')}>{pages.map(([name], i) => <button key={name} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{t(name)}</button>)}</div></Slide>
       <Compare key={on} image={pages[on][1]} alt={alt} />
       <p className="ah-note">{t(pages[on][2])}</p>
     </div>

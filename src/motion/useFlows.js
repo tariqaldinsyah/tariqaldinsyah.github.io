@@ -20,7 +20,7 @@ function trace(ids, p, draw) {
 }
 
 /* Moves the dots. All routes run at the same time and quietly; a chosen one runs alone, box by box, and the page follows it. */
-export function useFlows({ sheet, plan, draw, flow, round, paused, onEnd }) {
+export function useFlows({ sheet, plan, draw, flow, role, round, paused, onEnd }) {
   const end = useRef(onEnd)
   useEffect(() => { end.current = onEnd })
   const hold = useRef(paused)
@@ -32,6 +32,19 @@ export function useFlows({ sheet, plan, draw, flow, round, paused, onEnd }) {
     const dots = Object.fromEntries([...el.querySelectorAll('[data-dot]')].map((n) => [n.dataset.dot, n]))
     const names = flow ? [flow] : plan ? Object.keys(flows) : []
     const runs = names.map((name, i) => ({ name, at: 0, wait: flow ? 0 : 1200 + i * 900, ...(plan ? trace(flows[name].ids, plan, draw) : { ids: flows[name].ids.filter((id) => boxes[id]) }) }))
+    // the phone list: a line runs down every open module, over and over. It breaks where a step has nothing before it
+    if (!plan && !flow) el.querySelectorAll('.bp-rail').forEach((ol) => {
+      let ids = []
+      const add = () => { if (ids.length > 1) runs.push({ ids, at: 0, wait: 400, loop: true }) }
+      for (const li of ol.children) { if (li.classList.contains('start')) { add(); ids = [] } ids.push(li.dataset.box) }
+      add()
+    })
+    // how far the line is: a step holds it for a moment, then lets it go to the next one
+    const rail = (r) => r.ids.forEach((id, i) => {
+      const go = Math.min(Math.max((r.at / STEP - i - .4) / .6, 0), 1), b = boxes[id]
+      b.style.setProperty('--go', i === r.ids.length - 1 ? 0 : go.toFixed(3))
+      b.toggleAttribute('data-done', r.at / STEP >= i && r.wait <= 0); b.toggleAttribute('data-go', go > 0 && go < 1 && i < r.ids.length - 1)
+    })
     let raf = 0, last = 0, inView = false, follow = !!flow, over = false
     const free = () => { follow = false }
     addEventListener('wheel', free, { passive: true }); addEventListener('touchmove', free, { passive: true }); addEventListener('keydown', free)
@@ -59,10 +72,16 @@ export function useFlows({ sheet, plan, draw, flow, round, paused, onEnd }) {
           r.at += dt / 1000 * (here ? INSIDE : FAST)
           if (r.at >= r.length) { if (flow) { over = true; dot.style.opacity = 0; on.add(r.stops.at(-1).id) } else { r.at = 0; r.wait = REST } }
         } else {
+          if (r.loop) {
+            if (!boxes[r.ids[0]].getClientRects().length) { r.at = 0; continue }
+            if (r.wait > 0) r.wait -= dt
+            else if ((r.at += dt) >= STEP * r.ids.length + REST) { r.at = 0; r.wait = 500 }
+            rail(r); continue
+          }
           const id = r.ids[Math.min(Math.floor(r.at / STEP), r.ids.length - 1)], b = boxes[id].getBoundingClientRect()
           on.add(id)
           if (chase((b.top + b.bottom) / 2)) continue
-          r.at += dt
+          r.at += dt; rail(r)
           if (r.at >= STEP * r.ids.length) over = true
         }
       }
@@ -72,8 +91,8 @@ export function useFlows({ sheet, plan, draw, flow, round, paused, onEnd }) {
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting })
     io.observe(el)
     if (runs.length) raf = requestAnimationFrame(tick)
-    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('wheel', free); removeEventListener('touchmove', free); removeEventListener('keydown', free); light(new Set()); for (const k in dots) dots[k].style.opacity = 0 }
-  }, [sheet, plan, draw, flow, round])
+    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener('wheel', free); removeEventListener('touchmove', free); removeEventListener('keydown', free); light(new Set()); for (const k in boxes) { boxes[k].style.removeProperty('--go'); boxes[k].removeAttribute('data-done'); boxes[k].removeAttribute('data-go') } for (const k in dots) dots[k].style.opacity = 0 }
+  }, [sheet, plan, draw, flow, role, round])
 }
 
 /* Groups are drawn when they come on screen. Gives back which ones have been seen. */

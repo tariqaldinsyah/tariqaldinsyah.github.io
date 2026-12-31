@@ -6,14 +6,14 @@ export const quotes = [
       en: 'Tariq has a remarkable ability to translate complex business requirements into intuitive interfaces. The Rakit Ecosystem fundamentally changed how we build products: faster, more consistent, and more scalable.',
       id: 'Tariq sangat mampu menerjemahkan kebutuhan bisnis yang kompleks menjadi tampilan yang intuitif. Rakit Ecosystem mengubah cara kami membangun produk secara mendasar: lebih cepat, lebih konsisten, dan lebih mudah dikembangkan.',
     },
-    name: 'Dimas Erlangga Putera', role: 'IT Business Solution Supervisor', project: 'rakit-ecosystem',
+    name: 'Dimas Erlangga Putera', role: 'IT Application Solution Supervisor', project: 'rakit-ecosystem',
   },
   {
     text: {
       en: 'Collaborating with Tariq was seamless. He understood our technical constraints while addressing user needs, and delivered a design system the engineering team could implement efficiently.',
       id: 'Kerja sama dengan Tariq berjalan lancar. Dia memahami batasan teknis kami sambil tetap menjawab kebutuhan pengguna, dan memberikan design system yang bisa diterapkan tim engineer dengan efisien.',
     },
-    name: 'Dany Sentiana', role: 'Frontend Engineer', company: 'Kisel Group',
+    name: 'Dany Sentiana', role: 'Full-stack Developer', company: 'Kisel Group',
   },
   {
     text: {

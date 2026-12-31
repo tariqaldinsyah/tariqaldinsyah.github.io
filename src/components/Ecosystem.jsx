@@ -1,3 +1,4 @@
+import { Slide } from './SwipeBar'
 import { useEffect, useRef, useState } from 'react'
 import { createTimeline, stagger, svg } from 'animejs'
 import { Icon, Img } from './ui'
@@ -75,9 +76,9 @@ export function EcosystemExplorer() {
   return (
     <>
       <div className="eco-pick">
-        <div className="eco-seg" role="group" aria-label={t('Follow one role')}>
+        <Slide><div className="eco-seg" role="group" aria-label={t('Follow one role')}>
           {[{ name: 'Everyone' }, ...roles].map((r, i) => <button key={r.name} type="button" aria-pressed={who === i - 1} onClick={() => setWho(i - 1)}>{t(r.name)}</button>)}
-        </div>
+        </div></Slide>
         <p aria-live="polite">{t(roles[who]?.text ?? 'Pick a role to see the parts they use.')}</p>
       </div>
       <div className="eco-wrap" ref={ref} onClick={click}><EcosystemMap /></div>

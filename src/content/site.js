@@ -25,66 +25,62 @@ export const presence = [
 ]
 
 export const heroMetrics = [
-  ['66', 'products designed'],
-  ['12,000+', 'members and employees'],
-  ['70+', 'research participants'],
+  ['66', 'projects since 2023'],
+  ['14+', 'companies and organizations'],
+  ['5', 'apps on Google Play'],
   ['1st place', 'Kisel Innovation Award'],
 ]
 
+// a pair is [words, photo]: pointing at the words shows the photo below
 export const about = [
-  x('I’m a product designer in South Jakarta. I design web and mobile products for fintech, cooperatives, HR and field operations, from research and requirements to developer handoff.',
-    'Saya product designer di Jakarta Selatan. Saya mendesain produk web dan mobile untuk fintech, koperasi, HR, dan operasional lapangan, dari riset sampai handoff ke developer.'),
-  x('My background is industrial product design, so I pay attention to how a product is made and used, not only how it looks. I usually start by talking to users and watching how they work.',
-    'Latar belakang saya desain produk industri, jadi saya terbiasa memperhatikan cara produk dibuat dan dipakai. Saya biasanya mulai dari wawancara dan observasi pengguna.'),
-  x('Products need to make an impact, so designers should know how a business is run. That is why I’m taking a Master of Management. I also take photos and ride motorbikes.',
-    'Produk harus berdampak, jadi desainer perlu paham cara bisnis dikelola. Itu alasan saya mengambil S2 Manajemen. Di luar kerja, saya suka fotografi dan motoran.'),
+  x(['I’m a product designer in South Jakarta. I like finding out why people don’t use something.'],
+    ['Saya product designer di Jakarta Selatan. Saya suka cari tahu kenapa orang tidak memakai sesuatu.']),
+  x(['I once redesigned an app with a carpool feature that nobody used. I asked 50 employees why. Most had their own vehicle, and riding with someone they didn’t know felt awkward. We let people order from the office canteen instead. Three months later, active users were up by about 20%.'],
+    ['Pernah ada fitur nebeng di aplikasi yang saya desain ulang, dan tidak ada yang pakai. Saya tanya ke 50 karyawan. Kebanyakan punya kendaraan sendiri, dan canggung nebeng orang yang tidak dikenal. Akhirnya kami ganti dengan pesan makan dari kantin kantor. Tiga bulan kemudian, pengguna aktif naik sekitar 20%.']),
+  x(['I still work that way. I ask, I ', ['go and see', 'visit'], ', then I design. After that I stay with ', ['the team', 'team'], ' until it is built.'],
+    ['Sampai sekarang cara kerja saya masih begitu. Tanya, ', ['lihat langsung', 'visit'], ', baru mendesain. Setelah itu saya tetap bareng ', ['tim', 'team'], ' sampai produknya jadi.']),
+  x(['Lately I’m learning to hand repetitive work to AI. Outside work I ', ['ride motorbikes', 'ride'], ' and ', ['take photos', 'camera'], '.'],
+    ['Belakangan saya belajar menyerahkan kerjaan berulang ke AI. Di luar kerja, saya suka ', ['motoran', 'ride'], ' dan ', ['foto-foto', 'camera'], '.']),
 ]
-
-export const education = [
-  ['2007 - 2013', 'Primary School', 'SD Islam Al-Hanief'],
-  ['2013 - 2016', 'Secondary School', 'Sekolah Victory Plus'],
-  ['2016 - 2018', 'High School', 'International Islamic High School (IIHS)'],
-  ['2018 - 2024', 'Bachelor of Industrial Product Design', 'Institut Teknologi Sepuluh Nopember'],
-  ['2024 - 2025', 'Visual & UI/UX Design Bootcamp', 'Purwadhika Digital Technology School'],
-  ['2025 - 2027', 'Master of Management', 'Telkom University'],
+// months as in the CV, the first two by school year (July to June); the running one is filled up to today
+export const schools = [
+  { title: x('Secondary School', 'SMP'), place: 'Sekolah Victory Plus', years: '2013 - 2016', from: '2013-07-01', to: '2016-06-30' },
+  { title: x('High School', 'SMA'), place: 'International Islamic High School', years: '2016 - 2018', from: '2016-07-01', to: '2018-06-30' },
+  { title: x('Bachelor of Industrial Product Design', 'S1 Desain Produk Industri'), place: 'Institut Teknologi Sepuluh Nopember', years: '2018 - 2024', from: '2018-08-01', to: '2024-08-31' },
+  { title: x('UI/UX Design Bootcamp', 'Bootcamp UI/UX Design'), place: 'Purwadhika', years: '2024 - 2025', from: '2024-10-01', to: '2025-06-30' },
+  { title: x('Master of Management', 'S2 Manajemen'), place: 'Telkom University', years: '2025 - 2027', from: '2025-02-01', to: '2027-12-31' },
 ]
-
-export const achievements = [
-  ['Kisel Group', '2024', '1st Place', 'Kisel Innovation Award 2024', 'Rakit Ecosystem'],
-  ['Huawei Indonesia', '2023', 'Certificate of Appreciation', 'New Product', 'PEDATI, Enhance Network Operation Management'],
-  ['BDI Surabaya', '2023', '3rd Place', 'Kompetisi Desain Inovasi Produk Solutif', 'Tricycle Pengangkut Sampah'],
-  ['BDI Surabaya', '2023', '5th Place', 'Kompetisi Desain Inovasi Produk Solutif', 'Mobile Lithium Backup Power'],
-]
-
-export const workflow = [
-  ['goals', 'Goals & Objectives'], ['research', 'Research'], ['wireframe', 'Wireframe'],
-  ['prototyping', 'Prototyping'], ['finalize', 'Finalize Design'],
-]
+export const won = {
+  team: { photo: 'me-team-3', focus: '50% 62%', alt: x('The team with the 1st place sign of the Innovation Awards', 'Tim memegang papan Juara 1 Innovation Awards') },
+  visit: { photo: 'me-field-1', focus: '50% 70%', alt: x('With the team at a phone credit counter', 'Bersama tim di konter pulsa') },
+  ride: { photo: 'me-ride-2', focus: '50% 92%', alt: x('Motorbikes on a road in the fog', 'Motor di jalan berkabut') },
+  camera: { photo: 'me-photo-3', focus: '50% 62%', alt: x('A film camera in Tokyo', 'Kamera film di Tokyo') },
+}
 
 export const approach = [
-  { art: ['lamp', 91], title: 'Understand Business & User Problems', text: 'Interviewed 50 Telkomsel employees before the MyKisel redesign, and observed 20 to 30 cooperatives and MSMEs before scoping BayarAja POS.', tags: ['Stakeholder Alignment', 'Problem Discovery', 'Business Goals', 'User Needs'] },
-  { art: ['ruler', 118], title: 'Research & Define Experience', text: 'Wrote the CoopIn requirements from scratch as system analyst, covering savings, loans and membership for 3 cooperatives.', tags: ['User Flow', 'Information Architecture', 'UX Mapping', 'System Thinking'] },
-  { art: ['compass', 67], title: 'Design Scalable Solution', text: 'Designed Rakit as reusable modules. One HR module now runs in 4 apps: Marissa, iFMC, Harmony and Kamila.', tags: ['Wireframing', 'Design Systems', 'Modular UI', 'Scalability'] },
-  { art: ['grid', 100], title: 'Collaborate & Iterate', text: 'Worked with 12 developers on CoopIn across back end, front end, database and infra, while I handled analysis and design.', tags: ['Cross Functional Collaboration', 'Iteration', 'Product Discussion', 'Design Handoff'] },
-  { art: ['circle', 106], title: 'Validate & Improve', text: 'Tracked active users after the MyKisel release: up 20% in 3 months. Tested BayarAja SF in the field and surveyed outlets.', tags: ['Feedback Loop', 'Usability Improvement', 'User Experience Optimization'] },
+  { title: 'Understand Business & User Problems', text: 'The old home had 13 icons on one page. Outlets were often unsure which one to pick.' },
+  { title: 'Research & Define Experience', text: 'I sketch what has to come first: the balance, then the two tabs, then the products.' },
+  { title: 'Design Scalable Solution', text: 'I settle the structure before the color, icons and real content go in.' },
+  { title: 'Collaborate & Iterate', text: 'Developers get the sizes and spacing, and we go through the screen together.' },
+  { title: 'Validate & Improve', text: 'I go back to the people who use it, see what is still unclear, and fix that.' },
 ]
 
 // name in the list, short result, sentence under the picture
 export const selected = [
   { id: 'coopin-ecosystem', name: 'CoopIn', short: '3 cooperatives on one platform', image: 'coopin-cover',
-    text: 'Brought 3 cooperatives and 7,000+ members onto one platform by writing the requirements and designing web and mobile.' },
-  { id: 'bayaraja', name: 'BayarAja', short: '9 to 14 digital products', image: 'bayaraja-cover',
-    text: 'Expanded the catalog from 9 to 14 digital products by redesigning the B2B app outlets across Indonesia use to resell pulsa, PLN and more.' },
-  { id: 'bayaraja-household', name: 'BayarAja Household', short: '4 admin websites, 1 app', image: 'household-hero',
-    text: 'Designed one connected system for IndiHome field work: 4 admin websites and 1 mobile app for 4 roles, from the first order to the refurbished device.' },
-  { id: 'mykisel-redesign', name: 'MyKisel', short: '20% more active users', image: 'mykisel-cover',
-    text: 'Grew active users 20% in 3 months by interviewing 50 employees and redesigning the whole app in 2 months.' },
-  { id: 'rakit-ecosystem', name: 'Rakit Ecosystem', short: '1 HR module, 4 apps', image: 'rakit-cover',
-    text: 'Built reusable modules for HR, payments and cooperatives, so one HR module now runs in 4 apps. 1st place, Kisel Innovation Award 2024.' },
-  { id: 'mobile-lithium-backup-power', name: 'Mobile Lithium Backup Power', short: 'A working vehicle in 17 stages', image: 'mlbp-wide',
-    text: 'Designed an electric cargo trike that brings backup power to cell towers in narrow alleys, from 5 technician interviews to a working vehicle in 17 stages.' },
-  { id: 'e-tricycle', name: 'E-Tricycle', short: '200 kg of waste per trip', image: 'trike-wide',
-    text: 'Designed a cargo tricycle that carries 200 kg of waste through streets 1.5 m wide. 3rd place, BDI Surabaya 2023.' },
+    text: 'Cooperative staff kept everything in spreadsheets, often twice. Now three cooperatives share one system, and members check their savings on their phone.' },
+  { id: 'bayaraja', name: 'BayarAja', short: 'More products that outlets can find and sell', image: 'bayaraja-cover',
+    text: 'Outlets kept buying the same product, because the rest was hard to find. I gave digital products their own tab, so they can see what else they can sell.' },
+  { id: 'bayaraja-household', name: 'BayarAja Household', short: 'Field teams that don’t wait for each other', image: 'household-hero',
+    text: 'IndiHome field teams had to wait for data from another team before they could start. Now each of them sees their own tasks in the same system.' },
+  { id: 'mykisel-redesign', name: 'MyKisel', short: 'About 20% more active users', image: 'mykisel-cover',
+    text: 'Most members only opened the app for the yearly profit share. I asked 50 employees what they needed and redesigned it around that. Active users went up by about 20%.' },
+  { id: 'rakit-ecosystem', name: 'Rakit Ecosystem', short: 'Build it once, use it again', image: 'rakit-cover',
+    text: 'Every new app meant building the same features again. I designed modules that can be reused, and the HR one already runs in four apps. 1st place, Kisel Innovation Award 2024.' },
+  { id: 'mobile-lithium-backup-power', name: 'Mobile Lithium Backup Power', short: 'Backup power where a car can’t go', image: 'mlbp-wide',
+    text: 'The generator car often can’t enter the alley where a cell tower stands. I talked to five technicians, then designed an electric trike that can.' },
+  { id: 'e-tricycle', name: 'E-Tricycle', short: 'Pedaling instead of pushing a cart', image: 'trike-wide',
+    text: 'Waste collectors in Surabaya push a handcart from door to door. I designed a tricycle they can pedal, with a small motor to help. 3rd place, BDI Surabaya 2023.' },
 ]
 
 export const axes = ['Product', 'UX Research', 'UI and systems', 'Delivery', 'Domains']
@@ -98,10 +94,24 @@ export const radar = [
 export const skills = [
   ['Product', ['Product Design', 'Requirement Writing', 'PRD', 'System Analysis', 'Roadmap Prioritization', 'Product Metrics']],
   ['UX Research', ['User Research', 'User Interviews', 'Field Observation', 'Usability Testing', 'User Flow', 'Information Architecture']],
-  ['UI and Design Systems', ['Figma', 'Wireframing', 'Prototyping', 'Design Systems', 'Design Tokens', 'Component Library']],
+  ['UI and Design Systems', ['UI Design', 'Wireframing', 'Prototyping', 'Design Systems', 'Design Tokens', 'Component Library']],
   ['Delivery', ['Design Handoff', 'Stakeholder Management', 'Cross Functional Collaboration', 'Client Presentation']],
-  ['Data and Tools', ['Google Analytics', 'SQL (basic)', 'Google Sheets', 'Miro', 'Notion', 'Claude Code']],
+  ['Tools', 'tools'],
   ['Domains', ['Fintech', 'Digital Payments', 'POS', 'Cooperatives', 'HRIS', 'E-Commerce', 'Procurement']],
+]
+
+// logo, name, what I use it for
+export const tools = [
+  ['figma', 'Figma', x('UI and prototypes', 'UI dan prototipe')],
+  ['miro', 'Miro', x('Flows and ideas', 'Alur dan ide')],
+  ['notion', 'Notion', x('Notes and docs', 'Dokumentasi')],
+  ['illustrator', 'Illustrator', x('Icons and vectors', 'Ikon dan vektor')],
+  ['photoshop', 'Photoshop', x('Photo editing', 'Edit foto')],
+  ['fusion', 'Fusion 360', x('3D models', 'Model 3D')],
+  ['analytics', 'Google Analytics', x('Product usage', 'Pemakaian produk')],
+  ['sheets', 'Google Sheets', x('Working with data', 'Olah data')],
+  ['sql', 'SQL', x('Basic queries', 'Query dasar')],
+  ['claude', 'Claude Code', x('Automation', 'Otomatisasi')],
 ]
 
 export const footerText = 'Product Designer in South Jakarta. Product designs for fintech, cooperatives, HR, field operations and industrial design, from requirement writing to design handoff.'

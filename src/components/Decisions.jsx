@@ -1,3 +1,5 @@
+import SwipeBar from './SwipeBar'
+import { useSmall } from '../lib/useSmall'
 import { Fragment } from 'react'
 import { x } from '../content/campus'
 import { useSettings } from '../lib/settings'
@@ -45,7 +47,7 @@ const Sign = ({ yes }) => <svg className={`pick-sign${yes ? ' yes' : ''}`} viewB
 export default function Decisions({ items }) {
   const { t, lang } = useSettings()
   return (
-    <ol className="picks">{items.map((d, i) => (
+    <><ol className="picks" tabIndex={useSmall() ? 0 : undefined}>{items.map((d, i) => (
       <li className="pick" key={i}>
         <div className="pick-why"><span className="num">{i + 1}</span><h3>{d.title[lang]}</h3><p>{d.why[lang]}</p></div>
         <div className="rk-grid rk-2">
@@ -53,6 +55,6 @@ export default function Decisions({ items }) {
           <div className="rk-tile pick-yes"><Sketch name={d.art} i={1} /><small><Sign yes />{t('Chosen')}</small><b>{d.b[lang]}</b></div>
         </div>
       </li>
-    ))}</ol>
+    ))}</ol><SwipeBar /></>
   )
 }
