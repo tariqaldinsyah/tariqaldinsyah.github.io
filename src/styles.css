@@ -1857,3 +1857,7 @@ h1, .band h2, .panel > header h2, .case-head h1 { font-size: var(--xl); line-hei
 }
 @media (max-width: 767px) and (max-height: 620px) { .hero { padding-top: 16px !important; } .hero > .wrap { gap: 8px !important; } .hero h1 { font-size: 28px !important; } .hero-copy > p, .hero-actions { margin-top: 12px; } .hero-stack { min-height: 128px; } }
 @media (max-width: 359px) { .hero-actions { gap: 6px; } .hero-actions .pill { padding-left: 10px; gap: 6px; } .hero .metrics-hero.metrics-hero { grid-template-columns: 58fr 76fr 60fr 72fr; gap: 6px; } #main .hero .metrics-hero .metric dt { font-size: var(--sm) !important; line-height: 24px; } }
+/* fields of squares: a tiny picture, enlarged, with still lines over it that make the squares */
+.pixel-word canvas, .portrait canvas { image-rendering: pixelated; }
+.squares-grid { --cell: 10px; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgb(var(--a)) 1px, transparent 1px) 0 0 / var(--cell) 100%, linear-gradient(to top, rgb(var(--a)) 1px, transparent 1px) 0 0 / 100% var(--cell); } .portrait .squares-grid { --cell: 9px; }
+.lost .squares-grid { --a: var(--b); }

@@ -13,5 +13,5 @@ export default function PixelPortrait({ alt, children }) {
   const { still, theme } = useSettings()
   const box = useRef(null), canvas = useRef(null)
   useEffect(() => squares(box.current, canvas.current, { cell: 9, most: .34, quiet: still, shade }), [still, theme])
-  return <div className="portrait" ref={box}><canvas ref={canvas} aria-hidden="true" /><Img name="portrait" alt={alt} />{children}</div>
+  return <div className="portrait" ref={box}><canvas ref={canvas} aria-hidden="true" /><i className="squares-grid" /><Img name="portrait" alt={alt} />{children}</div>
 }
