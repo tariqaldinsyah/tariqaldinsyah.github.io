@@ -35,8 +35,8 @@ export const heroMetrics = [
 
 // a pair is [words, photo]: pointing at the words shows the photo below
 export const about = [
-  x(['I’m a product designer in South Jakarta. I like finding out why people don’t use something.'],
-    ['Saya product designer di Jakarta Selatan. Saya suka cari tahu kenapa orang tidak memakai sesuatu.']),
+  x(['I’m a product designer in South Jakarta. I like solving people’s problems with the simplest design that works.'],
+    ['Saya product designer di Jakarta Selatan. Saya suka memecahkan masalah pengguna dengan desain yang sesederhana mungkin.']),
   x(['I once redesigned an app with a carpool feature that nobody used. I asked 50 employees why. Most had their own vehicle, and riding with someone they didn’t know felt awkward. We let people order from the office canteen instead. Three months later, active users were up by about 20%.'],
     ['Pernah ada fitur nebeng di aplikasi yang saya desain ulang, dan tidak ada yang pakai. Saya tanya ke 50 karyawan. Kebanyakan punya kendaraan sendiri, dan canggung nebeng orang yang tidak dikenal. Akhirnya kami ganti dengan pesan makan dari kantin kantor. Tiga bulan kemudian, pengguna aktif naik sekitar 20%.']),
   x(['I still work that way. I ask, I ', ['go and see', 'visit'], ', then I design. After that I stay with ', ['the team', 'team'], ' until it is built.'],
@@ -112,7 +112,7 @@ export const tools = [
   ['fusion', 'Fusion 360', x('3D models', 'Model 3D')],
   ['analytics', 'Google Analytics', x('Product usage', 'Pemakaian produk')],
   ['sheets', 'Google Sheets', x('Working with data', 'Olah data')],
-  ['sql', 'SQL', x('Basic queries', 'Query dasar')],
+  ['sql', 'MySQL', x('Basic queries', 'Query dasar')],
   ['claude', 'Claude Code', x('Automation', 'Otomatisasi')],
 ]
 
